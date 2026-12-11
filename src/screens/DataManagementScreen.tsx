@@ -70,9 +70,9 @@ const DataManagementScreen: React.FC = () => {
           </View>
           <Text style={styles.bodyText}>
             Your progress and reflections stay on this device and are backed up to a
-            private, encrypted account so you don't lose them. Messages you send to
-            Krishna are processed by Google Gemini to generate replies. We never sell
-            your data or show ads.
+            private, encrypted account. If you allow it, messages you send to Krishna
+            are processed by Google Gemini to generate replies. We never sell your
+            data or show ads.
           </Text>
           <TouchableOpacity onPress={() => Linking.openURL(PRIVACY_POLICY_URL)} hitSlop={8}>
             <Text style={styles.link}>Read the full Privacy Policy →</Text>

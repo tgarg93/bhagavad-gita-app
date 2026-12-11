@@ -149,10 +149,10 @@ Capture with TEMP-VERIFY auto-navigation on the 16 Pro Max simulator, then remov
 
 ## 7. Submission checklist
 
-- [ ] B1 AI consent sheet built + verified
-- [ ] B2 privacy policy updated + deployed
-- [ ] B3 support page deployed
-- [ ] B4 iPad decision applied
+- [x] B1 AI consent sheet built + verified (6f8a49e)
+- [ ] B2 privacy policy updated (done in `site/`) + deployed to gh-pages
+- [ ] B3 support page written (`site/support.html`) + deployed to gh-pages
+- [x] B4 iPad off (6f8a49e)
 - [ ] Krishna persona taste-tested on `gemini-flash-lite-latest`
 - [ ] Build 17: bump `CFBundleVersion` → archive (Xcode 26.1) → grep `.app` for the six `extra` keys + absence of secrets → upload
 - [ ] `docs/release-checklist.md` smoke pass on the TestFlight build

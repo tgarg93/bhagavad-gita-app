@@ -31,7 +31,7 @@
 </head>
 <body>
 <h1>Dharma — Privacy Policy</h1>
-<p class="updated">Last updated: 21 July 2026</p>
+<p class="updated">Last updated: 11 December 2026</p>
 
 <p>Dharma is a Hindu learning companion. This policy explains what data the app
 handles, where it goes, and the choices you have. We designed the app to collect
@@ -40,29 +40,41 @@ as little as possible and to never sell your data or show ads.</p>
 <h2>No sign-up required</h2>
 <p>You can use Dharma without creating an account or giving us your name or email.
 When you first open the app, we create an <strong>anonymous account</strong> for you
-automatically. It has no personal identifiers — it exists only so your progress can
-be backed up and restored on your device.</p>
+automatically. It has no email, phone number, or password — it exists only so your
+progress can be backed up.</p>
 
 <h2>What we store, and where</h2>
 <ul>
   <li><strong>On your device:</strong> your reading progress, reflections, notes,
   preferences, and any profile photo you add. This is the primary copy of your data.</li>
-  <li><strong>Backed up to our servers (Supabase):</strong> your learning progress and
-  reflections are synced to your anonymous account so you don't lose them if you
-  reinstall or change devices. This data is stored encrypted at rest and is
-  accessible only to your account. Your profile photo stays on your device and is
-  <em>not</em> uploaded.</li>
+  <li><strong>Backed up to our servers (Supabase):</strong> your learning progress,
+  reflections, notes, and the profile answers you give (such as your first name,
+  interests, and the tradition your family follows, if you choose to share it) are
+  copied to your anonymous account. This data is stored encrypted at rest and is
+  accessible only to your account. Restoring this backup to a new device is not yet
+  available; it is planned for a future update. Your profile photo stays on your
+  device and is <em>not</em> uploaded.</li>
 </ul>
 
 <h2>The "Ask Krishna" AI feature</h2>
+<p><strong>Nothing is sent to the AI until you allow it.</strong> The first time you
+open Ask Krishna, the app explains what will be shared and asks your permission. You
+can turn this off at any time in <em>Settings → Account &amp; data</em>; when it is off,
+nothing is sent to Google.</p>
 <p>When you send a message to the AI companion, that message — together with limited
 context you have provided (such as your first name, your stated interests and
 familiarity, and reflections relevant to the conversation) — is sent to
 <strong>Google's Gemini AI</strong> so it can generate a reply. This happens through
 our secure server, which holds the AI key; the app itself never contains it.</p>
 <p>We do not store your chat messages on our servers, and our server does not keep a
-copy of the context it forwards. Google processes the request under its own terms;
-see the <a href="https://ai.google.dev/gemini-api/terms">Google Gemini API terms</a>.
+copy of the context it forwards. The same applies when Krishna replies to a reflection
+you write or gives feedback on a written answer.</p>
+<p>Dharma currently uses Google's <strong>free</strong> Gemini API service. Under
+Google's terms for that service, Google may keep the content it receives and use it to
+improve its products, and human reviewers at Google may read it. Please don't include
+anything in a message that you wouldn't want shared this way. See the
+<a href="https://ai.google.dev/gemini-api/terms">Google Gemini API terms</a>.</p>
+<p>
 The AI is a reflection tool inspired by Krishna's teachings — it is not a real person
 and not a substitute for professional advice.</p>
 
@@ -72,15 +84,20 @@ and not a substitute for professional advice.</p>
   usage events — for example, that a lesson was completed or a screen was opened — to
   understand how the app is used and improve it. These events are tied to a random
   device identifier, not to your name or your anonymous account.</li>
-  <li><strong>Crash reports (Sentry):</strong> if the app crashes, we receive a
-  technical diagnostic report so we can fix the problem.</li>
+  <li><strong>Crash and error reports (Sentry):</strong> if the app crashes, or a
+  connection to our servers fails, we receive a technical diagnostic report (for
+  example, an error code) so we can fix the problem. These reports never include your
+  messages or reflections.</li>
   <li>A separate copy of basic usage counts is also kept only on your device.</li>
 </ul>
 
 <h2>Notifications</h2>
 <p>If you allow notifications, reminders (a daily verse, festival dates, and gentle
-nudges) are scheduled locally on your device. We do not operate a push-notification
-server and we do not track whether you open them.</p>
+nudges) are scheduled locally on your device. On iPhone, we also store a
+<strong>push token</strong> (a random address Apple issues so a notification can reach
+your device) with your anonymous account. We use it for one thing only: if you
+haven't opened the app in about a month, we may send a single reminder. We do not
+track whether you open notifications.</p>
 
 <h2>What we never do</h2>
 <ul>
@@ -91,9 +108,11 @@ server and we do not track whether you open them.</p>
 
 <h2>Your choices</h2>
 <ul>
-  <li><strong>Export a backup:</strong> in the app, open <em>You → Account &amp; data</em>
-  to export all your data as a file.</li>
-  <li><strong>Delete everything:</strong> the same screen lets you permanently delete
+  <li><strong>AI on or off:</strong> in the app, open <em>You → Settings → Account &amp;
+  data</em> to allow or stop sending data to the Ask Krishna AI.</li>
+  <li><strong>Notifications:</strong> turn them off at any time in the app's Settings
+  or in your iPhone's Settings.</li>
+  <li><strong>Delete everything:</strong> the Account &amp; data screen lets you permanently delete
   your account and all associated data — on your device and on our servers. This
   cannot be undone.</li>
 </ul>
