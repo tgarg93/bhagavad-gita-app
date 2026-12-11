@@ -2,6 +2,7 @@ import { Image, ImageSourcePropType, Platform } from 'react-native';
 import ExpoNowPlaying, {
   RemoteCommandAction,
   RemoteCommandEvent,
+  InterruptionEvent,
 } from '../../modules/expo-now-playing';
 
 // JS-side wrapper over the ExpoNowPlaying native module. It owns nothing about
@@ -10,7 +11,7 @@ import ExpoNowPlaying, {
 // when the native module is absent (Android, Expo Go, a stale dev client), so
 // callers never need to guard the platform themselves.
 
-export type { RemoteCommandAction, RemoteCommandEvent };
+export type { RemoteCommandAction, RemoteCommandEvent, InterruptionEvent };
 
 export interface NowPlayingContent {
   title: string;
@@ -25,11 +26,14 @@ export interface NowPlayingProgress {
 }
 
 type RemoteCommandHandler = (action: RemoteCommandAction) => void;
+type InterruptionHandler = (event: InterruptionEvent) => void;
 
 class NowPlayingService {
   private available = Platform.OS === 'ios' && ExpoNowPlaying != null;
   private handler: RemoteCommandHandler | null = null;
   private subscribed = false;
+  private interruptionHandler: InterruptionHandler | null = null;
+  private interruptionSubscribed = false;
   // Held so a metadata refresh (progress tick) keeps title/artist/artwork without
   // the caller having to resend them every time.
   private artworkUri?: string;
@@ -48,6 +52,22 @@ class NowPlayingService {
       this.subscribed = true;
     } catch {
       // Leave subscribed false so a later call can retry.
+    }
+  }
+
+  // Register the single handler that reacts to audio-session interruptions (a call,
+  // Siri, or another app like Maps taking over on CarPlay/Bluetooth), so narration
+  // can pause and resume. Idempotent; no-op off iOS.
+  setInterruptionHandler(handler: InterruptionHandler): void {
+    this.interruptionHandler = handler;
+    if (!this.available || this.interruptionSubscribed) return;
+    try {
+      ExpoNowPlaying!.addListener('interruption', (e: InterruptionEvent) => {
+        this.interruptionHandler?.(e);
+      });
+      this.interruptionSubscribed = true;
+    } catch {
+      // Leave unsubscribed so a later call can retry.
     }
   }
 

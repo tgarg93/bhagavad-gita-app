@@ -1,5 +1,6 @@
 import ExpoModulesCore
 import MediaPlayer
+import AVFoundation
 
 // A thin metadata + remote-command layer over whatever is already producing audio
 // (expo-av clips or expo-speech TTS — this module doesn't play anything itself). It
@@ -12,11 +13,34 @@ public class ExpoNowPlayingModule: Module {
   // The artwork URI currently loading/shown, so we skip redundant reloads and can
   // drop a stale async load that resolves after the track already changed.
   private var artworkUri: String?
+  // Token for the AVAudioSession interruption observer, removed on teardown.
+  private var interruptionObserver: NSObjectProtocol?
 
   public func definition() -> ModuleDefinition {
     Name("ExpoNowPlaying")
 
-    Events("remoteCommand")
+    Events("remoteCommand", "interruption")
+
+    // Observe audio-session interruptions (a call, Siri, or another app such as
+    // Maps voice guidance taking over on CarPlay/Bluetooth) and forward them to JS,
+    // so the narration can pause and resume like Spotify does. We only observe —
+    // this module never activates or reconfigures the session.
+    OnCreate {
+      self.interruptionObserver = NotificationCenter.default.addObserver(
+        forName: AVAudioSession.interruptionNotification,
+        object: nil,
+        queue: .main
+      ) { [weak self] notification in
+        self?.handleInterruption(notification)
+      }
+    }
+
+    OnDestroy {
+      if let token = self.interruptionObserver {
+        NotificationCenter.default.removeObserver(token)
+        self.interruptionObserver = nil
+      }
+    }
 
     Function("updateMetadata") { (info: [String: Any]) in
       DispatchQueue.main.async {
@@ -100,6 +124,30 @@ public class ExpoNowPlayingModule: Module {
           apply(image)
         }
       }
+    }
+  }
+
+  // Decode an AVAudioSession interruption notification into a { type, shouldResume }
+  // event. `.began` = another app took the session (pause); `.ended` with the
+  // `.shouldResume` option = we're clear to resume.
+  private func handleInterruption(_ notification: Notification) {
+    guard
+      let info = notification.userInfo,
+      let raw = info[AVAudioSessionInterruptionTypeKey] as? UInt,
+      let type = AVAudioSession.InterruptionType(rawValue: raw)
+    else { return }
+
+    switch type {
+    case .began:
+      sendEvent("interruption", ["type": "began"])
+    case .ended:
+      var shouldResume = false
+      if let optionsRaw = info[AVAudioSessionInterruptionOptionKey] as? UInt {
+        shouldResume = AVAudioSession.InterruptionOptions(rawValue: optionsRaw).contains(.shouldResume)
+      }
+      sendEvent("interruption", ["type": "ended", "shouldResume": shouldResume])
+    @unknown default:
+      break
     }
   }
 

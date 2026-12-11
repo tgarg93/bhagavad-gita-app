@@ -13,6 +13,13 @@ export interface RemoteCommandEvent {
   action: RemoteCommandAction;
 }
 
+// An AVAudioSession interruption: `began` when another app (a call, Siri, Maps
+// voice guidance) takes over audio; `ended` when it's finished, with `shouldResume`
+// set if the OS says our audio may pick back up.
+export type InterruptionEvent =
+  | { type: 'began' }
+  | { type: 'ended'; shouldResume: boolean };
+
 export interface NowPlayingMetadata {
   title?: string;
   artist?: string;
@@ -29,6 +36,10 @@ interface NowPlayingNativeModule {
   addListener(
     event: 'remoteCommand',
     listener: (payload: RemoteCommandEvent) => void
+  ): EventSubscription;
+  addListener(
+    event: 'interruption',
+    listener: (payload: InterruptionEvent) => void
   ): EventSubscription;
 }
 
