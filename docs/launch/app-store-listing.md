@@ -134,16 +134,18 @@ Contact: name, phone, and email of whoever answers App Review — fill these in 
 
 ## 6. Screenshots
 
-Only the **6.9" iPhone** set is required (1320 × 2868; the iPhone 16 Pro Max simulator produces exactly this size). 13" iPad is required too unless B4 removes iPad. Up to 10 screenshots; aim for 6. Each one is a real screen with a short caption above it.
+**Captured 2026-12-11** on the iPhone 16 Pro Max simulator (1320 × 2868, the 6.9" size; clean 9:41 status bar). Saved in `build/app-store-screenshots/` (gitignored). Upload in this order:
 
-1. **"What is Hinduism, really?"** — Foundations Part 1 intro card
-2. **"Meet the gods, and how they connect"** — the Gods family map (`f-faces-map`)
-3. **"Every verse of the Bhagavad Gita"** — Gita verse player
-4. **"Festivals, with the story underneath"** — Holi intro page
-5. **"Ask what you're reading"** — Ask Krishna chat with a good answer
-6. **"Grow from Jigyasu to Guru"** — journey path / level celebration
+1. `1-foundations.png` — "A family of traditions" (Foundations Part 1)
+2. `2-home-daily-chai.png` — Home: Daily Chai, continue path, upcoming festivals
+3. `3-gita-verse.png` — Bhagavad Gita 2.47 (Sanskrit, transliteration, English)
+4. `4-holi-festival.png` — Holi overview ("What's ahead")
+5. `5-ask-krishna.png` — Ask Krishna answering "Why do we light diyas on Diwali?"
+6. `6-journey.png` — the journey, Jigyasu → Shishya → Sadhaka
 
-Capture with TEMP-VERIFY auto-navigation on the 16 Pro Max simulator, then remove the hooks.
+`optional-gods-family-map.png` is held back: Vishnu, Saraswati and Lakshmi still render as letter placeholders. Swap it in once their portraits exist.
+
+Raw screens, no captions or device frames (allowed). Captioned marketing frames can replace these later without a new build. iPad screenshots are not needed (iPhone-only).
 
 ---
 
@@ -154,7 +156,7 @@ Capture with TEMP-VERIFY auto-navigation on the 16 Pro Max simulator, then remov
 - [ ] B3 support page written (`site/support.html`) + deployed to gh-pages
 - [x] B4 iPad off (6f8a49e)
 - [ ] Krishna persona taste-tested on `gemini-flash-lite-latest`
-- [ ] Build 17: bump `CFBundleVersion` → archive (Xcode 26.1) → grep `.app` for the six `extra` keys + absence of secrets → upload
+- [x] Build 17 uploaded 2026-12-11. Steps were: bump `CFBundleVersion` → archive (Xcode 26.1) → grep `.app` for the six `extra` keys + absence of secrets → upload
 - [ ] `docs/release-checklist.md` smoke pass on the TestFlight build
 - [ ] Listing fields, privacy labels, age rating, screenshots, review notes entered
 - [ ] Submit with **manual release**
