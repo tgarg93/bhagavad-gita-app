@@ -26,7 +26,6 @@ import { McqCheck, RecallCheck } from '../data/checkTypes';
 import { foundationsService } from '../services/foundationsService';
 import { checkService, GradeResult } from '../services/checkService';
 import { geminiService } from '../services/geminiService';
-import { isAiConsentError, AI_CONSENT_NEEDED_REPLY } from '../services/aiConsentService';
 import krishnaContext from '../services/krishnaContextService';
 import { Bubble } from './Bubble';
 
@@ -237,15 +236,10 @@ const Recall: React.FC<{
         contextBlock,
       });
       setTranscript(t => [...t, { role: 'krishna', text: reply }]);
-    } catch (error) {
+    } catch {
       setTranscript(t => [
         ...t,
-        {
-          role: 'krishna',
-          text: isAiConsentError(error)
-            ? AI_CONSENT_NEEDED_REPLY
-            : 'I could not reach you just now — your words are here; we will pick this up again.',
-        },
+        { role: 'krishna', text: 'I could not reach you just now — your words are here; we will pick this up again.' },
       ]);
     } finally {
       setSending(false);

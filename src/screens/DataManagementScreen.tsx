@@ -8,7 +8,6 @@ import {
   Linking,
   TouchableOpacity,
   ActivityIndicator,
-  Switch,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -16,8 +15,6 @@ import { DharmaDesignSystem } from '../constants/DharmaDesignSystem';
 import LocalStorageService from '../services/localStorageService';
 import AnalyticsService from '../services/analyticsService';
 import { deleteAccount } from '../services/supabaseClient';
-import aiConsentService from '../services/aiConsentService';
-import { useAiConsent } from '../hooks/useAiConsent';
 
 const C = DharmaDesignSystem.colors;
 const S = DharmaDesignSystem.spacing;
@@ -27,7 +24,6 @@ const PRIVACY_POLICY_URL = 'https://tgarg93.github.io/bhagavad-gita-app/privacy-
 
 const DataManagementScreen: React.FC = () => {
   const [loading, setLoading] = useState(false);
-  const consent = useAiConsent();
 
   const handleDeleteAccount = () => {
     Alert.alert(
@@ -46,7 +42,6 @@ const DataManagementScreen: React.FC = () => {
               await deleteAccount();
               await LocalStorageService.clearAllData();
               await AnalyticsService.clearAnalyticsData();
-              await aiConsentService.revoke();
               Alert.alert('Deleted', 'Your account and all data have been erased. Please restart the app.');
             } catch {
               Alert.alert('Something went wrong', 'We could not delete your account. Please try again.');
@@ -70,33 +65,13 @@ const DataManagementScreen: React.FC = () => {
           </View>
           <Text style={styles.bodyText}>
             Your progress and reflections stay on this device and are backed up to a
-            private, encrypted account. If you allow it, messages you send to Krishna
-            are processed by Google Gemini to generate replies. We never sell your
+            private, encrypted account. Messages you send to Krishna, and reflections
+            Krishna replies to, are processed by Google Gemini to generate replies. We never sell your
             data or show ads.
           </Text>
           <TouchableOpacity onPress={() => Linking.openURL(PRIVACY_POLICY_URL)} hitSlop={8}>
             <Text style={styles.link}>Read the full Privacy Policy →</Text>
           </TouchableOpacity>
-        </View>
-
-        {/* AI permission (App Store 5.1.2(i)) — the same decision the consent card asks for */}
-        <View style={styles.card}>
-          <View style={styles.switchRow}>
-            <View style={styles.switchText}>
-              <Text style={styles.cardTitle}>Ask Krishna (AI)</Text>
-              <Text style={styles.bodyText}>
-                {consent.granted
-                  ? 'On. Your messages, plus your first name, interests, and related reflections, are sent to Google Gemini to generate replies.'
-                  : 'Off. Nothing is sent to Google. Krishna won\'t reply to chats or reflections, and written answers are self-marked.'}
-              </Text>
-            </View>
-            <Switch
-              value={consent.granted}
-              onValueChange={on => (on ? aiConsentService.grant() : aiConsentService.revoke())}
-              trackColor={{ true: C.primary.deepSaffron, false: C.neutrals.gentleMist }}
-              accessibilityLabel="Allow Ask Krishna to send data to Google Gemini"
-            />
-          </View>
         </View>
 
         {/* Delete */}
@@ -139,15 +114,6 @@ const styles = StyleSheet.create({
     padding: S.md,
     borderLeftWidth: 2,
     borderLeftColor: C.primary.peacockTeal,
-  },
-  switchRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: S.md,
-  },
-  switchText: {
-    flex: 1,
-    gap: 4,
   },
   dangerCard: {
     borderLeftColor: C.sacred.warningRed,

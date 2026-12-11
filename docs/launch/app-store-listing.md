@@ -118,7 +118,7 @@ Paste into App Review Information → Notes. No demo account is needed.
 
 > Dharma requires no sign-in. On first launch an anonymous account is created silently, which only backs up learning progress.
 >
-> **AI feature (Ask Krishna):** a chat tab, plus a floating button in the reader, where users ask questions about what they are reading. Replies come from Google's Gemini API through our own server (the API key is never in the app). Before first use, the app asks for explicit permission to send the user's messages and profile context to Google. Every chat screen shows a persistent label saying the replies are AI-generated, not a real person, and not professional advice. Usage is limited to 5 messages per day.
+> **AI feature (Ask Krishna):** a chat tab, plus a floating button in the reader, where users ask questions about what they are reading. Replies come from Google's Gemini API through our own server (the API key is never in the app). Every chat screen shows a persistent label saying the replies are AI-generated, not a real person, and not professional advice. Usage is limited to 5 messages per day.
 >
 > **Account deletion:** You tab → Settings (gear icon) → Account & data → "Delete account & all data". This permanently deletes the data on the device and on our server.
 >
@@ -149,7 +149,7 @@ Capture with TEMP-VERIFY auto-navigation on the 16 Pro Max simulator, then remov
 
 ## 7. Submission checklist
 
-- [x] B1 AI consent sheet built + verified (6f8a49e)
+- [~] B1 AI consent: **skipped by owner decision (2026-12-11)** — accepted rejection risk under 5.1.2(i); disclosure lives in the privacy policy + in-chat AI label. If rejected: add a one-tap consent card (reverted implementation in 6f8a49e).
 - [ ] B2 privacy policy updated (done in `site/`) + deployed to gh-pages
 - [ ] B3 support page written (`site/support.html`) + deployed to gh-pages
 - [x] B4 iPad off (6f8a49e)

@@ -9,7 +9,6 @@
 import { GEMINI_CONFIG as CONFIG, CHAT_GENERATION_CONFIG, KRISHNA_PERSONA } from '../config/geminiConfig';
 import { supabase, supabaseEnabled, ensureSignedIn, SUPABASE_URL, SUPABASE_ANON_KEY } from './supabaseClient';
 import { capture, reportBackendIssue } from './telemetryService';
-import aiConsentService, { AiConsentRequiredError } from './aiConsentService';
 import chatQuotaService, { ChatLimitError } from './chatQuotaService';
 
 export interface GeminiMessage {
@@ -74,8 +73,6 @@ class GeminiService {
     contents: GeminiContent[],
     generationConfig: Record<string, unknown> = CONFIG.generationConfig
   ): Promise<string> {
-    // Nothing leaves the device for Gemini without explicit permission.
-    if (!(await aiConsentService.load())) throw new AiConsentRequiredError();
     if (!supabase) {
       throw new Error('AI proxy is not configured');
     }
@@ -125,10 +122,6 @@ class GeminiService {
   ): Promise<string> {
     return new Promise((resolve, reject) => {
       (async () => {
-        if (!(await aiConsentService.load())) {
-          reject(new AiConsentRequiredError());
-          return;
-        }
         if (!supabase || !SUPABASE_URL) {
           reject(new Error('AI proxy is not configured'));
           return;

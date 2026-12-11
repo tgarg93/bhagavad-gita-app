@@ -11,7 +11,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { DharmaDesignSystem } from '../constants/DharmaDesignSystem';
 import LocalStorageService, { ReflectionContentType, ReflectionEntry, ReflectionTurn } from '../services/localStorageService';
 import { geminiService, isAuthError } from '../services/geminiService';
-import { isAiConsentError, AI_CONSENT_NEEDED_REPLY } from '../services/aiConsentService';
 import krishnaContext from '../services/krishnaContextService';
 import { userKnowledge } from '../services/userKnowledgeService';
 import { Bubble, AVATAR } from './Bubble';
@@ -214,8 +213,6 @@ const ChapterReflection: React.FC<ChapterReflectionProps> = ({
         } catch (error) {
           entry.krishnaResponse = isAuthError(error)
             ? undefined
-            : isAiConsentError(error)
-            ? AI_CONSENT_NEEDED_REPLY
             : 'I could not reach you just now — but your words are saved. Return when you are online and we will reflect on this together.';
         }
         await LocalStorageService.saveReflection(entry);
@@ -232,12 +229,10 @@ const ChapterReflection: React.FC<ChapterReflectionProps> = ({
             contextBlock,
           });
           entry.thread = [...entry.thread, { role: 'krishna', text: reply, at: new Date().toISOString() }];
-        } catch (error) {
+        } catch {
           entry.thread = [...entry.thread, {
             role: 'krishna',
-            text: isAiConsentError(error)
-              ? AI_CONSENT_NEEDED_REPLY
-              : 'I could not reach you just now — your words are saved; we will pick this up again.',
+            text: 'I could not reach you just now — your words are saved; we will pick this up again.',
             at: new Date().toISOString(),
           }];
         }

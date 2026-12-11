@@ -25,14 +25,11 @@ import { getDailyAtom } from '../data/dailyAtoms';
 import { useKrishnaChat, buildSuggestedChips, DAILY_CHAT_LIMIT } from '../hooks/useKrishnaChat';
 import { capture } from '../services/telemetryService';
 import AiDisclaimer from '../components/AiDisclaimer';
-import AiConsentCard from '../components/AiConsentCard';
-import { useAiConsent } from '../hooks/useAiConsent';
 
 const AskKrishnaScreen: React.FC = () => {
   // Today's chai question leads the suggestions — the brief's hand-off
   const todaysPrompt = React.useRef(getDailyAtom().krishnaPrompt).current;
   const isFocused = useIsFocused();
-  const consent = useAiConsent();
   const [apiKey, setApiKey] = useState('');
   const [showApiKeyInput, setShowApiKeyInput] = useState(false);
   const scrollViewRef = useRef<ScrollView>(null);
@@ -176,10 +173,6 @@ const AskKrishnaScreen: React.FC = () => {
         }
       />
 
-      {consent.loaded && !consent.granted ? (
-        <AiConsentCard source="tab" />
-      ) : (
-      <>
       {chat.discussing.type === 'verse' && chat.discussing.chapter && (
         <View style={styles.discussingChip}>
           <Ionicons name="book-outline" size={14} color={DharmaDesignSystem.colors.primary.peacockTeal} />
@@ -258,8 +251,6 @@ const AskKrishnaScreen: React.FC = () => {
         </View>
         <AiDisclaimer />
       </KeyboardAvoidingView>
-      </>
-      )}
 
     </SafeAreaView>
   );

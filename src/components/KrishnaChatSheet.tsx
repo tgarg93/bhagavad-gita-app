@@ -32,8 +32,6 @@ import { RATE_LIMITS } from '../config/geminiConfig';
 import { getDailyAtom } from '../data/dailyAtoms';
 import { useKrishnaChat, buildSuggestedChips, DAILY_CHAT_LIMIT } from '../hooks/useKrishnaChat';
 import AiDisclaimer from './AiDisclaimer';
-import AiConsentCard from './AiConsentCard';
-import { useAiConsent } from '../hooks/useAiConsent';
 
 const C = DharmaDesignSystem.colors;
 const AVATAR = 30;
@@ -55,8 +53,6 @@ const KrishnaChatSheet: React.FC<{
   const todaysPrompt = useRef(getDailyAtom().krishnaPrompt).current;
   const scrollViewRef = useRef<ScrollView>(null);
   const chat = useKrishnaChat({ active: visible });
-  const consent = useAiConsent();
-  const needsConsent = consent.loaded && !consent.granted;
 
   // Follow both new messages AND the last bubble growing as a reply streams in.
   const lastMessageLength =
@@ -108,9 +104,7 @@ const KrishnaChatSheet: React.FC<{
               </View>
             )}
 
-            {needsConsent ? (
-              <AiConsentCard source="sheet" onDecline={onClose} />
-            ) : chat.initError ? (
+            {chat.initError ? (
               <View style={styles.retryWrap}>
                 <Text style={styles.retryText}>
                   Krishna is unreachable right now — check your connection and try again.
@@ -153,7 +147,7 @@ const KrishnaChatSheet: React.FC<{
               </ScrollView>
             )}
 
-            {!needsConsent && !chat.initError && (
+            {!chat.initError && (
               <>
                 {chat.remainingToday !== null && (
                   <Text style={styles.quotaCaption}>
