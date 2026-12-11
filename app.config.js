@@ -69,7 +69,7 @@ export default {
       "**/*"
     ],
     ios: {
-      supportsTablet: true,
+      supportsTablet: false,
       bundleIdentifier: "com.tushargarg.dharma",
       // Remote push (win-back, §4.1). Declared here so a future `expo prebuild`
       // regenerates the entitlement; the committed ios/Dharma.entitlements
