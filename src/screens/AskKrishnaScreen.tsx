@@ -103,7 +103,7 @@ const AskKrishnaScreen: React.FC = () => {
   // Same bubbles as the reflection conversations — avatar beside the bubble
   const renderMessage = (message: GeminiMessage) => (
     <View key={message.id} style={styles.messageSpacing}>
-      <Bubble role={message.isUser ? 'user' : 'krishna'} text={message.text} />
+      <Bubble role={message.isUser ? 'user' : 'krishna'} text={message.text} rich />
     </View>
   );
 

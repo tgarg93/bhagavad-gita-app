@@ -65,7 +65,7 @@ const KrishnaChatSheet: React.FC<{
 
   const renderMessage = (message: GeminiMessage) => (
     <View key={message.id} style={styles.messageSpacing}>
-      <Bubble role={message.isUser ? 'user' : 'krishna'} text={message.text} />
+      <Bubble role={message.isUser ? 'user' : 'krishna'} text={message.text} rich />
     </View>
   );
 
