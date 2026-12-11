@@ -6,13 +6,55 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY") ?? "";
-// gemini-2.0-flash: stable, non-thinking, with a far higher free-tier daily
-// quota than the gemini-flash-latest alias (capped at 20 req/day). Override via
-// the GEMINI_MODEL secret without a redeploy.
-const GEMINI_MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-2.0-flash";
+// gemini-flash-lite-latest since Dec 2026 (gemini-2.0-flash was retired → 404
+// for every request, silently, for months). Rejects thinkingBudget:0. Override
+// via the GEMINI_MODEL secret without a redeploy.
+const GEMINI_MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-flash-lite-latest";
 const MINUTE_LIMIT = Number(Deno.env.get("AI_MINUTE_LIMIT") ?? "10");
 const DAY_LIMIT = Number(Deno.env.get("AI_DAY_LIMIT") ?? "60");
 const MAX_BODY_BYTES = 64_000;
+
+// Server-side Sentry reporting for upstream failures. The app degrades
+// gracefully when the proxy fails (fallback bubble, no crash), so without this
+// an outage is invisible: the 2026 model retirement 404'd every request for
+// four months with zero Sentry signal. Raw envelope POST, no SDK. Events carry
+// status/model/Gemini's own error text only — never prompts, replies, or user
+// ids (telemetry privacy contract). No-op when SENTRY_DSN is unset.
+const SENTRY_DSN = Deno.env.get("SENTRY_DSN") ?? "";
+function reportToSentry(kind: string, extra: Record<string, unknown>) {
+  if (!SENTRY_DSN) return;
+  let endpoint: string;
+  try {
+    const u = new URL(SENTRY_DSN);
+    endpoint = `${u.protocol}//${u.host}/api${u.pathname.replace(/\/$/, "")}/envelope/`;
+  } catch {
+    return;
+  }
+  const eventId = crypto.randomUUID().replace(/-/g, "");
+  const status = String(extra.status ?? "none");
+  const event = {
+    event_id: eventId,
+    timestamp: Date.now() / 1000,
+    platform: "javascript",
+    level: "error",
+    logger: "gemini-proxy",
+    environment: "production",
+    message: { formatted: `gemini-proxy ${kind} (status ${status}, model ${GEMINI_MODEL})` },
+    // One Sentry issue per failure kind + status, however many users hit it.
+    fingerprint: ["gemini-proxy", kind, status],
+    tags: { source: "gemini-proxy", kind, upstream_status: status, model: GEMINI_MODEL },
+    extra,
+  };
+  const envelope = [
+    JSON.stringify({ event_id: eventId, dsn: SENTRY_DSN, sent_at: new Date().toISOString() }),
+    JSON.stringify({ type: "event" }),
+    JSON.stringify(event),
+  ].join("\n");
+  const p = fetch(endpoint, { method: "POST", body: envelope }).catch(() => {});
+  // Keep the isolate alive for the report without delaying the response.
+  (globalThis as { EdgeRuntime?: { waitUntil?: (p: Promise<unknown>) => void } })
+    .EdgeRuntime?.waitUntil?.(p);
+}
 
 const admin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -66,6 +108,7 @@ Deno.serve(async (req) => {
   );
   if (rpcError) {
     console.error("rate-limit rpc failed:", rpcError.message);
+    reportToSentry("rate_limit_rpc_failed", { message: rpcError.message });
     return json({ error: "rate_limit_unavailable" }, 500);
   }
   if (!allowed) return json({ error: "rate_limited" }, 429);
@@ -95,6 +138,7 @@ Deno.serve(async (req) => {
     if (!stream.ok || !stream.body) {
       const detail = await stream.text().catch(() => "");
       console.error("gemini stream error", stream.status, detail.slice(0, 500));
+      reportToSentry("upstream_error", { status: stream.status, stream: true, detail: detail.slice(0, 300) });
       return json({ error: "upstream_error", status: stream.status }, 502);
     }
     return new Response(stream.body, {
@@ -121,6 +165,7 @@ Deno.serve(async (req) => {
   if (!upstream.ok) {
     const detail = await upstream.text();
     console.error("gemini upstream error", upstream.status, detail.slice(0, 500));
+    reportToSentry("upstream_error", { status: upstream.status, stream: false, detail: detail.slice(0, 300) });
     return json({ error: "upstream_error", status: upstream.status }, 502);
   }
 

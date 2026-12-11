@@ -8,7 +8,7 @@
 // they did when it wrapped the Google SDK directly.
 import { GEMINI_CONFIG as CONFIG, CHAT_GENERATION_CONFIG, KRISHNA_PERSONA } from '../config/geminiConfig';
 import { supabase, supabaseEnabled, ensureSignedIn, SUPABASE_URL, SUPABASE_ANON_KEY } from './supabaseClient';
-import { capture } from './telemetryService';
+import { capture, reportBackendIssue } from './telemetryService';
 import chatQuotaService, { ChatLimitError } from './chatQuotaService';
 
 export interface GeminiMessage {
@@ -90,6 +90,7 @@ class GeminiService {
       if (status === 429) {
         throw new Error('429 rate limited: please slow down for a moment');
       }
+      reportBackendIssue('ai_proxy_failure', { status: status ?? 'network', mode: 'buffered' });
       throw new Error(`Proxy error${status ? ` ${status}` : ''}: ${error.message}`);
     }
     const text = (data as { text?: string } | null)?.text;
@@ -183,6 +184,7 @@ class GeminiService {
               return;
             }
             if (xhr.status < 200 || xhr.status >= 300) {
+              reportBackendIssue('ai_proxy_failure', { status: xhr.status, mode: 'stream' });
               reject(new Error(`Proxy error ${xhr.status}: stream failed`));
               return;
             }
@@ -197,6 +199,7 @@ class GeminiService {
         xhr.onerror = () => {
           if (settled) return;
           settled = true;
+          reportBackendIssue('ai_proxy_failure', { status: 'network', mode: 'stream' });
           reject(new Error('Network error contacting AI proxy'));
         };
 

@@ -11,14 +11,15 @@ const SAFETY_SETTINGS = [
 ];
 
 export const GEMINI_CONFIG = {
-  // gemini-2.0-flash: chosen for its far higher free-tier daily quota than the
-  // gemini-flash-latest alias (which resolved to a preview model capped at 20
-  // requests/day, shared across all users — unusable). 2.0-flash is a stable,
-  // NON-thinking model, so no thinkingConfig here (it 400s on non-thinking
-  // models) and replies are naturally fast. The proxy's GEMINI_MODEL env can
-  // still override this without a client change. Move to the paid tier before
-  // launch regardless — free limits don't serve a real userbase.
-  model: 'gemini-2.0-flash',
+  // gemini-flash-lite-latest (Dec 2026): gemini-2.0-flash was retired (404),
+  // 2.5-flash/2.5-flash-lite are closed to this key's project (404), and
+  // gemini-flash-latest is a thinking preview that 503s and takes 20-60s on the
+  // free tier. flash-lite-latest answers in ~1.5s. It REJECTS
+  // thinkingBudget:0 (400), so never send a thinkingConfig budget here.
+  // Informational only: the model actually used is the proxy's GEMINI_MODEL
+  // Supabase secret (falls back to the default in gemini-proxy/index.ts).
+  // Free tier still; move to paid before real traffic.
+  model: 'gemini-flash-lite-latest',
 
   // Generation Configuration
   generationConfig: {

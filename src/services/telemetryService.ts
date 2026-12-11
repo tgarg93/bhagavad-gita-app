@@ -65,3 +65,31 @@ export function trackScreen(name: string): void {
     // analytics must never break the app
   }
 }
+
+// Handled-but-bad backend failures (AI proxy down, Supabase unreachable). The
+// app degrades gracefully on these, so they never crash into the ErrorBoundary
+// and were invisible to Sentry; this makes an outage show up as an issue.
+// Throttled to once per kind+status per app session so one user stuck offline
+// can't flood the project. Tags carry status codes only — never chat text.
+const reportedIssues = new Set<string>();
+export function reportBackendIssue(
+  kind: string,
+  tags: Record<string, string | number | undefined> = {}
+): void {
+  if (!SENTRY_DSN) return;
+  const status = String(tags.status ?? 'none');
+  const key = `${kind}:${status}`;
+  if (reportedIssues.has(key)) return;
+  reportedIssues.add(key);
+  try {
+    Sentry.captureMessage(`${kind} (status ${status})`, {
+      level: 'error',
+      fingerprint: ['backend-issue', kind, status],
+      tags: { source: 'app', kind, status, ...Object.fromEntries(
+        Object.entries(tags).filter(([, v]) => v !== undefined).map(([k, v]) => [k, String(v)])
+      ) },
+    });
+  } catch {
+    // telemetry must never break the app
+  }
+}
