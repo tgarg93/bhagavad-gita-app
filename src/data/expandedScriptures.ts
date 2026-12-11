@@ -3,6 +3,7 @@
 
 // Image imports for proper asset handling
 const bhagavadGitaCover = require('../../assets/images/covers/bhagavad-gita-cover.png');
+const vishnuPuranaCover = require('../../assets/images/covers/vishnu-purana-cover.png');
 
 export interface Scripture {
   id: string;
@@ -416,8 +417,8 @@ export const expandedScripturesData: Scripture[] = [
     podcastSeries: [],
     relatedScriptures: ['bhagavad-gita', 'bhagavata-purana'],
     images: {
-      heroImage: '/images/scriptures/vishnu-purana-hero.jpg',
-      iconImage: '/images/scriptures/vishnu-purana-icon.jpg'
+      heroImage: vishnuPuranaCover,
+      iconImage: vishnuPuranaCover
     },
     modernRelevance: 'Helps understand the Hindu concept of time, purpose of existence, and finding divine presence in daily life',
     readingGuide: {

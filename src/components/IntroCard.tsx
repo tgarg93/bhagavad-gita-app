@@ -9,6 +9,7 @@ import { DharmaDesignSystem } from '../constants/DharmaDesignSystem';
 import { NarrativeSection } from '../data/narrativeTypes';
 import GuidePanel from './GuidePanel';
 import LearnList from './LearnList';
+import RichText from './RichText';
 
 const C = DharmaDesignSystem.colors;
 
@@ -25,7 +26,7 @@ const IntroCard: React.FC<Props> = ({ section, learnItems, minutes, getTextStyle
     <Text style={styles.eyebrow}>{section.title}</Text>
     <GuidePanel>
       {!!section.storyText && (
-        <Text style={getTextStyle(styles.framing)}>{section.storyText}</Text>
+        <RichText text={section.storyText} style={getTextStyle(styles.framing)} />
       )}
       <Text style={styles.learnHead}>You'll learn</Text>
       <LearnList items={learnItems} getTextStyle={getTextStyle} />

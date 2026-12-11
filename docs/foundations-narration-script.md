@@ -52,7 +52,20 @@ Vaishnava **VUYSH-nuh-vuh** · Shaiva **SHY-vuh** · Shakta **SHAAK-tuh** · Sma
 
 **Texts / festivals:** Mahabharata **muh-haa-BHAA-rut** · Ramayana **raa-MAA-yuh-nuh** ·
 Bhagavad Gita **BHUH-guh-vud GEE-taa** · Gita **GEE-taa** · Diwali **dee-VAA-lee** · Holi **HOH-lee** ·
-Navaratri **nuh-vuh-RAAT-ree** · Janmashtami **junm-AASH-tuh-mee**
+Navaratri **nuh-vuh-RAAT-ree** · Janmashtami **junm-AASH-tuh-mee** · Deepavali **dee-PAA-vuh-lee** ·
+dīpa **DEE-puh** · āvali **AA-vuh-lee** · Amavasya **uh-maa-VAAS-yaa** · Kartika **KAAR-tik** ·
+diya **DEE-yaa** · rangoli **rung-GOH-lee** · Dhanteras **dhun-TAY-rus** · Naraka Chaturdashi **NUH-ruh-kuh chuh-TOOR-duh-shee** ·
+Narakasura **nuh-ruh-KAA-soo-ruh** · Bhai Dooj **BHAA-ee DOOJ** · Bhagavata **BHAA-guh-vut** · Brihadaranyaka **bri-huh-daa-RUN-yuh-kuh**
+
+**Holi:** Prahlada **pruh-HLAAD** · Holika **HOH-lih-kaa** · Holika Dahan **HOH-lih-kaa DUH-hun** · Hiranyakashipu **hih-run-yuh-KUSH-ih-poo** · Narasimha **nuh-ruh-SIM-huh** · Radha **RAA-dhaa** · Yashoda **yuh-SHOH-daa** · gulal **goo-LAAL** · Rangwali **rung-WAA-lee** · Phalguna **FUHL-goo-nuh** · Braj **BRUJ** · Barsana **bur-SAA-naa** · "bura na mano, Holi hai" **boo-RAA nuh MAA-no, HOH-lee hai**
+
+**Navratri:** garba **GUR-baa** · garbha-deep **GUR-buh DEEP** · Ghatasthapana **ghuh-tuhs-THAA-puh-nuh** · kanya puja **KUN-yaa POO-jaa** · tikka **TIK-kaa** · pandal **PUN-duhl** · Vijayadashami **vih-juh-yuh-DUH-shuh-mee** · Sharad **SHUH-rud** · Devi Mahatmya **DAY-vee muh-HAAT-myuh** · Mahishasura **muh-hih-SHAA-soo-ruh**
+
+**Ganesh Chaturthi:** visarjan **vih-SUR-jun** · modak **MOH-duck** · Ganpati **GUN-puh-tee** · arati **AA-ruh-tee** · pranapratishtha **praa-nuh-pruh-TISH-tuh** · ganas **GUH-nuhz** · Bhadrapada **BHUH-druh-puh-duh** · sarvajanik **sur-vuh-JUN-ick** · Syamantaka **shyaa-MUN-tuh-kuh** · Lokmanya Tilak **lohk-MUN-yuh TIH-luck** · Ganeshotsav **guh-NAY-shoat-suv** · "Ganpati Bappa Morya" **GUN-puh-tee BUP-paa MOR-yaa**
+
+**Janmashtami:** Gokul **GOH-kool** · Shesha **SHAY-shuh** · Balarama **buh-luh-RAA-muh** · Yogamaya **YOH-guh-maa-yaa** · makhan **MUH-khun** · dahi handi **DUH-hee HUN-dee** · Kurukshetra **koo-rook-SHAY-truh** · ashtami **UHSH-tuh-mee** · janma **JUN-muh** · Janmashtami **junm-AASH-tuh-mee**
+
+**Places:** *(this group lives in `pronunciation.mjs` — mirrored here as touched)* Ayodhya **uh-YOHD-yaa** · Lanka **LAHNG-kaa** · Mithila **MITH-ih-laa** · Kailash **ky-LAASH** · Vrindavan **VRIN-daa-vun** · Govardhan **go-VUR-dhun**
 
 (Common English-adopted words — yoga, guru — are left plain; the voice handles them.)
 

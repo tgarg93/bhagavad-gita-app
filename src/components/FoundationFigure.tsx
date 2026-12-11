@@ -11,7 +11,7 @@
 // Arrowheads are drawn as explicit <Path> triangles rather than SVG <Marker>,
 // which react-native-svg supports unevenly across platforms.
 import React from 'react';
-import { View, Text, Animated, StyleSheet } from 'react-native';
+import { View, Text, Animated, StyleSheet, Image } from 'react-native';
 import Svg, {
   Rect,
   Circle,
@@ -47,10 +47,15 @@ import {
   TURMERIC,
   RULE,
 } from './figures/figurePrimitives';
+import { getDeityPortrait } from '../data/deityPortraits';
 
 // Animated SVG primitives for the two bespoke figures (salt dissolve, breath loop).
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
+// Group transform is the safe animation path on Fabric — never animate a Circle's
+// cx/cy/r directly (animating `r` on react-native-svg under the New Architecture
+// crashes natively); move/scale a wrapping <G> instead. See BreatheAlong.
+const AnimatedG = Animated.createAnimatedComponent(G);
 
 // Illustration-only palette for the Core-Ideas scenes (matches the approved
 // Wave 0 Act 3 artifact). Kept local — these are scene colours, not design tokens.
@@ -406,12 +411,17 @@ const BREATH_F = [0, 0.091, 0.163, 0.225, 0.284, 0.43, 0.623, 0.825, 1];
 const BREATH_X = [10, 30.4, 53.1, 76.8, 100, 157.8, 232.5, 310.9, 380];
 const BREATH_Y = [110, 79.8, 62.3, 54, 52, 60.8, 80.3, 100.1, 110];
 const BREATH_INHALE_FRAC = 0.284;
+// The dot rides the curve via a <G> translate (not animated cx/cy) and the halo
+// swells via a <G> scale (not animated r) — animating a Circle's geometry attrs,
+// r especially, crashes react-native-svg on Fabric. Circles are drawn at the
+// origin; the group transforms carry all the motion.
+const HALO_BASE_R = 20;
 const BreatheAlong: React.FC<{ active?: boolean }> = ({ active }) => {
   const t = useBreathLoop(active, BREATH_INHALE_FRAC);
-  const cx = t.interpolate({ inputRange: BREATH_F, outputRange: BREATH_X });
-  const cy = t.interpolate({ inputRange: BREATH_F, outputRange: BREATH_Y });
-  // halo swells on the in-breath, softens on the out
-  const haloR = t.interpolate({ inputRange: [0, BREATH_INHALE_FRAC, 1], outputRange: [15, 26, 15] });
+  const tx = t.interpolate({ inputRange: BREATH_F, outputRange: BREATH_X });
+  const ty = t.interpolate({ inputRange: BREATH_F, outputRange: BREATH_Y });
+  // halo swells on the in-breath, softens on the out (0.75·20≈15 → 1.3·20=26 → 15)
+  const haloScale = t.interpolate({ inputRange: [0, BREATH_INHALE_FRAC, 1], outputRange: [0.75, 1.3, 0.75] });
   return (
     <SceneFigure caption="Breathe with the dot — in for four, out for six." active={active} animate={false}>
       <Svg width="100%" height={200} viewBox="0 0 390 200">
@@ -432,8 +442,12 @@ const BreatheAlong: React.FC<{ active?: boolean }> = ({ active }) => {
         <Rect x={0} y={0} width={390} height={200} fill="url(#b-bg)" />
         <Line x1={0} y1={110} x2={390} y2={110} stroke={TEAL} strokeWidth={1} strokeDasharray="2 6" opacity={0.3} />
         <Path d={BREATH_PATH} fill="none" stroke="url(#b-wave)" strokeWidth={4.5} strokeLinecap="round" />
-        <AnimatedCircle cx={cx} cy={cy} r={haloR} fill="url(#b-dot)" />
-        <AnimatedCircle cx={cx} cy={cy} r={7} fill={TEAL} />
+        <AnimatedG transform={[{ translateX: tx }, { translateY: ty }]}>
+          <AnimatedG transform={[{ scale: haloScale }]}>
+            <Circle cx={0} cy={0} r={HALO_BASE_R} fill="url(#b-dot)" />
+          </AnimatedG>
+          <Circle cx={0} cy={0} r={7} fill={TEAL} />
+        </AnimatedG>
         <SvgText x={86} y={38} fontSize={11} fontWeight="700" fill={TEAL}>in · four</SvgText>
         <SvgText x={252} y={150} fontSize={11} fontWeight="700" fontStyle="italic" fill={TEAL}>out — long and slow · six</SvgText>
       </Svg>
@@ -1137,6 +1151,188 @@ const Shelves = () => (
   </Figure>
 );
 
+// ── The gods, at a glance ────────────────────────────────────────────────────
+// The closing figure of "The Gods" (f-faces-map): the whole cast as circular
+// headshots, tied by relationship. Unlike every other figure in this file it is
+// laid out in normal flex flow — bands and columns of real Views, not the SVG
+// canvas — so faces, ties and labels can never overlap however the labels reflow.
+// Portraits resolve through getDeityPortrait; anyone without art yet (Vishnu and
+// the consort goddesses / Rama's kin) shows a tinted monogram disc, and the real
+// face drops in the moment its art lands in deityPortraits.ts.
+type MapNode = {
+  id?: string; // deity id → portrait; absent → monogram
+  name: string;
+  role: string;
+  initial?: string; // monogram letter when there is no portrait
+  tone?: 'goddess' | 'vishnu' | 'kin'; // monogram tint
+  lead?: boolean; // slightly larger disc for a primary deity
+};
+
+// Monogram tints, one per relationship family. Border + letter use the token
+// colour; the fill is a fixed low-opacity wash (kept literal so no runtime hex
+// maths is needed).
+const MONO_TONE = {
+  goddess: { color: PINK, bg: 'rgba(190,94,120,0.12)' },
+  vishnu: { color: TEAL, bg: 'rgba(28,124,130,0.12)' },
+  kin: { color: SAFFRON, bg: 'rgba(222,115,39,0.12)' },
+} as const;
+const MAP_RING = 'rgba(184,145,47,0.5)';
+
+const MapDisc: React.FC<{ node: MapNode }> = ({ node }) => {
+  const src = node.id ? getDeityPortrait(node.id) : null;
+  const size = node.lead ? 64 : 56;
+  if (src != null) {
+    return (
+      <Image
+        source={src}
+        resizeMode="cover"
+        style={{
+          width: size,
+          height: size,
+          borderRadius: size / 2,
+          borderWidth: 2.5,
+          borderColor: MAP_RING,
+          backgroundColor: '#fff',
+        }}
+      />
+    );
+  }
+  const tint = MONO_TONE[node.tone ?? 'goddess'];
+  return (
+    <View
+      style={[
+        mapStyles.mono,
+        {
+          width: size,
+          height: size,
+          borderRadius: size / 2,
+          borderColor: tint.color,
+          backgroundColor: tint.bg,
+        },
+      ]}
+    >
+      <Text style={[mapStyles.monoText, { color: tint.color }]}>
+        {node.initial ?? node.name.charAt(0)}
+      </Text>
+    </View>
+  );
+};
+
+const MapNodeView: React.FC<{ node: MapNode }> = ({ node }) => (
+  <View style={mapStyles.node}>
+    <MapDisc node={node} />
+    <Text style={mapStyles.name}>{node.name}</Text>
+    <Text style={mapStyles.role}>{node.role}</Text>
+  </View>
+);
+
+const Tie: React.FC<{ tone: 'pink' | 'indigo' }> = ({ tone }) => (
+  <View
+    style={[
+      mapStyles.tie,
+      tone === 'pink'
+        ? { borderColor: PINK, borderStyle: 'dashed' }
+        : { borderColor: INDIGO },
+    ]}
+  />
+);
+
+const Connector: React.FC<{ label: string; tone: 'teal' | 'saffron' }> = ({ label, tone }) => {
+  const c = tone === 'teal' ? TEAL : SAFFRON;
+  return (
+    <View style={mapStyles.connector}>
+      <Text style={[mapStyles.connectorLabel, { color: c }]}>{label}</Text>
+      <View style={[mapStyles.stem, { backgroundColor: c }]} />
+      <View style={[mapStyles.arrowHead, { borderTopColor: c }]} />
+    </View>
+  );
+};
+
+const GodsFamilyMap: React.FC<{ active?: boolean }> = ({ active }) => (
+  <BuildIn active={active}>
+    <View style={mapStyles.wrap}>
+      {/* Band 1 — the Trimurti, each god above his goddess; Shiva's column
+          continues down to their son. */}
+      <Text style={mapStyles.bandHead}>
+        The Trimurti — and each god acts through his goddess (his power)
+      </Text>
+      <View style={mapStyles.trimurti}>
+        <View style={mapStyles.col}>
+          <MapNodeView node={{ id: 'brahma', name: 'Brahma', role: 'the creator', lead: true }} />
+          <Tie tone="pink" />
+          <MapNodeView node={{ name: 'Saraswati', role: 'his shakti · knowledge', initial: 'S', tone: 'goddess' }} />
+        </View>
+        <View style={mapStyles.col}>
+          <MapNodeView node={{ name: 'Vishnu', role: 'the preserver', initial: 'V', tone: 'vishnu', lead: true }} />
+          <Tie tone="pink" />
+          <MapNodeView node={{ name: 'Lakshmi', role: 'his shakti · fortune', initial: 'L', tone: 'goddess' }} />
+        </View>
+        <View style={mapStyles.col}>
+          <MapNodeView node={{ id: 'shiva', name: 'Shiva', role: 'the destroyer', lead: true }} />
+          <Tie tone="pink" />
+          <MapNodeView node={{ id: 'durga', name: 'Parvati', role: 'his shakti · the Goddess (Durga, Kali)' }} />
+          <Tie tone="indigo" />
+          <MapNodeView node={{ id: 'ganesha', name: 'Ganesha', role: 'their son · greeted first' }} />
+        </View>
+      </View>
+
+      {/* Band 2 — Vishnu's descents */}
+      <Connector label="Vishnu comes down as —" tone="teal" />
+      <View style={mapStyles.row}>
+        <MapNodeView node={{ id: 'rama', name: 'Rama', role: 'the Ramayana', lead: true }} />
+        <MapNodeView node={{ id: 'krishna', name: 'Krishna', role: 'the Gita', lead: true }} />
+      </View>
+
+      {/* Band 3 — Rama's circle */}
+      <Connector label="and around Rama —" tone="saffron" />
+      <Text style={mapStyles.bandHead}>Rama’s circle</Text>
+      <View style={mapStyles.row}>
+        <MapNodeView node={{ name: 'Sita', role: 'his wife', initial: 'S', tone: 'kin' }} />
+        <MapNodeView node={{ name: 'Lakshmana', role: 'his brother', initial: 'L', tone: 'kin' }} />
+        <MapNodeView node={{ id: 'hanuman', name: 'Hanuman', role: 'serves, wants nothing' }} />
+      </View>
+    </View>
+    <Caption>A handful of names, and almost any Hindu story becomes readable.</Caption>
+  </BuildIn>
+);
+
+const mapStyles = StyleSheet.create({
+  wrap: { paddingTop: 4, paddingBottom: 2 },
+  bandHead: {
+    fontSize: 10.5,
+    lineHeight: 15,
+    letterSpacing: 1.1,
+    textTransform: 'uppercase',
+    fontWeight: '700',
+    color: SOFT,
+    textAlign: 'center',
+    alignSelf: 'center',
+    maxWidth: 300,
+    marginBottom: 12,
+  },
+  trimurti: { flexDirection: 'row', alignItems: 'flex-start' },
+  col: { flex: 1, alignItems: 'center' },
+  node: { alignItems: 'center', width: '100%' },
+  name: { fontSize: 12, lineHeight: 15, fontWeight: '700', color: INK, marginTop: 6, textAlign: 'center' },
+  role: { fontSize: 9.5, lineHeight: 12.5, color: SOFT, marginTop: 1, textAlign: 'center', maxWidth: 110 },
+  mono: { alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderStyle: 'dashed' },
+  monoText: { fontSize: 22, lineHeight: 26, fontWeight: '700' },
+  tie: { width: 0, height: 18, borderLeftWidth: 2, marginVertical: 3 },
+  connector: { alignItems: 'center', marginTop: 10, marginBottom: 4 },
+  connectorLabel: { fontSize: 12, lineHeight: 16, fontStyle: 'italic', marginBottom: 3, textAlign: 'center' },
+  stem: { width: 2, height: 15 },
+  arrowHead: {
+    width: 0,
+    height: 0,
+    borderLeftWidth: 5,
+    borderRightWidth: 5,
+    borderTopWidth: 7,
+    borderLeftColor: 'transparent',
+    borderRightColor: 'transparent',
+  },
+  row: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', columnGap: 16, rowGap: 10 },
+});
+
 // Figures accept an optional `active` (the section is the visible page) to trigger
 // their build-in; the static ones simply ignore it.
 export const FOUNDATIONS_FIGURES: Record<string, React.FC<{ active?: boolean }>> = {
@@ -1168,6 +1364,7 @@ export const FOUNDATIONS_FIGURES: Record<string, React.FC<{ active?: boolean }>>
   'f-faces-lifeguard': AvatarDescent,
   'f-faces-fire': FlameAndHeat,
   'f-faces-family': FamilyMap,
+  'f-faces-map': GodsFamilyMap,
   'f-library-shelves': Shelves,
   'f-library-two-scenes': TwoEpics,
   'f-library-bow': BowDown,

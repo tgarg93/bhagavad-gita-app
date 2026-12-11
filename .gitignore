@@ -13,6 +13,9 @@ expo-env.d.ts
 .kotlin/
 *.orig.*
 *.jks
+
+# Play Store submit credentials — never commit the service-account key
+play-service-account.json
 *.p8
 *.p12
 *.key

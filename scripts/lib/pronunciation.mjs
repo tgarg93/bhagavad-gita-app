@@ -21,6 +21,21 @@ export const PRONUNCIATION = {
   'ram rajya': 'RAAM RAAJ-yuh',
   'gau mata': 'GOW MAA-taa',
   'uttar pradesh': 'OOT-tuhr pruh-DAYSH',
+  'naraka chaturdashi': 'NUH-ruh-kuh chuh-TOOR-duh-shee',
+  'bhai dooj': 'BHAA-ee DOOJ',
+  'tamaso mā jyotir gamaya': 'tuh-muh-SOH maa JYOH-tir GUH-muh-yuh',
+  'holika dahan': 'HOH-lih-kaa DUH-hun',
+  'bura na mano, holi hai': 'boo-RAA nuh MAA-no, HOH-lee hai',
+  'bura na mano holi hai': 'boo-RAA nuh MAA-no HOH-lee hai',
+  'devi mahatmya': 'DAY-vee muh-HAAT-myuh',
+  'kanya puja': 'KUN-yaa POO-jaa',
+  'garbha-deep': 'GUR-buh DEEP',
+  'ganpati bappa morya': 'GUN-puh-tee BUP-paa MOR-yaa',
+  'lokmanya tilak': 'lohk-MUN-yuh TIH-luck',
+  'dahi handi': 'DUH-hee HUN-dee',
+  'guru-dakshina': 'GOO-roo DUCK-shih-naa',
+  'guru dakshina': 'GOO-roo DUCK-shih-naa',
+  'guru purnima': 'GOO-roo POOR-nih-maa',
 
   // ── concepts ──
   brahman: 'BRUH-mun', atman: 'AAT-mun', dharma: 'DHUR-muh', karma: 'KUR-muh',
@@ -65,7 +80,7 @@ export const PRONUNCIATION = {
   tulsidas: 'TOOL-see-daas', durvasa: 'door-VAA-suh',
 
   // ── places ──
-  ayodhya: 'uh-YOADH-yaa', mithila: 'MITH-ih-laa', lanka: 'LUNG-kaa',
+  ayodhya: 'uh-YOHD-yaa', mithila: 'MITH-ih-laa', lanka: 'LAHNG-kaa',
   kailash: 'ky-LAASH', vrindavan: 'VRIN-daa-vun', govardhan: 'go-VUR-dhun',
   kishkindha: 'kish-KIN-dhaa', mathura: 'MUTH-oo-raa', kashi: 'KAA-shee',
   yamuna: 'YUH-moo-naa', uttar: 'OOT-tuhr', pradesh: 'pruh-DAYSH',
@@ -85,6 +100,44 @@ export const PRONUNCIATION = {
   diwali: 'dee-VAA-lee', holi: 'HOH-lee', navaratri: 'nuh-vuh-RAAT-ree',
   janmashtami: 'junm-AASH-tuh-mee', mandara: 'MUN-duh-ruh', setu: 'SAY-too',
   ganga: 'GUNG-gaa', neelakantha: 'nee-luh-KUN-tuh',
+  // Diwali vocabulary (Aug 2026)
+  deepavali: 'dee-PAA-vuh-lee', 'dīpa': 'DEE-puh', 'āvali': 'AA-vuh-lee',
+  amavasya: 'uh-maa-VAAS-yaa', kartika: 'KAAR-tik', diya: 'DEE-yaa', diyas: 'DEE-yaaz',
+  rangoli: 'rung-GOH-lee', dhanteras: 'dhun-TAY-rus', narakasura: 'nuh-ruh-KAA-soo-ruh',
+  naraka: 'NUH-ruh-kuh', chaturdashi: 'chuh-TOOR-duh-shee', bhagavata: 'BHAA-guh-vut',
+  brihadaranyaka: 'bri-huh-daa-RUN-yuh-kuh',
+  // Holi vocabulary (Aug 2026)
+  prahlada: 'pruh-HLAAD', holika: 'HOH-lih-kaa', hiranyakashipu: 'hih-run-yuh-KUSH-ih-poo',
+  narasimha: 'nuh-ruh-SIM-huh', radha: 'RAA-dhaa', yashoda: 'yuh-SHOH-daa',
+  gulal: 'goo-LAAL', rangwali: 'rung-WAA-lee', phalguna: 'FUHL-goo-nuh', braj: 'BRUJ',
+  barsana: 'bur-SAA-naa',
+  // Navratri vocabulary (Aug 2026)
+  garba: 'GUR-baa', garbha: 'GUR-buh', ghatasthapana: 'ghuh-tuhs-THAA-puh-nuh',
+  kanya: 'KUN-yaa', tikka: 'TIK-kaa', pandal: 'PUN-duhl',
+  vijayadashami: 'vih-juh-yuh-DUH-shuh-mee', sharad: 'SHUH-rud',
+  // Ganesh Chaturthi vocabulary (Aug 2026)
+  visarjan: 'vih-SUR-jun', modak: 'MOH-duck', modaks: 'MOH-ducks', ganpati: 'GUN-puh-tee',
+  arati: 'AA-ruh-tee', pranapratishtha: 'praa-nuh-pruh-TISH-tuh', ganas: 'GUH-nuhz',
+  bhadrapada: 'BHUH-druh-puh-duh', sarvajanik: 'sur-vuh-JUN-ick', syamantaka: 'shyaa-MUN-tuh-kuh',
+  tilak: 'TIH-luck', ganeshotsav: 'guh-NAY-shoat-suv',
+  // Janmashtami vocabulary (Aug 2026)
+  gokul: 'GOH-kool', shesha: 'SHAY-shuh', balarama: 'buh-luh-RAA-muh',
+  yogamaya: 'YOH-guh-maa-yaa', makhan: 'MUH-khun', kurukshetra: 'koo-rook-SHAY-truh',
+  ashtami: 'UHSH-tuh-mee', janma: 'JUN-muh',
+  // Browse-concept vocabulary (Aug 2026)
+  pranayama: 'praa-nuh-YAA-muh', apana: 'uh-PAA-nuh', vyana: 'vee-YAA-nuh',
+  udana: 'oo-DAA-nuh', samana: 'suh-MAA-nuh', prashna: 'PRUSH-nuh', taittiriya: 'ty-tuh-REE-yuh',
+  parampara: 'puh-RUM-puh-raa', ekalavya: 'ay-kuh-LUV-yuh', pranipata: 'pruh-nih-PAA-tuh',
+  pariprashna: 'puh-ree-PRUSH-nuh', seva: 'SAY-vaa', dattatreya: 'dut-taa-TRAY-yuh',
+  sampradaya: 'sum-pruh-DAA-yuh', sampradayas: 'sum-pruh-DAA-yuhz', shvetashvatara: 'shvay-taash-VUH-tuh-ruh',
+  shankara: 'SHUN-kuh-ruh', darshanas: 'DUR-shuh-nuhz', darshana: 'DUR-shuh-nuh',
+  vedanta: 'vay-DAAN-tuh', advaita: 'ud-VYE-tuh', patanjali: 'puh-TUN-juh-lee',
+  linga: 'LING-guh', surya: 'SOOR-yuh', rudra: 'ROO-druh',
+  bhaj: 'BHUJ', sutra: 'SOO-truh', sutras: 'SOO-truhz', shabari: 'SHUH-buh-ree',
+  vidura: 'vih-DOO-ruh', duryodhana: 'door-YOH-dhuh-nuh', dhyana: 'DHYAA-nuh',
+  sanatana: 'suh-NAA-tuh-nuh', mitra: 'MIT-ruh', varuna: 'VUH-roo-nuh', gopala: 'goh-PAA-luh',
+  atharva: 'UT-hur-vuh', yajur: 'YUH-joor', sama: 'SAA-muh',
+  vaishnavas: 'VUYSH-nuh-vuhz', shaivas: 'SHY-vuhz', shaktas: 'SHAAK-tuhz', smartas: 'SMAAR-tuhz',
 };
 
 // Longest keys first, so "sanatana dharma" wins over "dharma", etc.

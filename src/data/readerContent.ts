@@ -255,6 +255,13 @@ function buildReaderContent(
     sources: festival.sources ?? [],
     detailRoute: { name: 'FestivalDetail', params: { festivalId: festival.id } },
     readerLabel: 'Festival',
+    // Interstitial layer — present only on festivals given the Jigyasu rework
+    // (data-presence-driven, like the concept/deity branches above). A festival
+    // without these fields renders exactly as before.
+    kicker: festival.kicker,
+    learnItems: festival.learnItems,
+    bankedTakeaways: festival.bankedTakeaways,
+    handoff: festival.handoff,
   };
 }
 

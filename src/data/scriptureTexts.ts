@@ -46,6 +46,7 @@ const GENERIC_COVER = require('../../assets/images/covers/generic-cover.jpg');
 const RAMAYANA_COVER = require('../../assets/images/covers/ramayana-cover.png');
 const MOKSHA_COVER = require('../../assets/images/covers/moksha-cover.png');
 const SAMSARA_COVER = require('../../assets/images/covers/samsara-cover.png');
+const UPANISHADS_COVER = require('../../assets/images/covers/upanishads-cover.png');
 // Ramayana kanda covers — Modern Editorial Miniature (docs/dharma-illustration-spec.md).
 const BALA_KANDA_COVER = require('../../assets/images/covers/bala-kanda-cover.jpg');
 const AYODHYA_KANDA_COVER = require('../../assets/images/covers/ayodhya-kanda-cover.jpg');
@@ -68,7 +69,7 @@ export const COLLECTIONS: ScriptureCollection[] = [
     sanskritName: 'मुख्य उपनिषद्',
     blurb:
       'The philosophical summit of the Veda, one Upanishad at a time. Short texts, staggering claims: that the self you are and the reality behind everything are one. Start anywhere — each is complete in itself.',
-    coverImage: MOKSHA_COVER,
+    coverImage: UPANISHADS_COVER,
     journeyModule: 1,
     cardId: 'upanishads-collection',
   },
@@ -1006,7 +1007,7 @@ const UPANISHAD_PARTS: ScripturePart[] = [
     sanskritName: 'कठोपनिषद्',
     subtitle: 'A boy, the god of death, and the question no one else would answer',
     order: 3,
-    coverImage: SAMSARA_COVER,
+    coverImage: UPANISHADS_COVER,
     sections: [
       {
         id: 'katha-frame',
@@ -1104,7 +1105,7 @@ const UPANISHAD_PARTS: ScripturePart[] = [
     sanskritName: 'ईशावास्य उपनिषद्',
     subtitle: 'Eighteen verses that hold the whole of Vedanta — renounce, and enjoy',
     order: 1,
-    coverImage: MOKSHA_COVER,
+    coverImage: UPANISHADS_COVER,
     sections: [
       {
         id: 'isha-first-verse',
@@ -1175,7 +1176,7 @@ const UPANISHAD_PARTS: ScripturePart[] = [
     sanskritName: 'केनोपनिषद्',
     subtitle: 'By whom? — the search for the power behind seeing, hearing, and knowing',
     order: 2,
-    coverImage: GENERIC_COVER,
+    coverImage: UPANISHADS_COVER,
     sections: [
       {
         id: 'kena-question',
@@ -1245,7 +1246,7 @@ const UPANISHAD_PARTS: ScripturePart[] = [
     sanskritName: 'मुण्डक उपनिषद्',
     subtitle: 'Two knowledges, two birds, and the words on India’s own emblem',
     order: 4,
-    coverImage: SAMSARA_COVER,
+    coverImage: UPANISHADS_COVER,
     sections: [
       {
         id: 'mundaka-two-knowledges',
@@ -1316,7 +1317,7 @@ const UPANISHAD_PARTS: ScripturePart[] = [
     sanskritName: 'माण्डूक्य उपनिषद्',
     subtitle: 'Twelve verses on one sound — A, U, M, and the silence that holds them',
     order: 5,
-    coverImage: MOKSHA_COVER,
+    coverImage: UPANISHADS_COVER,
     sections: [
       {
         id: 'mandukya-om',
@@ -1393,7 +1394,7 @@ const UPANISHAD_PARTS: ScripturePart[] = [
     sanskritName: 'तैत्तिरीय उपनिषद्',
     subtitle: 'A teacher’s parting charge, five sheaths of the self, and reality as bliss',
     order: 6,
-    coverImage: GENERIC_COVER,
+    coverImage: UPANISHADS_COVER,
     sections: [
       {
         id: 'taittiriya-convocation',

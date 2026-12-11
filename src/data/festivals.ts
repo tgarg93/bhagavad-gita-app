@@ -46,6 +46,14 @@ export interface Festival {
   // Chapter-style reflection questions — not authored yet for festivals;
   // the detail screen renders them if/when present
   reflectionQuestions?: string[];
+  // Jigyasu interstitial layer (added Aug 2026, matching concepts/deities). A
+  // festival that sets these gets the cover kicker, the intro checklist, the
+  // waypoint progress, and the celebration recap + handoff. Passed through by
+  // readerContent.ts's festival branch — see the note there.
+  kicker?: string;
+  learnItems?: string[];
+  bankedTakeaways?: string[];
+  handoff?: string;
 }
 
 export type FestivalType = 
@@ -1182,26 +1190,62 @@ export const festivalData: Festival[] = [
       }
     ],
     fullStory: 'Holi, the Festival of Colors, celebrates the victory of good over evil and the arrival of spring. Based on the legend of Prahlada and the demoness Holika, this joyous festival brings people together to play with colors, dance, and celebrate love and harmony. The festival begins with Holika Dahan, a bonfire ceremony, followed by the colorful celebration known as Rangwali Holi.',
+    kicker:
+      "India's most joyful morning begins the night before, with a fire. Something has to burn before the color is honest.",
+    learnItems: [
+      'Holi begins the night before with a fire, not with color',
+      'What kept the boy Prahlada safe in the fire was steady love of God',
+      "A tyrant's own loopholes became the exact shape of his ending",
+      'Smeared in the same colors, everyone turns equal for a day',
+      'Holi is spring\'s reset: burn what deceives, then color what remains',
+    ],
+    handoff:
+      "Holi clears the old year with fire and paints the new one in color. The Hindu calendar is a whole ring of these turnings, each with its own fire, or fast, or color. Keep them through the year, and belief stops being an idea and becomes something you do.",
     sections: [
+      {
+        id: 'holi-intro',
+        kind: 'intro',
+        title: "What's ahead",
+        storyText:
+          "Holi is India's festival of colors, the loud, joyful arrival of spring. But it comes in two parts. The night before is **Holika Dahan**, a bonfire. The next morning is **Rangwali Holi**, the play of color everyone pictures.\n\nOver the next few pages you'll meet the story under the color, why the fire comes first, and why, for one morning, everyone ends up the same shade.",
+      },
       {
         id: 'holi-fire-first',
         title: 'The Fire Before the Color',
-        subtitle: 'A Bonfire at Dusk, Gulal Waiting for Dawn',
-        storyText: 'Holi is remembered as India\'s most joyful morning — clouds of pink and green, drenched laughter, strangers made family by pigment.\n\nBut the festival begins the night before, **with fire**. Holika Dahan, the burning of Holika, is the sober root beneath the riot of color: a story about a child who would not stop loving God, the father who tried to kill him for it, and **the fire that could tell the difference between them**.\n\nThe tradition insists on the order — the fire first, then the color. Something must burn before the celebration is honest.'
+        subtitle: 'A bonfire at dusk, gulal waiting for dawn',
+        takeaway:
+          'Holi begins the night before, with a fire. Something has to burn before the color is honest.',
+        storyText:
+          "Holi is remembered as India's most joyful morning: clouds of pink and green, drenched laughter, strangers made family by a handful of color.\n\nBut the festival begins the night before, **with fire**. That night is called **Holika Dahan**, the burning of Holika. It is the sober root beneath the riot of color, a story about a child who would not stop loving God, the father who tried to kill him for it, and a fire that could tell the two of them apart.\n\nThe tradition insists on the order. The fire first, then the color. Something has to burn before the celebration is honest.",
       },
       {
         id: 'holi-prahlada',
         title: 'The Boy Who Would Not Stop',
-        subtitle: 'A Child Serene in a Furious Court',
-        storyText: 'The Bhagavata Purana\'s seventh canto tells of **Hiranyakashipu**, a king whose boon made him nearly unkillable and whose pride made him demand worship as God himself.\n\nHis own small son, **Prahlada**, gently refused — he loved Vishnu, and said so, in his father\'s court, again and again. The king tried everything: poison, trampling elephants, serpents, cliffs. The boy, absorbed in remembrance, kept surviving.\n\nSo the king\'s sister **Holika**, who owned a boon that fire could not burn her, took the child onto her lap and sat in a pyre. The fire made its judgment: the protection left the deceiver and shielded the innocent. Holika burned; Prahlada walked out untouched, still praying.',
-        teachingText: 'Notice what protected Prahlada: not strength, not cleverness — **remembrance**. His mind was so given to the divine that fear found no purchase.\n\nAnd notice what failed: a real magical protection, voided by misuse. The story\'s law is exact — **grace stolen for cruelty stops being grace.** Whatever advantage you hold, its protection lasts only as long as its purpose is clean.',
+        subtitle: 'A child serene in a furious court',
+        takeaway:
+          'What kept Prahlada safe in the fire was not strength but a steady, unbroken love of God.',
+        storyText:
+          "The **Bhagavata Purana**, one of Hinduism's great story-scriptures, tells of **Hiranyakashipu**, a king whose magic boon made him almost impossible to kill, and whose pride made him demand to be worshipped as God himself.\n\nHis own small son, **Prahlada**, gently refused. The boy loved **Vishnu**, the god who protects the world, and said so in his father's court, again and again. The king tried everything to break him: poison, trampling elephants, serpents, cliffs. The boy, absorbed in remembering God, kept surviving.\n\nSo the king's sister **Holika**, who held a boon that fire could not burn her, took the child onto her lap and sat down in a pyre. The fire made its own judgment. The protection left the deceiver and shielded the innocent. Holika burned. Prahlada walked out untouched, still praying.",
+        teachingText:
+          "What protected Prahlada was not strength or cleverness. It was **remembrance**. His mind was so given to God that fear could find nowhere to hold. And what failed was a real protection, lost the moment it was used for cruelty. A gift meant for good stops working once it is turned to harm. Whatever advantage you hold, its shelter lasts only as long as its purpose stays clean.",
         citation: 'Bhagavata Purana, Canto 7, Chapters 5–8.'
+      },
+      {
+        id: 'holi-way-1',
+        kind: 'waypoint',
+        title: '2 of 5 banked',
+        learnIndex: 2,
+        storyText:
+          'You have met the boy and the fire. The story is not finished, though. The tyrant still has his unbreakable boon, and the way it breaks is the heart of the tale.',
       },
       {
         id: 'holi-narasimha',
         title: 'The Pillar That Opened',
-        subtitle: 'Neither Man Nor Beast, Neither Day Nor Night',
-        storyText: 'The story\'s climax answers the tyrant\'s boon **point by point**. Hiranyakashipu could not be killed by man or beast, indoors or out, by day or night, on earth or sky, by any weapon.\n\n"Where is your Vishnu?" he roared, striking a palace pillar. "Is he in this?" **The pillar split — and Narasimha emerged.**',
+        subtitle: 'Neither man nor beast, neither day nor night',
+        takeaway:
+          "The tyrant's own loopholes became the exact terms of his ending.",
+        storyText:
+          "The story's ending answers the tyrant's boon **point by point**. Hiranyakashipu could not be killed by man or beast, indoors or out, by day or night, on the earth or in the sky, by any weapon.\n\n\"Where is your Vishnu?\" he roared, and struck a palace pillar. \"Is he in this?\" The pillar split open, and out came **Narasimha**, Vishnu in a form that was half man and half lion.",
         bullets: [
           'Not by man or beast — **half man, half lion, neither**.',
           'Not by day or night — **at twilight**.',
@@ -1209,7 +1253,8 @@ export const festivalData: Festival[] = [
           'Not on earth or sky — **lifted onto his lap**.',
           'By no weapon — **with claws**.'
         ],
-        teachingText: 'The loopholes that made a tyrant fearless became the exact coordinates of his ending. Then the terrible form grew gentle for one person only: the boy, who came forward without fear and was blessed.\n\nEvery fortress of self-justification has the same architecture as the boon — clauses and conditions that feel airtight. The story\'s warning is that **reality honors the letter of our rationalizations while ending their spirit**. And its comfort is the counter-image: what terrifies the arrogant is tender toward the trusting.',
+        teachingText:
+          "The very loopholes that made the tyrant feel safe became the exact coordinates of his end. Then the terrible lion-form went gentle for one person only, the boy, who came forward without fear and was blessed. Every wall of self-justification is built like that boon, full of clauses and conditions that feel airtight. The warning of the story is that life can meet the letter of our excuses and still undo them. Its comfort is the other half: what terrifies the arrogant is tender toward the trusting.",
         citation: 'Bhagavata Purana, Canto 7, Chapters 8–10.',
         checks: [
           {
@@ -1229,9 +1274,13 @@ export const festivalData: Festival[] = [
       {
         id: 'holi-krishna-colors',
         title: 'Why the Colors',
-        subtitle: 'A Dark-Skinned Boy Painting a Fair-Skinned Girl',
-        storyText: 'The color-play\'s beloved origin is a Krishna story, kept warm in the Braj tradition.\n\nThe dark-skinned child Krishna complained to his mother Yashoda: **why is Radha so fair while I am dark?** Yashoda, laughing, offered a mother\'s solution — go paint her whatever color you like. Krishna did, gleefully, and Radha painted him back, and the cowherd village dissolved into the first Holi.\n\nIn Braj — Mathura, Vrindavan, Barsana — Holi still runs for days, the great equalizer descended from one mother\'s joke: **if the difference bothers you, color over it with love.**',
-        teachingText: 'The theology hiding in the play: smeared with gulal, every face — rich, poor, old, young, every shade — turns the same colors. For one morning, India repaints itself into what the sages said it always was: **one consciousness in a billion disguises.**\n\n**"Bura na mano, Holi hai"** — take no offense — is the day\'s liturgy: the permission to touch, laugh, and forgive across every line the other 364 days maintain.',
+        subtitle: 'A dark-skinned boy painting a fair-skinned girl',
+        takeaway:
+          'Once everyone is smeared in the same colors, rank and old grudges wash out, and the day belongs to everyone equally.',
+        storyText:
+          "The color-play's best-loved origin is a **Krishna** story, kept warm in the **Braj** country around **Mathura**.\n\nThe dark-skinned child Krishna once complained to his mother **Yashoda**: why is **Radha** so fair while I am so dark? Yashoda laughed and gave him a mother's answer. Go and paint her whatever color you like. Krishna did, gleefully, and Radha painted him back, and the whole cowherd village dissolved into the first Holi.\n\nIn Braj, the towns of Mathura, **Vrindavan**, and **Barsana**, Holi still runs for days. The great leveler grew out of one mother's joke: if the difference bothers you, color over it with love.",
+        teachingText:
+          "There is a quiet theology in the play. Smeared with **gulal**, the colored powder, every face turns the same shades. Rich and poor, old and young, every complexion, all one color for a morning. For that morning India repaints itself into what the sages always said it was underneath, a single life wearing countless disguises. The day even carries its own permission, **\"bura na mano, Holi hai,\"** take no offense, it's Holi. It is the one morning a year made for touching, laughing, and forgiving across every line the other days keep.",
         citationLink: 'deity:krishna',
         citation: 'The Braj Holi (Mathura, Vrindavan, Barsana): living tradition.',
         checks: [
@@ -1250,11 +1299,37 @@ export const festivalData: Festival[] = [
         ],
       },
       {
+        id: 'holi-gulal-term',
+        kind: 'term',
+        title: 'Key word',
+        keyVerse: {
+          sanskrit: 'गुलाल',
+          transliteration: 'gulāl',
+          meaning: 'colored powder',
+        },
+        storyText:
+          "**Gulal** is the fine colored powder thrown and smeared at Holi. Traditionally it was made from flowers, herbs, and spices: turmeric for yellow, dried petals for red and pink.\n\nIt is the simplest thing in the festival and the most important. A pinch of gulal is what turns a stranger into family for a morning, and what settles a quarrel no apology could.",
+        reappears:
+          'You just met it as the great leveler, the powder that makes every face the same color.',
+      },
+      {
+        id: 'holi-way-2',
+        kind: 'waypoint',
+        title: '4 of 5 banked',
+        learnIndex: 4,
+        storyText:
+          'The fire, the boy, the loopholes, the colors. One thing is left: what all of it is really for.',
+      },
+      {
         id: 'holi-spring',
         title: 'The Festival of Beginning Again',
-        subtitle: 'New Wheat Roasting Over the Embers',
-        storyText: 'Beneath the stories, Holi is **spring itself made ritual**.\n\nIt falls on the full moon of Phalguna, winter\'s funeral: the new wheat is roasted in the Holika embers, tasted as the year\'s first offering; the fire consumes the old season\'s deadwood; and the next morning the world is repainted from scratch.\n\nFarmers, poets, and sages have all read it the same way — the year turns, the ledger closes, the colors start over. **Old grudges are traditionally settled by nightfall of Rangwali Holi**, because carrying last year\'s grievance into the new spring is considered a failure of the festival itself.',
-        teachingText: 'Holi\'s two days are a complete curriculum of renewal: **burn what deceives (the fire), then color what remains (the play).**\n\nMost of us attempt renewal in the wrong order — repainting over what should have burned, or burning without ever getting to the joy. This spring, honor the sequence: name the thing for the fire first. The colors land brighter on cleared ground.'
+        subtitle: 'New wheat roasting over the embers',
+        takeaway:
+          'Holi is spring made into a ritual: burn what deceives, then color what remains.',
+        storyText:
+          "Underneath the stories, Holi is **spring itself made into a ritual**.\n\nIt falls on the full moon of **Phalguna**, the month at winter's end. The new wheat is roasted in the Holika embers and tasted as the year's first offering. The fire eats the old season's deadwood. And the next morning the world is painted over from scratch.\n\nFarmers, poets, and sages have all read it the same way. The year turns, the accounts are closed, the colors start again. Old grudges are traditionally settled by the evening of Rangwali Holi, because carrying last year's grievance into the new spring is counted as a failure of the festival itself.",
+        teachingText:
+          "Holi's two days are a small course in starting over. First the fire, which burns what deceives. Then the play, which colors what is left. Most of us try to renew ourselves in the wrong order, painting over what we should have burned, or burning and never reaching the joy. This spring, keep the order. Name the thing for the fire first. The colors land brighter on cleared ground.",
       }
     ],
     mythology: [
@@ -1318,6 +1393,8 @@ export const festivalData: Festival[] = [
     heroImageUrl: require('../../assets/images/covers/generic-cover.jpg'), // TODO cover shopping list: holi-cover.png
     reflectionQuestions: [
       'Holi burns the old year and forgives what was in it. What would you actually have to let go of, to play?',
+      'Prahlada was kept safe by remembrance, not strength. What is the one thing you keep coming back to when you are afraid?',
+      'Holi is the day for mending. Who is the one person you have grown distant from that a small gesture, made first, could reach?',
     ],
     sources: [
       {
@@ -2662,23 +2739,60 @@ export const festivalData: Festival[] = [
       }
     ],
     fullStory: 'Krishna Janmashtami celebrates the birth of Lord Krishna, the eighth avatar of Vishnu, born in Mathura to Devaki and Vasudeva. Krishna\'s birth at midnight in a prison cell, his miraculous escape to Gokul, and his divine childhood filled with miracles and teachings form the essence of this celebration. The festival includes fasting, midnight prayers, and joyous celebrations that recreate the scenes from Krishna\'s life.',
+    kicker:
+      "The year's most joyful birth, set in its darkest hour: God born at midnight, in a prison, to chained parents.",
+    learnItems: [
+      'Krishna is born at midnight in a prison: the divine arrives where things look most hopeless',
+      "Kamsa's fear, not the prophecy, doomed him, and made the enemy he dreaded",
+      'When the divine chooses to move, every lock in the world is already open',
+      'Grace opens the way, but a father still had to walk the flooded river himself',
+      "Krishna's birth is a standing promise: whenever darkness gathers, the light is born again",
+      'The God who parts rivers also wants to be loved as a mischievous child: joy is worship',
+    ],
+    handoff:
+      'Janmashtami waits out the darkest night for a birth. The Hindu year keeps many such watches: over a homecoming, a fire, a goddess, a farewell. Follow them through the calendar, and the stories stop being things you read and become nights you have kept.',
     sections: [
+      {
+        id: 'janmashtami-intro',
+        kind: 'intro',
+        title: "What's ahead",
+        storyText:
+          "Janmashtami is the birthday of **Krishna**, one of Hinduism's most loved gods, born as a human being to rescue the world from a tyrant. It is celebrated at **midnight**, the hour of his birth.\n\nOver the next few pages you'll follow the whole story: the prophecy that set a king killing, the midnight birth in a prison, the desperate river-crossing that carried the baby to safety, and the joy he grew up to become.",
+      },
       {
         id: 'janmashtami-midnight',
         title: 'The Darkest Night of the Month',
         subtitle: 'Why this festival happens at midnight',
+        takeaway:
+          'Krishna is born at midnight, in a prison, to chained parents: the divine arrives exactly where things look most hopeless.',
         storyText:
-          'Janmashtami falls on the **eighth night of the waning moon** of Bhadrapada \u2014 close to the month\u2019s darkest hour. The timing is the first teaching.\n\nKrishna is not born at dawn in a palace. He is born at **midnight**, in a **prison**, to parents chained by a tyrant.\n\nThe tradition placed the year\u2019s most joyous birth in the year\u2019s heaviest darkness deliberately: **divinity arrives precisely where things look most hopeless.** Devotees who fast through the day and keep vigil to midnight are rehearsing the story\u2019s deepest claim \u2014 that the night is worth waiting through.',
-        citation: 'Timing: Bhadrapada Krishna Ashtami \u2014 traditional reckoning (Drik Panchang)',
+          "Janmashtami falls on the **eighth night of the waning moon** of Bhadrapada, close to the month's darkest hour. The timing is the first teaching.\n\nKrishna is not born at dawn in a palace. He is born at **midnight**, in a **prison**, to parents chained by a tyrant.\n\nThe tradition placed the year's most joyous birth in the year's heaviest darkness on purpose. Divinity arrives precisely where things look most hopeless. Devotees who fast through the day and keep vigil until midnight are rehearsing the story's deepest claim, that the night is worth waiting through.",
+        citation: 'Timing: Bhadrapada Krishna Ashtami, traditional reckoning (Drik Panchang)',
+      },
+      {
+        id: 'janmashtami-term',
+        kind: 'term',
+        title: 'Key word',
+        keyVerse: {
+          sanskrit: '\u091c\u0928\u094d\u092e\u093e\u0937\u094d\u091f\u092e\u0940',
+          transliteration: 'janm\u0101\u1e63\u1e6dam\u012b',
+          meaning: 'the birth on the eighth',
+        },
+        storyText:
+          "The name is two words joined. **Janma** means birth, and **ashtami** means the eighth. Janmashtami is 'the birth on the eighth,' the eighth night of the waning moon, when Krishna was born.\n\nSo the festival's name is really a date. It is how the tradition remembers the exact hour the light arrived.",
+        reappears:
+          'Keep the eighth-night darkness in mind: the birth is timed to the deepest part of it.',
       },
       {
         id: 'janmashtami-prophecy',
         title: 'The Wedding-Day Prophecy',
         subtitle: 'A voice from the sky stops a chariot',
+        takeaway:
+          "Kamsa's fear, not the prophecy, doomed him. Trying to escape it, he became the cruelty that made his enemy.",
         storyText:
-          'The story opens at a wedding. **Kamsa**, the ruthless king of Mathura, is lovingly driving the chariot of his newly married sister **Devaki** \u2014 a rare tender moment for a hard man.\n\nThen a voice from the sky stops him cold: **the eighth child of this very sister will be his death.**\n\nIn an instant, affection becomes terror. Kamsa raises his sword against his own sister on her wedding day. Her husband **Vasudeva** saves her life with a desperate bargain: every child they bear will be handed to the king.',
+          "The story opens at a wedding. **Kamsa**, the ruthless king of **Mathura**, is lovingly driving the chariot of his newly married sister **Devaki**, a rare tender moment for a hard man.\n\nThen a voice from the sky stops him cold: the eighth child of this very sister will be his death.\n\nIn an instant, affection becomes terror. Kamsa raises his sword against his own sister on her wedding day. Her husband **Vasudeva** saves her life with a desperate bargain: every child they bear will be handed to the king.",
         teachingText:
-          'Kamsa\u2019s tragedy is instructive: **the prophecy did not doom him \u2014 his response to it did.** Fear made him cruel, and his cruelty manufactured the very enemy he feared. When threatening news arrives, watch what it makes of you.',
+          "Kamsa's tragedy is worth sitting with. The prophecy did not doom him. His response to it did. Fear made him cruel, and his cruelty manufactured the very enemy he was trying to avoid. When threatening news arrives, watch what it makes of you.",
         citation: 'Bhagavata Purana, Canto 10, Chapter 1 (vedabase.io / wisdomlib.org)',
         checks: [
           {
@@ -2700,7 +2814,7 @@ export const festivalData: Festival[] = [
         title: 'The Prison Years',
         subtitle: 'Six cradles, and an eighth hope',
         storyText:
-          'Kamsa imprisons Devaki and Vasudeva. Then he keeps the bargain in the cruelest way possible: **one by one, six newborns are taken from their mother\u2019s arms and killed.**\n\nThe **seventh** child is mysteriously lost before birth \u2014 the tradition says the unborn **Balarama** was moved to another womb, beyond the king\u2019s reach.\n\nAnd then Devaki conceives an **eighth** time. The texts say her face began to glow; the guards doubled; and the prison began, impossibly, to feel like a temple. Everyone \u2014 the terrified king most of all \u2014 was now waiting for the same child.',
+          "Kamsa imprisons Devaki and Vasudeva. Then he keeps the bargain in the cruelest way possible. One by one, six newborns are taken from their mother's arms and killed.\n\nThe **seventh** child is mysteriously lost before birth. The tradition says the unborn **Balarama**, Krishna's elder brother, was moved to another womb, beyond the king's reach.\n\nAnd then Devaki conceives an **eighth** time. The texts say her face began to glow. The guards were doubled. And the prison began, impossibly, to feel like a temple. Everyone, the terrified king most of all, was now waiting for the same child.",
         citationLink: 'deity:krishna',
         citation: 'Bhagavata Purana, Canto 10, Chapters 1\u20132',
       },
@@ -2708,20 +2822,32 @@ export const festivalData: Festival[] = [
         id: 'janmashtami-birth',
         title: 'The Midnight Birth',
         subtitle: 'A prison fills with light',
+        takeaway:
+          'At the midnight birth the prison fills with light and the doors swing open: when the divine moves, every lock is already open.',
         storyText:
-          'At **midnight**, in the blackest hour of the month, the child is born \u2014 and the Bhagavata Purana says the prison **filled with light**.\n\nFor one moment, Devaki and Vasudeva behold their newborn in his **four-armed divine form** \u2014 crowned, holding conch, discus, club, and lotus. Then, at their prayer, he becomes what a hunted child must be: an ordinary, impossibly beautiful baby.\n\nAnd the world quietly unlocks. The guards fall into enchanted sleep. The **shackles open** on their own. The barred doors swing wide.',
+          "At **midnight**, in the blackest hour of the month, the child is born, and the Bhagavata Purana says the prison **filled with light**.\n\nFor one moment, Devaki and Vasudeva behold their newborn in his **four-armed divine form**, crowned, holding conch, discus, club, and lotus. Then, at their prayer, he becomes what a hunted child must be: an ordinary, impossibly beautiful baby.\n\nAnd the world quietly unlocks. The guards fall into enchanted sleep. The **shackles open** on their own. The barred doors swing wide.",
         teachingText:
-          'When the divine chooses to move, the story insists, **every lock in the world is already open.** The chains and doors were never the real obstacle.',
+          "When the divine chooses to move, the story insists, every lock in the world is already open. The chains and the doors were never the real obstacle.",
         citation: 'Bhagavata Purana, Canto 10, Chapter 3',
+      },
+      {
+        id: 'janmashtami-way-1',
+        kind: 'waypoint',
+        title: '3 of 6 banked',
+        learnIndex: 3,
+        storyText:
+          'The child is born and the prison stands open. But the danger is not past. Now a father has to carry him out into the storm.',
       },
       {
         id: 'janmashtami-crossing',
         title: 'The Crossing',
         subtitle: 'A father, a basket, a river in flood',
+        takeaway:
+          'Grace parted the river and held off the rain, but a father still had to make the trembling walk through the storm.',
         storyText:
-          'Carrying his son in a **basket on his head**, Vasudeva walks out of the open prison into a monsoon night.\n\nThe rain hammers down. Ahead lies the **Yamuna**, swollen and black. He steps in anyway \u2014 and the river **parts** to give him passage, while the great serpent **Shesha** rises behind him, spreading his hoods over the basket as an umbrella.\n\nOn the far shore lies sleeping **Gokul**, the cowherd village where a child could grow up unnoticed, loved, and free.',
+          "Carrying his son in a **basket on his head**, Vasudeva walks out of the open prison into a monsoon night.\n\nThe rain hammers down. Ahead lies the **Yamuna**, the great river, swollen and black. He steps in anyway, and the river **parts** to give him passage, while the giant serpent **Shesha** rises behind him and spreads his hoods over the basket like an umbrella.\n\nOn the far shore lies sleeping **Gokul**, the cowherd village where a child could grow up unnoticed, loved, and free.",
         teachingText:
-          'Grace opened every lock, parted the river, held off the rain \u2014 but notice what actually carries the child to safety: **a father\u2019s trembling, faithful walk through the storm.** Grace opens the way; someone still has to do the walking.',
+          "Grace opened every lock, parted the river, and held off the rain. But what actually carries the child to safety is a father's trembling, faithful walk through the storm. Grace opens the way. Someone still has to do the walking.",
         citation: 'Bhagavata Purana, Canto 10, Chapter 3',
       },
       {
@@ -2729,9 +2855,9 @@ export const festivalData: Festival[] = [
         title: 'The Swap and the Warning',
         subtitle: 'The goddess laughs at the king',
         storyText:
-          'In Gokul, Vasudeva lays Krishna beside the sleeping cowherd queen **Yashoda** \u2014 and lifts her newborn **daughter** into the basket for the journey back. By dawn, the swap is invisible; even Yashoda believes the boy is her own.\n\nWhen word reaches Kamsa that the eighth child is born, he storms the prison and seizes the infant girl.\n\nShe **slips from his hands** and rises into the air as the goddess **Yogamaya**, blazing and laughing: \u201cThe one who will destroy you is already born \u2014 elsewhere.\u201d',
+          "In Gokul, Vasudeva lays Krishna beside the sleeping cowherd queen **Yashoda**, and lifts her newborn **daughter** into the basket for the journey back. By dawn the swap is invisible. Even Yashoda believes the boy is her own.\n\nWhen word reaches Kamsa that the eighth child is born, he storms the prison and seizes the infant girl.\n\nShe **slips from his hands** and rises into the air as the goddess **Yogamaya**, blazing and laughing: 'The one who will destroy you is already born, and he is elsewhere.'",
         teachingText:
-          'Kamsa spent eight years guarding one door, and destiny walked out another. **Control is the tyrant\u2019s illusion** \u2014 the story\u2019s quiet verdict on every attempt to cage the future.',
+          "Kamsa spent eight years guarding one door, and destiny walked out another. Control is the tyrant's illusion, the story's quiet verdict on every attempt to cage the future.",
         citation: 'Bhagavata Purana, Canto 10, Chapter 4',
         checks: [
           {
@@ -2749,9 +2875,19 @@ export const festivalData: Festival[] = [
         ],
       },
       {
+        id: 'janmashtami-way-2',
+        kind: 'waypoint',
+        title: '4 of 6 banked',
+        learnIndex: 4,
+        storyText:
+          'The baby is safe in Gokul and the tyrant is outwitted. Now the deeper question the whole festival is really about: why would God be born at all?',
+      },
+      {
         id: 'janmashtami-why-born',
         title: 'Why God Takes Birth',
         subtitle: 'The child explains his own arrival',
+        takeaway:
+          "Krishna's birth is not a one-time miracle but a standing promise: whenever darkness gathers past bearing, the light is born again.",
         keyVerse: {
           sanskrit: '\u092f\u0926\u093e \u092f\u0926\u093e \u0939\u093f \u0927\u0930\u094d\u092e\u0938\u094d\u092f \u0917\u094d\u0932\u093e\u0928\u093f\u0930\u094d\u092d\u0935\u0924\u093f \u092d\u093e\u0930\u0924\u0964 \u0905\u092d\u094d\u092f\u0941\u0924\u094d\u0925\u093e\u0928\u092e\u0927\u0930\u094d\u092e\u0938\u094d\u092f \u0924\u0926\u093e\u0966\u0966\u0924\u094d\u092e\u093e\u0928\u0902 \u0938\u0943\u091c\u093e\u092e\u094d\u092f\u0939\u092e\u094d\u0965',
           transliteration: 'yad\u0101 yad\u0101 hi dharmasya gl\u0101nir bhavati bh\u0101rata, abhyutth\u0101nam adharmasya tad\u0101tm\u0101na\u1e43 s\u1e5bij\u0101my aham',
@@ -2759,9 +2895,9 @@ export const festivalData: Festival[] = [
           source: 'Bhagavad Gita 4.7\u20138 (tr. Swami Sivananda)',
         },
         storyText:
-          'Decades after that midnight, the child born in Kamsa\u2019s prison stood on the battlefield of Kurukshetra as Arjuna\u2019s charioteer \u2014 and explained his own birth.\n\nThese verses, recited in millions of homes every Janmashtami, are Krishna\u2019s answer to why the infinite takes a body at all: **not a one-time miracle, but a standing promise.** Whenever darkness gathers past bearing, in every age, the light is born again.',
+          "Decades after that midnight, the child born in Kamsa's prison stood on the battlefield of Kurukshetra as **Arjuna's** charioteer, and explained his own birth.\n\nThese verses, recited in millions of homes every Janmashtami, are Krishna's answer to why the infinite takes a body at all. His birth is not a one-time miracle. It is a standing promise. Whenever darkness gathers past bearing, in every age, the light is born again.",
         teachingText:
-          'The promise has an inner reading too. The prison is any heart shut tight by fear; midnight is any hour when hope runs lowest. Janmashtami asks you to **keep one lamp lit in that darkness** \u2014 because that is exactly when and where the divine chooses to be born.',
+          "The promise has an inner reading too. The prison is any heart shut tight by fear. Midnight is any hour when hope runs lowest. Janmashtami asks you to keep one lamp lit in that darkness, because that is exactly when and where the divine chooses to be born.",
         citationLink: 'gita:4',
         citation: 'Bhagavad Gita 4.7\u20138, tr. Sivananda (public domain)',
       },
@@ -2769,16 +2905,20 @@ export const festivalData: Festival[] = [
         id: 'janmashtami-butter',
         title: 'The God Who Steals Butter',
         subtitle: 'Joy, too, is worship',
+        takeaway:
+          'The same God who parts rivers also wants to be loved as a mischievous child. Joy, too, is a form of worship.',
         storyText:
-          'The story does not end at the rescue \u2014 it erupts into joy. In Gokul and Vrindavan, the divine child grows up as a mischievous cowherd boy who raids every kitchen for fresh **makhan**, white butter.\n\nThe Bhagavata\u2019s tenth canto lovingly records the cowherd women lining up to complain to Yashoda \u2014 while secretly hoping he raids their homes next.\n\nThis is why Janmashtami tastes of butter and rock sugar, and why in Maharashtra young men build swaying human pyramids to smash a **dahi handi** hung high above the street \u2014 recreating the toddler gangs Krishna organized to reach the hanging pots.',
+          "The story does not end at the rescue. It erupts into joy. In Gokul and **Vrindavan**, the divine child grows up as a mischievous cowherd boy who raids every kitchen for fresh **makhan**, white butter.\n\nThe Bhagavata's tenth canto lovingly records the cowherd women lining up to complain to Yashoda, while secretly hoping he raids their homes next.\n\nThis is why Janmashtami tastes of butter and rock sugar, and why in Maharashtra young men build swaying human pyramids to smash a **dahi handi**, a pot of curd hung high above the street, recreating the toddler gangs Krishna organized to reach the hanging pots.",
         teachingText:
-          'The tradition\u2019s boldest move is here: the same God who parts rivers wants to be loved as **the baby you rock, the child you scold, the friend whose mischief you forgive.** Let your practice this Janmashtami include delight \u2014 sweetness shared, songs sung too loudly, a pot broken open. Joy, too, is worship.',
+          "The tradition's boldest move is here. The same God who parts rivers wants to be loved as the baby you rock, the child you scold, the friend whose mischief you forgive. Let your practice this Janmashtami include delight: sweetness shared, songs sung too loudly, a pot broken open. Joy, too, is worship.",
         citationLink: 'deity:krishna',
         citation: 'Bhagavata Purana, Canto 10, Chapters 8\u20139 (the butter stories)',
       },
     ],
     reflectionQuestions: [
       'The divine arrives at midnight, in a prison, unnoticed by the powerful. Where in your life might something important be arriving quietly?',
+      'Kamsa\'s fear made the very enemy he dreaded. Is there a fear you are handling in a way that could bring about the thing you fear?',
+      'Grace opened the doors, but Vasudeva still had to walk. What is one thing you are waiting to feel ready for, that really just needs the walk?',
     ],
     sources: [
       {
@@ -2993,19 +3133,44 @@ export const festivalData: Festival[] = [
       }
     ],
     fullStory: 'Ganesh Chaturthi celebrates the birth of Lord Ganesha, the beloved elephant-headed deity who removes obstacles and grants wisdom. This festival involves bringing beautifully crafted Ganesha idols into homes and communities, worshiping them for 1-11 days, and then ceremonially immersing them in water bodies. The festival combines devotion, artistry, community spirit, and environmental consciousness.',
+    kicker:
+      'Most festivals visit a god. This one brings him home as a guest, feeds him for days, and then teaches you to let him go.',
+    learnItems: [
+      'Ganesh Chaturthi brings the god home as a living guest, not a statue',
+      "It celebrates Ganesha's birth: a wound repaired into something greater",
+      'The moon mocked Ganesha and was cursed, because mockery earns mistrust',
+      "In 1893 Tilak made the home festival public, and it built a movement",
+      'Visarjan dissolves the god back into water: love fully, then let go',
+    ],
+    handoff:
+      'Ganesh Chaturthi teaches the whole shape of devotion in miniature: welcome, host, release. The Hindu year is full of these lessons, each dressed as a different festival. Keep the calendar, and the teaching stops being something you read and becomes something your own hands have done.',
     sections: [
+      {
+        id: 'ganesh-chaturthi-intro',
+        kind: 'intro',
+        title: "What's ahead",
+        storyText:
+          "Ganesh Chaturthi is the birthday of **Ganesha**, the elephant-headed god of beginnings and the remover of obstacles. For up to eleven days, families bring a clay image of him **home** as a guest.\n\nOver the next few pages you'll meet the birth the festival celebrates, a strange rule about the moon, how the festival once helped build a movement, and the beautiful, hard thing families do at the end.",
+      },
       {
         id: 'ganesh-chaturthi-guest',
         title: 'The God Who Comes to Stay',
-        subtitle: 'A Clay Murti Crossing a Threshold in Someone\'s Arms',
-        storyText: 'Most festivals visit a temple; Ganesh Chaturthi **brings the temple home**.\n\nFor up to eleven days, households across India host Ganesha bodily — a clay murti carried in over the threshold, seated in the best corner, woken with arati, fed modaks, sung to at dusk.\n\nThe theology is in the hospitality: through **pranapratishtha**, the invocation of living presence, the family does not worship a statue but **hosts a guest**. Children learn the divine not as an abstraction but as someone staying in the house — someone you make sweets for.'
+        subtitle: "A clay murti crossing a threshold in someone's arms",
+        takeaway:
+          'Ganesh Chaturthi brings the god home as a living guest, someone you make sweets for, not a statue you observe.',
+        storyText:
+          "Most festivals send you to a temple. Ganesh Chaturthi **brings the temple home**.\n\nFor up to eleven days, households across India host **Ganesha** bodily. A clay **murti**, an image of the god, is carried in over the threshold, seated in the best corner of the house, woken each day with **arati** (a lamp offering), fed **modaks** (his favorite sweet), and sung to at dusk.\n\nThe theology is in the hospitality. Through a rite called **pranapratishtha**, the invocation of living presence, the family treats the image not as a statue but as a guest who has come to stay. Children learn the divine not as an abstraction but as someone living in the house, someone you make sweets for.",
       },
       {
         id: 'ganesh-chaturthi-birth',
         title: 'The Birthday Being Celebrated',
-        subtitle: 'Parvati\'s Hands Shaping a Boy from Turmeric',
-        storyText: 'The birth the festival honors is the Shiva Purana\'s fierce and tender story: Parvati shaping a son from the turmeric paste of her own body, the boy\'s unbending loyalty at her door, Shiva\'s terrible mistake, and **the repair that outgrew the wound** — an elephant\'s head, command of the ganas, and the decree that this child would be worshiped first among all gods.\n\n**Chaturthi**, the fourth day of the waxing moon of Bhadrapada, is kept as the day that grace took form.',
-        teachingText: 'Every murti brought home on Chaturthi re-enacts the story\'s ending: **the wounded one enthroned first**.\n\nFamilies who have weathered their own ruptures know why India loves this birthday — it celebrates not a perfect family, but a repaired one.',
+        subtitle: "Parvati's hands shaping a boy from turmeric",
+        takeaway:
+          "Ganesha's birth is a wound repaired into something greater: the beheaded boy restored, and honored first among the gods.",
+        storyText:
+          "The birth the festival honors comes from the **Shiva Purana**, and it is fierce and tender at once. **Parvati**, the Goddess, shaped a son from the turmeric paste of her own body and set him to guard her door. The boy's loyalty was total. When **Shiva**, her husband, came home and the boy, not knowing him, refused him entry, Shiva struck off his head.\n\nParvati's grief remade the order of things. Shiva repaired the wound and then some. He gave the boy an elephant's head, command of his **ganas** (his hosts of attendants), and a decree that this child would be worshipped first among all the gods.\n\n**Chaturthi**, the fourth day of the waxing moon of the month of Bhadrapada, is kept as the day that grace took form.",
+        teachingText:
+          "Every murti brought home on Chaturthi re-enacts the ending of that story: the wounded one enthroned first. Families who have weathered their own ruptures know why India loves this birthday. It celebrates not a perfect family, but a repaired one.",
         citationLink: 'deity:ganesha',
         citation: 'Shiva Purana, Rudra Samhita, Kumara Khanda, Chapters 13–18.',
         checks: [
@@ -3024,27 +3189,55 @@ export const festivalData: Festival[] = [
         ],
       },
       {
+        id: 'ganesh-chaturthi-way-1',
+        kind: 'waypoint',
+        title: '2 of 5 banked',
+        learnIndex: 2,
+        storyText:
+          'You have met the guest and the birth behind him. The next two pages are stranger: a rule about the moon, and a festival that helped free a country.',
+      },
+      {
         id: 'ganesh-chaturthi-moon',
-        title: 'Why You Don\'t Watch the Moon Tonight',
-        subtitle: 'A Laughing Moon Behind a Cloud',
-        storyText: 'Tradition holds that on one Chaturthi night, **the moon laughed at Ganesha** — at the elephant-headed god astride a mouse, his belly full of modaks.\n\nGanesha\'s response was a curse: whoever looks at the moon this night will suffer **false accusation**. The tradition\'s proof-story is Krishna himself, who glimpsed the Chaturthi moon and was promptly accused of stealing the Syamantaka jewel — a slander he had to labor to disprove.\n\nTo this day, devout families avoid the moon on Ganesh Chaturthi.',
-        teachingText: 'Beneath the folk charm sits a sharp teaching about mockery: the moon — beautiful, high, cool — laughed at a form it found absurd, and the curse it earned is the one mockery always earns: **mistrust**.\n\nWhoever laughs at appearances will be judged by appearances. The elephant head the moon mocked belongs to the god of wisdom; the joke was on the laugher.',
+        title: "Why You Don't Watch the Moon Tonight",
+        subtitle: 'A laughing moon behind a cloud',
+        takeaway:
+          'The moon laughed at Ganesha and was cursed, because mockery of a form you do not understand earns mistrust.',
+        storyText:
+          "Tradition holds that on one Chaturthi night, **the moon laughed at Ganesha**, at the elephant-headed god riding a mouse, his belly full of modaks.\n\nGanesha's answer was a curse: whoever looks at the moon on this night will suffer **false accusation**. The tradition's proof-story is **Krishna** himself, who glimpsed the Chaturthi moon and was promptly accused of stealing a famous jewel, the **Syamantaka**, a slander he had to work hard to disprove.\n\nTo this day, devout families avoid looking at the moon on Ganesh Chaturthi.",
+        teachingText:
+          "Beneath the folk charm sits a sharp lesson about mockery. The moon, beautiful and high and cool, laughed at a form it found absurd, and it earned exactly what mockery earns: mistrust. Whoever laughs at appearances will be judged by appearances. The elephant head the moon mocked belongs to the god of wisdom. The joke was on the laugher.",
         citation: 'The Syamantaka episode: Bhagavata Purana, Canto 10, Chapters 56–57.'
       },
       {
         id: 'ganesh-chaturthi-public',
         title: 'The Festival That Built a Movement',
-        subtitle: 'A Pandal Rising in a City Square',
-        storyText: 'For centuries Ganesh Chaturthi was a household affair. In **1893**, with the British Raj banning political assembly, **Lokmanya Tilak** saw what the colonial law could not touch: a religious gathering.\n\nHe transformed the family festival into **sarvajanik** — public — Ganeshotsav: huge community murtis, pandals in every neighborhood, ten days of lectures, music, and unity that the Raj could not disperse. The festival became a school of self-rule.\n\nThe great public celebrations of Mumbai and Pune — lakhs of people dancing one murti to the sea — descend directly from that act of devotional defiance.',
-        teachingText: 'Tilak\'s insight was Ganesha\'s own teaching in political form: when the direct road is blocked, **the remover of obstacles finds the door no one can close**.\n\nAsk what gathering, festival, or shared joy in your own community could carry more weight than it appears to — celebration is an underrated form of strength.',
+        subtitle: 'A pandal rising in a city square',
+        takeaway:
+          "In 1893 Lokmanya Tilak turned the home festival into a public one the British could not ban, and it became a school of self-rule.",
+        storyText:
+          "For centuries Ganesh Chaturthi was a household affair. In **1893**, with the British Raj banning political assembly, **Lokmanya Tilak**, a leader of the independence movement, saw what the colonial law could not touch: a religious gathering.\n\nHe turned the family festival into **sarvajanik** Ganeshotsav, meaning public. Huge community murtis, **pandals** (festival tents) in every neighborhood, and ten days of lectures, music, and unity the Raj could not disperse. The festival became a school of self-rule.\n\nThe great public celebrations of Mumbai and Pune, where lakhs of people dance a single murti down to the sea, descend directly from that act of devotional defiance.",
+        teachingText:
+          "Tilak's insight was Ganesha's own nature in political form. When the direct road is blocked, the remover of obstacles finds the door no one can close. It is worth asking what gathering, festival, or shared joy in your own community carries more weight than it appears to. Celebration is an underrated form of strength.",
         citation: 'The sarvajanik Ganeshotsav of 1893: documented history of the Indian independence movement.'
+      },
+      {
+        id: 'ganesh-chaturthi-way-2',
+        kind: 'waypoint',
+        title: '4 of 5 banked',
+        learnIndex: 4,
+        storyText:
+          'The guest, the birth, the moon, the movement. One thing is left, and it is the reason the whole festival is built the way it is.',
       },
       {
         id: 'ganesh-chaturthi-visarjan',
         title: 'The Art of Letting Go',
-        subtitle: 'A Murti Dissolving into Water at Dusk',
-        storyText: 'The festival\'s genius is its ending.\n\nAfter days of intimacy — feeding, singing, decorating — the family carries their guest to the water and **lets him dissolve**. The chant on every procession holds both halves of the heart: **"Ganpati Bappa Morya, pudhchya varshi laukar ya"** — beloved Ganesha, come again early next year. Grief and trust in one breath.\n\nThe clay returns to the riverbed it came from; the form returns to the formless; and the family walks home lighter, having practiced, with their own hands, **the hardest spiritual skill there is**.',
-        teachingText: 'Visarjan is rehearsal for every farewell your life will ask of you: children leaving, seasons ending, the body itself one day returned.\n\nThe festival\'s instruction is precise — love fully while the guest is here, release fully when the time comes, and trust the return. **Welcome. Host. Release. Repeat.**',
+        subtitle: 'A murti dissolving into water at dusk',
+        takeaway:
+          'Visarjan dissolves the clay god back into the water: love fully while the guest is here, and release fully when it is time.',
+        storyText:
+          "The festival's genius is its ending.\n\nAfter days of closeness, feeding and singing and decorating, the family carries their guest to the water and **lets him dissolve**. The chant on every procession holds both halves of the heart: **'Ganpati Bappa Morya, pudhchya varshi laukar ya,'** which means beloved Ganesha, come again early next year. Grief and trust in one breath.\n\nThe clay returns to the riverbed it came from. The form returns to the formless. And the family walks home lighter, having practiced, with their own hands, one of the hardest things a person ever learns.",
+        teachingText:
+          "Visarjan is a rehearsal for every farewell your life will ask of you: children leaving, seasons ending, the body itself one day returned. The festival's instruction is precise. Love fully while the guest is here. Release fully when the time comes. And trust that the guest comes again.",
         checks: [
           {
             id: 'chk:festival:ganesh:visarjan',
@@ -3059,6 +3252,20 @@ export const festivalData: Festival[] = [
             why: 'Visarjan is a rehearsal for every farewell. You make the guest with your own hands, host him with love, then let the clay dissolve back into the river. Welcome, host, release, and trust the return.',
           },
         ],
+      },
+      {
+        id: 'ganesh-chaturthi-visarjan-term',
+        kind: 'term',
+        title: 'Key word',
+        keyVerse: {
+          sanskrit: 'विसर्जन',
+          transliteration: 'visarjana',
+          meaning: 'a sending-off, immersion',
+        },
+        storyText:
+          "**Visarjan** means a sending-off, a release. It is the name for the moment the clay Ganesha is carried to the water and allowed to dissolve.\n\nThe same word names the same act across Hindu practice. At the end of a festival, the form you welcomed is lovingly returned to the formless. You make it, you honor it, and then you let it go.",
+        reappears:
+          "It is the festival's real lesson, and the one the whole year keeps circling back to.",
       }
     ],
     mythology: [
@@ -3121,7 +3328,9 @@ export const festivalData: Festival[] = [
     relatedFestivals: ['diwali-2025'],
     heroImageUrl: require('../../assets/images/covers/ganesh-chaturthi-cover.png'),
     reflectionQuestions: [
-      'Ganesha is welcomed in as a guest — and then, deliberately, given back to the water. What would it take for you to hold something that lightly?',
+      'Ganesha is welcomed in as a guest, and then, deliberately, given back to the water. What would it take for you to hold something that lightly?',
+      "Ganesha's birth turns a wound into a crown. Where in your own story might a repair have made you more, not less?",
+      'The moon was cursed for laughing at a form it found absurd. What have you been quick to dismiss on appearance that might deserve a second look?',
     ],
     sources: [
       {
@@ -3369,19 +3578,43 @@ export const festivalData: Festival[] = [
     significance: 'Nine sacred nights celebrating Goddess Durga and her nine divine forms',
     description: 'The most vibrant festival honoring the divine feminine power through nine nights of worship, dance, and spiritual devotion',
     fullStory: 'Navratri, meaning "nine nights," is one of the most significant Hindu festivals dedicated to the worship of Goddess Durga and her nine manifestations known as Navdurga. This festival celebrates the victory of good over evil, as embodied by Goddess Durga\'s triumph over the buffalo demon Mahishasura. Each of the nine days is dedicated to a different form of the goddess, representing various aspects of divine feminine energy (Shakti). The festival is observed through fasting, prayer, dance (Garba and Dandiya), and community celebrations that bring people together in joyous worship. Navratri occurs twice a year, with Sharad Navratri (autumn) being the most widely celebrated, marking the triumph of light over darkness as winter approaches.',
+    kicker:
+      'Nine nights for the Goddess. The festival honors power exactly where it is hardest to see, in the dark.',
+    learnItems: [
+      'Navratri gives nine nights to the Goddess, honoring power in the dark',
+      "It remembers Durga's night-after-night battle against the buffalo demon Mahishasura",
+      'The garba dance circles a central flame: creation wheeling around the divine',
+      'Kanya puja honors young girls as the living Goddess',
+    ],
+    handoff:
+      'Navratri holds a vigil in the dark and wins the morning. Every Hindu festival keeps a different watch: over a homecoming, a birth, a harvest, a god who comes to stay. Follow the year through them, and the Goddess and her kin stop being stories and become company you keep.',
     sections: [
+      {
+        id: 'navratri-intro',
+        kind: 'intro',
+        title: "What's ahead",
+        storyText:
+          "Navratri means 'nine nights.' Twice a year, India sets aside nine nights for the **Goddess**, the divine feminine that Hindus call **Shakti**, meaning power itself.\n\nOver the next few pages you'll see the battle the nine nights remember, the great circling dance they inspired, and the custom that honors the Goddess in the girls at your own door.",
+      },
       {
         id: 'navratri-nine-nights',
         title: 'Nine Nights for the Mother',
-        subtitle: 'A Sprouting Pot Beside an Unbroken Flame',
-        storyText: 'Twice a year, at the hinge of the seasons, India clears **nine nights** for the Goddess.\n\nSharad Navratri opens with **Ghatasthapana**: a clay pot is filled with soil and sown with barley, a lamp is lit beside it and — in many homes — kept burning through all nine nights. By Vijayadashami the pot is green with shoots.\n\nThe symbols do the teaching before a single prayer is spoken: the Goddess as the pot of life sprouting in the dark, the vigil-flame as devotion that does not go out. **Nights, not days** — because the festival honors power exactly where it is hardest to see.'
+        subtitle: 'A sprouting pot beside an unbroken flame',
+        takeaway:
+          'Navratri sets aside nine nights for the Goddess, honoring power in the dark, where it is hardest to see.',
+        storyText:
+          "Twice a year, at the turn of the seasons, India clears **nine nights** for the Goddess.\n\nThe autumn Navratri opens with **Ghatasthapana**. A clay pot is filled with soil and sown with barley, and a lamp is lit beside it, kept burning in many homes through all nine nights. By the tenth day the pot is green with shoots.\n\nThe symbols teach before a single prayer is spoken. The Goddess is the pot of life sprouting in the dark. The steady flame is devotion that does not go out. The festival takes nights, not days, because it honors power exactly where it is hardest to see.",
       },
       {
         id: 'navratri-why-she-fights',
         title: 'The Battle Being Remembered',
-        subtitle: 'Durga\'s Lion Mid-Leap Against the Buffalo Demon',
-        storyText: 'The nine nights commemorate the Devi Mahatmya\'s central war.\n\n**Mahishasura**, the shape-shifting buffalo demon, held a boon protecting him from man and god alike. **Durga** — born of the pooled radiance of every deva, armed with all their weapons — fought him through nine nights of shifting forms and slew him as the tenth day dawned.\n\n**Vijayadashami**, "the tenth of victory," is that dawn. The whole structure of the festival is the battle\'s shape: nine nights of holding steady while the deception cycles, and then the morning where truth pins it.',
-        teachingText: 'Whatever you are contending with this season — a habit, a fear, a long injustice — Navratri\'s counsel is the Goddess\'s method: **do not chase every disguise it wears. Keep the vigil.**\n\nNine nights of steadiness beat nine days of frantic pursuit, and the tenth morning belongs to the one who did not waver.',
+        subtitle: 'The lion mid-leap against the buffalo demon',
+        takeaway:
+          "The nine nights remember Durga's steady, night-after-night battle against a demon no single god could beat.",
+        storyText:
+          "The nine nights remember the central war of the **Devi Mahatmya**, an ancient scripture of the Goddess.\n\n**Mahishasura**, a shape-shifting buffalo demon, held a boon that protected him from every man and god. So the gods pooled their radiance into a single being. **Durga** was born of that combined light, armed with all their weapons, and she fought the demon through nine nights of shifting forms. She slew him as the tenth day dawned.\n\n**Vijayadashami**, 'the tenth of victory,' is that dawn. The whole shape of the festival is the shape of the battle: nine nights of holding steady while the deception keeps changing form, and then a morning where the truth pins it down.",
+        teachingText:
+          "Whatever you are contending with this season, a habit, a fear, a long injustice, Navratri offers the Goddess's method. Do not chase every disguise the thing wears. Keep the vigil. Nine nights of steadiness beat nine days of frantic pursuit, and the tenth morning belongs to the one who did not waver.",
         citationLink: 'deity:durga',
         citation: 'Devi Mahatmya (Markandeya Purana), Chapters 2–3.',
         checks: [
@@ -3400,18 +3633,56 @@ export const festivalData: Festival[] = [
         ],
       },
       {
+        id: 'navratri-way-1',
+        kind: 'waypoint',
+        title: '2 of 4 banked',
+        learnIndex: 2,
+        storyText:
+          'You know the battle the nights remember. Now the way India keeps the vigil: not sitting still, but dancing.',
+      },
+      {
         id: 'navratri-garba',
         title: 'Dancing Around the Lamp',
-        subtitle: 'Concentric Circles Turning Around a Clay Lantern',
-        storyText: 'In Gujarat, the nine nights become **the world\'s largest dance**.\n\nGarba takes its name from the **garbha-deep** — the "womb lamp," a perforated clay pot with a flame inside — placed at the center while dancers circle it in rings, hundreds or thousands turning as one.\n\nThe choreography is cosmology: the lamp is the Goddess as the still light of life; the circling dancers are creation itself, wheeling around her. Every clap and turn says what the philosophers wrote in Sanskrit — **the divine feminine is the unmoving center of all this motion.**',
-        teachingText: 'Notice that no one dances AT the lamp; they dance around it, together, in rings open to anyone. It is worship as community joy — the theology made kinetic.\n\nWhatever your tradition of celebration, Navratri asks: **what is at the center of your circling?** A garba circle with nothing at the center is just exercise.'
+        subtitle: 'Concentric circles turning around a clay lantern',
+        takeaway:
+          'The garba dance circles a central flame: creation itself wheeling around the still light of the divine.',
+        storyText:
+          "In Gujarat, the nine nights become **the world's largest dance**.\n\nGarba takes its name from the **garbha-deep**, the 'womb lamp,' a perforated clay pot with a flame inside. The lamp is placed at the center while dancers circle it in rings, hundreds or thousands turning as one.\n\nThe dance is a picture of the cosmos. The lamp is the Goddess, the still light of life. The circling dancers are creation itself, wheeling around her. Every clap and turn says what the philosophers wrote in Sanskrit: the divine feminine is the unmoving center of all this motion.",
+        teachingText:
+          "No one dances at the lamp. They dance around it, together, in rings open to anyone who wants to join. It is worship as shared joy, the theology set in motion. And it asks a quiet question of any celebration. What is at the center of your circling? A garba circle with nothing at its center is just exercise.",
+      },
+      {
+        id: 'navratri-garba-term',
+        kind: 'term',
+        title: 'Key word',
+        keyVerse: {
+          sanskrit: 'गरबा',
+          transliteration: 'garbā',
+          meaning: 'the circling dance',
+        },
+        storyText:
+          "The name comes from **garbha-deep**, the 'womb lamp.' *Garbha* means womb, and *deep* means lamp. It is the small flame set at the very center of the dance, the Goddess as the source of life.\n\nSo the whole dance is named after its center. The dancers are only ever circling the lamp.",
+        reappears:
+          'Hold onto the image: a still flame, and everything else turning around it.',
+      },
+      {
+        id: 'navratri-way-2',
+        kind: 'waypoint',
+        title: '3 of 4 banked',
+        learnIndex: 3,
+        storyText:
+          'The battle, the dance. One custom is left, and it is the one that carries the Goddess out of the tent and to your door.',
       },
       {
         id: 'navratri-kanya-vijaya',
         title: 'The Goddess at the Door',
-        subtitle: 'Young Girls Seated as Honored Guests',
-        storyText: 'On Ashtami or Navami, the festival performs its most literal theology: **kanya puja**.\n\nYoung girls are invited in, their feet washed, tikka placed on their brows, and fed the best food in the house — worshiped, for one morning, as living embodiments of the Goddess. It is the Devi Mahatmya\'s great litany — **"to the Goddess who abides in ALL beings"** — enforced at household scale, and it lands with an edge in a world that does not always treat its daughters as divine.\n\nThen comes Vijayadashami: the demon falls, Ravana burns in the north, and the sprouted barley from the first night is distributed — nine nights of the dark made visibly, tenderly green.',
-        teachingText: 'Kanya puja asks the festival\'s sharpest question on its way out the door: **is your reverence portable?**\n\nIt is easy to honor the Goddess in a pandal; the practice is honoring her in the beings around you — starting with the ones your culture is most tempted to overlook.',
+        subtitle: 'Young girls seated as honored guests',
+        takeaway:
+          'Kanya puja honors young girls as living forms of the Goddess, and asks whether your reverence is portable.',
+        storyText:
+          "On the eighth or ninth night, the festival performs its most literal theology: **kanya puja**, the worship of girls.\n\nYoung girls are invited in. Their feet are washed, a **tikka** is placed on their brows, and they are fed the best food in the house, honored for one morning as living forms of the Goddess. It is the Devi Mahatmya's great line, 'to the Goddess who abides in all beings,' carried out at the scale of a single household. And it lands with an edge in a world that does not always treat its daughters as divine.\n\nThen comes **Vijayadashami**. The demon falls, effigies of Ravana burn in the north, and the barley sprouted on the first night is shared out: nine nights of the dark, made visibly and tenderly green.",
+        teachingText:
+          "Kanya puja asks the festival's sharpest question on its way out the door. Is your reverence portable? It is easy to honor the Goddess in a **pandal**, a festival tent. The real practice is honoring her in the people around you, starting with the ones your culture is most tempted to overlook.",
         checks: [
           {
             id: 'chk:festival:navratri:kanya',
@@ -3429,7 +3700,9 @@ export const festivalData: Festival[] = [
       }
     ],
     reflectionQuestions: [
-      'Nine nights of the Goddess — fierce, nurturing, wise by turns. Which of her faces do you most need right now, and why that one?',
+      'Nine nights of the Goddess, fierce, nurturing, wise by turns. Which of her faces do you most need right now, and why that one?',
+      'Durga wins by keeping the vigil, not by chasing every disguise. What are you currently chasing that you might do better to simply outlast?',
+      'Kanya puja honors the divine in the overlooked. Who is one person near you your attention tends to skip, that you could honor this week?',
     ],
     sources: [
       {
@@ -4425,20 +4698,66 @@ export const festivalData: Festival[] = [
     significance: 'Festival of lights representing the victory of light over darkness, good over evil, and knowledge over ignorance',
     description: 'The most celebrated Hindu festival, known as the Festival of Lights, marking the return of Lord Rama to Ayodhya after 14 years of exile',
     fullStory: 'Diwali, derived from "Deepavali" meaning "row of lights," is celebrated over five days, each with its own significance. The festival commemorates multiple legends: Lord Rama\'s return to Ayodhya after defeating Ravana, Lord Krishna\'s victory over the demon Narakasura, and Goddess Lakshmi\'s emergence from the ocean of milk. The lighting of diyas (oil lamps) symbolizes the inner light that protects us from spiritual darkness. This festival transcends religious boundaries and is celebrated with great enthusiasm across India and the world.',
+    kicker:
+      "Hinduism's most loved festival. On the darkest night of the year, every home answers the dark with light.",
+    learnItems: [
+      'Diwali lands on the darkest night of the year, by design',
+      'Its best-loved story is Rama coming home to Ayodhya',
+      'Lakshmi is welcomed into a home made clean and bright, not commanded',
+      'The festival is a five-day arc, not a single night',
+    ],
+    handoff:
+      "Diwali is one lamp in a much longer row. The Hindu year is a ring of festivals, each lighting a different corner of the same faith: spring's colors, the monsoon's fasts, the goddess's nine nights. Keep the year, and belief stops being something you read and becomes something you live by the calendar.",
     sections: [
+      {
+        id: 'diwali-intro',
+        kind: 'intro',
+        title: "What's ahead",
+        storyText:
+          "Diwali is the best known of all Hindu festivals, a night of lamps, sweets, and light in every window. Its name, **Deepavali**, simply means 'a row of lamps.'\n\nOver the next few pages you'll see why the lamps are lit on this particular night, the homecoming story behind them, the goddess they invite in, and the five days the festival actually spans.",
+      },
       {
         id: 'diwali-darkest-night',
         title: 'Lamps on the Darkest Night',
-        subtitle: 'A Single Diya Multiplied into Ten Thousand',
-        storyText: '**Deepavali** — "a row of lamps" — falls, by design, on **Amavasya**: the new-moon night of Kartika, the darkest night of one of the year\'s darkest months.\n\nThe festival\'s founding gesture is **defiance rendered in clay and ghee**: precisely when the sky gives no light, every threshold, window, and rooftop answers with its own. One diya is a flame; a row of diyas is a philosophy.\n\nThe Upanishads had already given the night its prayer: **tamaso mā jyotir gamaya** — "from darkness, lead me to light." Diwali is that verse, performed by a billion hands.',
+        subtitle: 'A single diya multiplied into ten thousand',
+        takeaway:
+          "Diwali falls on the darkest night of the year on purpose. The festival's whole gesture is to answer that dark with light.",
+        storyText:
+          "**Deepavali** means 'a row of lamps,' and the festival falls, by design, on **Amavasya**, the new-moon night of the month of **Kartika**. It is one of the darkest nights of one of the year's darkest months.\n\nThat timing is the whole idea. On the night the sky offers no moon at all, every threshold, window, and rooftop lights its own small flame. A single lamp is a modest thing. A whole city of them, lit on the same moonless night, is a shared answer to the dark.\n\nThe Upanishads had already given the night its prayer, **tamaso mā jyotir gamaya**, 'from darkness, lead me to light.' Diwali is that one line, performed by a billion pairs of hands.",
         citation: 'Brihadaranyaka Upanishad 1.3.28 (tr. Max Müller).'
+      },
+      {
+        id: 'diwali-deepavali-term',
+        kind: 'term',
+        title: 'Key word',
+        keyVerse: {
+          sanskrit: 'दीपावली',
+          transliteration: 'dīpāvali',
+          meaning: 'a row of lamps',
+        },
+        storyText:
+          "The name breaks into two plain words. **Dīpa** means a lamp, and **āvali** means a row. Put them together and the festival's name is simply 'a row of lamps.'\n\nEverything else, the sweets, the fireworks, the puja, gathers around that one image: small lights set in a line against the dark.",
+        reappears:
+          "You will see these lamps again in every story ahead, from Rama's welcome home to the goddess at the door.",
+      },
+      {
+        id: 'diwali-way-1',
+        kind: 'waypoint',
+        title: '1 of 4 banked',
+        learnIndex: 1,
+        storyText:
+          'You know why the lamps are lit tonight. Next, the story the tradition loves most, the homecoming those first lamps were lit to welcome.',
       },
       {
         id: 'diwali-return',
         title: 'The Return of the King',
-        subtitle: 'Ayodhya Lit End to End for a Homecoming',
-        storyText: 'The most beloved of Diwali\'s stories is **a homecoming**.\n\nFourteen years of exile — the forest, the abduction of Sita, the bridge to Lanka, the war, Ravana\'s fall — and then, at last, the flight home. Tradition holds that Rama, Sita, and Lakshmana returned to Ayodhya on the new-moon night of Kartika, and the city, refusing to let its king come home in darkness, **lit every street and sill with rows of lamps**.\n\nThe diyas of every Diwali since are Ayodhya\'s welcome, renewed: light kept burning for the good that is on its way back.',
-        teachingText: 'Everyone has an exile running — a person, a hope, a version of themselves that has been fourteen years in the forest.\n\nAyodhya\'s posture is the teaching: **prepare the welcome before the return is visible.** Light the lamp for what you are still waiting for; the lamp is how the waiting stays alive.',
+        subtitle: 'Ayodhya lit end to end for a homecoming',
+        takeaway:
+          "Diwali's best-loved story is a homecoming. Ayodhya lit rows of lamps so its king would not come home in the dark.",
+        storyText:
+          "The best loved of Diwali's stories is a **homecoming**.\n\nFourteen years of exile: the forest, the loss of Sita to Ravana, the bridge to Lanka, the war, and Ravana's fall. Then, at last, the journey home. Tradition holds that **Rama**, with his wife **Sita** and his brother **Lakshmana**, returned to the kingdom of **Ayodhya** on the new-moon night of Kartika. The city refused to let its king come home in darkness, so it lit every street and windowsill with rows of lamps.\n\nEvery Diwali since renews that welcome. The lamps are light kept burning for something good that is on its way back.",
+        teachingText:
+          "Everyone has some exile running. A person, a hope, or a version of themselves that has been a long time in the forest. Ayodhya's answer is the teaching. You light the lamp before the traveler is in sight. The waiting itself is how you keep the welcome alive.",
         citationLink: 'deity:rama',
         citation: 'Valmiki Ramayana, Yuddha Kanda; the lamplit return: living tradition.',
         checks: [
@@ -4459,9 +4778,13 @@ export const festivalData: Festival[] = [
       {
         id: 'diwali-lakshmi',
         title: 'Inviting the Goddess of Abundance',
-        subtitle: 'A Doorway Rangoli, Small Footprints Walking In',
-        storyText: 'On the main night, homes across India perform **Lakshmi Puja** — for the goddess of wealth and well-being who, the Puranas tell, emerged radiant from the churning of the cosmic ocean.\n\nDoorways are washed and painted with rangoli; tiny footprints are stenciled walking inward; windows glow; account books open to new pages. The theology of the customs is precise: Lakshmi visits homes that are clean, lit, and harmonious — **abundance is invited, not seized**.\n\nThe same churning that yielded poison first (Shiva\'s story) yields the goddess later: prosperity, the sequence says, comes to those who stayed through the difficult part.',
-        teachingText: 'The customs are a checklist worth taking literally once a year: clear the clutter, settle the quarrels, light the entrance, open a fresh page.\n\nWhether or not the goddess walks in, the household that did those four things has already prospered. **Lakshmi\'s footprints point inward — abundance is a direction, not an amount.**',
+        subtitle: 'A doorway rangoli, small footprints walking in',
+        takeaway:
+          'On the main night, families invite Lakshmi, the goddess of abundance, into a home first made clean and bright.',
+        storyText:
+          "On the main night, homes across India perform **Lakshmi Puja**, worship of **Lakshmi**, the goddess of wealth and well-being. The Puranas say she rose, radiant, from the churning of the cosmic ocean.\n\nBefore she is invited, the house is made ready. Doorways are washed and painted with **rangoli**, patterns drawn on the ground in colored powder. Tiny footprints are stenciled walking inward. Windows are lit. Old account books are closed and new ones opened. The custom has a clear logic. Lakshmi is said to enter a home that is clean, lit, and at peace, so the family makes their home into exactly that, and then welcomes her in.",
+        teachingText:
+          "The customs are a checklist worth taking at face value once a year. Clear the clutter. Settle the quarrels. Light the entrance. Open a fresh page. Whether or not a goddess walks through the door, a household that has done those four things is already better off than it was. The footprints are drawn heading inward, toward the family, so what the night really asks you to build is a home worth walking into.",
         citationLink: 'deity:lakshmi',
         citation: 'Lakshmi from the churning: Vishnu Purana 1.9; Diwali Lakshmi Puja: living tradition.',
         checks: [
@@ -4480,24 +4803,37 @@ export const festivalData: Festival[] = [
         ],
       },
       {
+        id: 'diwali-way-2',
+        kind: 'waypoint',
+        title: '3 of 4 banked',
+        learnIndex: 3,
+        storyText:
+          'The night, the homecoming, the goddess. One thing remains: Diwali is not really one night at all.',
+      },
+      {
         id: 'diwali-five-days',
         title: 'Five Days, One Arc',
-        subtitle: 'A Festival Shaped like a Complete Life',
-        storyText: 'Diwali is not a night but **an arc of five days**:',
+        subtitle: 'A festival shaped like a complete life',
+        takeaway:
+          'Diwali is not one night but a five-day arc, and the order of the days is its wisdom: health, then freedom, then abundance, then gratitude, then family.',
+        storyText: 'Diwali is not a single night but **an arc of five days**, each with its own meaning:',
         bullets: [
           '**Dhanteras** — honoring health, and the wealth that serves it.',
-          '**Naraka Chaturdashi** — Krishna slays the demon Narakasura at dawn and sixteen thousand captives walk free; evil ended, dawn baths taken in celebration.',
+          '**Naraka Chaturdashi** — Krishna slays the demon Narakasura at dawn and sixteen thousand captives walk free.',
           '**Lakshmi Puja** — on the dark moon itself, the goddess invited into the lit and readied home.',
           '**Govardhan Puja** — remembering Krishna lifting the mountain to shelter his village.',
           '**Bhai Dooj** — sisters and brothers blessing one another to close the arc.'
         ],
-        teachingText: 'Health, liberation, abundance, protection, family — the five days are **a complete curriculum of what a lit life contains**, and the arc\'s order is its wisdom: health before wealth, freeing what is captive before inviting abundance, gratitude and family as the closing note.\n\nUse the five days as an annual audit — one evening per theme — and Diwali becomes less a party than a yearly re-consecration of everything the lamps stand for.',
+        teachingText:
+          "Health, freedom, abundance, protection, family. The five days are a small curriculum of what a lit life holds, and their order carries the point. Health comes before wealth. Freeing what is trapped comes before inviting abundance in. Gratitude and family are saved for the close.\n\nYou can treat the five days as a yearly audit, one evening for each theme, and Diwali becomes less a single party than an annual re-lighting of everything the lamps stand for.",
         citationLink: 'deity:krishna',
         citation: 'Narakasura: Bhagavata Purana, Canto 10, Chapter 59; Govardhan: Canto 10, Chapters 24–25; the five-day arc: living tradition.'
       }
     ],
     reflectionQuestions: [
-      'Diwali is a homecoming — the lamps are lit for someone returning. Who, or what, are you hoping comes home to you this year?',
+      'Diwali is a homecoming. The lamps are lit for someone returning. Who, or what, are you hoping comes home to you this year?',
+      'Lakshmi is invited into a home made ready. What is one thing you could clear, settle, or light so your own life is more worth walking into?',
+      'The five days put health before wealth, and freeing the trapped before gaining more. Where in your own life is that order backwards right now?',
     ],
     sources: [
       {

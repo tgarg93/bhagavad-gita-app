@@ -7,6 +7,10 @@
 //   FoundationFigure.tsx        — Module 0, the `f-*` ids
 //   figures/conceptFigures.tsx  — Module 1 concepts
 //
+// Deities, festivals, and stories deliberately carry NO code-drawn figures — they
+// are slated for immersive raster artwork instead (see the plan), so their cards
+// render text-only until that art lands. Only Foundations + concepts use code SVG.
+//
 // Section ids are permanent (see CLAUDE.md invariants), so a registry key never
 // needs to change once added.
 import React from 'react';

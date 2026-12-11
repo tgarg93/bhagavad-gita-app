@@ -1602,6 +1602,19 @@ const ACT_FACES: FoundationsAct = {
         },
       ],
     },
+    {
+      // The chapter's closing payoff: the whole cast in one picture. Its only job
+      // is to carry the GodsFamilyMap figure (registered on this id in
+      // FoundationFigure.tsx). banked:false keeps it point-free — the Foundations
+      // sum stays frozen at 87 (isBankedCard needs banked !== false), so no
+      // capstone/gate maths moves. Id is PERMANENT once shipped.
+      id: 'f-faces-map',
+      title: 'One family, at a glance',
+      banked: false,
+      takeaway: 'Every face you have just met — and the ties that make almost any Hindu story readable.',
+      storyText:
+        'Here is the whole cast in one picture. The three great functions across the top — **Brahma** creates, **Vishnu** preserves, **Shiva** dissolves — and beside each, the goddess who is his power. **Vishnu** comes down into the world as **Rama** and **Krishna**. **Shiva** and **Parvati** are the parents of **Ganesha**. And **Hanuman** kneels where he always does, in service to **Rama**.\n\nNothing here is new. You met every one of these faces over the last few cards. What the map adds is the shape they make together — the shape you now carry into every story that follows.',
+    },
   ],
   reflectionQuestions: [],
   handoff: 'You know the cast. So where are their stories actually written down?',

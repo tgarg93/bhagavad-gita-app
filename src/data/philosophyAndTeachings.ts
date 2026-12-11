@@ -183,11 +183,33 @@ export const philosophyData: PhilosophicalConcept[] = [
       iconImage: '/images/philosophy/overview-icon.jpg',
     },
     difficulty: 'beginner',
+    kicker:
+      'Not one religion but a whole family of them, with no founder and no single book. What holds it together is a set of very old questions.',
+    learnItems: [
+      'Hinduism is a family of related traditions, not one religion with a founder',
+      'Its own name, Sanatana Dharma, means eternal in its questions, not in refusing to change',
+      'Four questions hold it together: what am I, why suffering, what after death, how to live',
+      'Its scripture is a two-shelf library: Shruti, what was heard, and Smriti, what is remembered',
+      'Truth is one; the many gods are faces of a single reality',
+      'A life has four aims: right living, prosperity, pleasure, and liberation',
+      'There is no single right Hinduism: many rivers, one ocean, and no belief test to belong',
+    ],
+    handoff:
+      'This was the map of the whole family. Everything else on the journey, a god, a festival, a concept, is one branch of it. Wherever you go next, you now know the shape of the thing it belongs to.',
     sections: [
+      {
+        id: 'overview-intro',
+        kind: 'intro',
+        title: "What's ahead",
+        storyText:
+          "This is the map of the whole tradition, before you go exploring its parts. Hinduism is less a single religion than a large **family** of related traditions that grew up together over thousands of years.\n\nOver the next few pages you'll see what it is and what it calls itself, the questions that hold it together, its library of scriptures, its one-reality-behind-many-gods answer, the four aims of a life, and why there is no single right Hinduism.",
+      },
       {
         id: 'overview-what-it-is',
         title: 'A Family, Not a Single Religion',
         subtitle: 'What it actually is',
+        takeaway:
+          'Hinduism is a large family of related traditions, not one religion with a single founder. What follows is the shape of the whole family.',
         storyText:
           'So what is Hinduism, in one honest sentence? It is a large family of related traditions that grew up together across the Indian subcontinent over thousands of years.\n\nThink of an extended family. The branches do not all worship the same way or tell the same stories. But they share a family resemblance: the same **gods**, understood as faces of one reality; the same **library** of sacred texts, with the **Vedas** at its root; the same repertoire of **practice**, from the home shrine to the festival year; and the same **core ideas** running underneath everything, like dharma, karma, rebirth, and liberation.\n\nEverything below is one branch of that family. What follows is the shape of the whole.',
         citation: 'Hinduism as a plural family of traditions sharing Vedic authority, deities, practice, and core concepts — standard scholarly framing',
@@ -204,14 +226,31 @@ export const philosophyData: PhilosophicalConcept[] = [
         id: 'overview-sanatana',
         title: 'What It Calls Itself',
         subtitle: 'The eternal way',
+        takeaway:
+          "The tradition's own name is Sanatana Dharma, the eternal way, eternal not in refusing to change but in the timeless questions it circles.",
         storyText:
           'The tradition\u2019s own name for itself is **Sanatana Dharma** — the eternal way.\n\nNot eternal because it refuses to change. It never stops changing. Eternal because it organizes itself around questions that do not age.\n\nHold onto this: Hinduism is a very old, very patient **conversation** — and you are allowed to join it from wherever you stand.',
         citation: '"Sanatana Dharma" as the tradition\u2019s self-designation — traditional usage',
       },
       {
+        id: 'overview-sanatana-term',
+        kind: 'term',
+        title: 'Key word',
+        keyVerse: {
+          sanskrit: 'सनातन धर्म',
+          transliteration: 'sanātana dharma',
+          meaning: 'the eternal way',
+        },
+        storyText:
+          "**Sanatana** means eternal, everlasting. **Dharma** here means the way, the right order of things. Put together, **Sanatana Dharma** is the tradition's own name for itself: the eternal way.\n\nRemember the twist. It is not eternal because it stays the same. It never stops changing. It is eternal because the questions at its center never age.",
+        reappears: 'Those timeless questions are the next page: four of them, four thousand years old.',
+      },
+      {
         id: 'overview-questions',
         title: 'The Questions That Hold It Together',
         subtitle: 'Four questions, four thousand years',
+        takeaway:
+          'With no founder and no single book, what holds Hinduism together is a shared set of four ancient questions: what am I, why suffering, what after death, and how to live.',
         storyText:
           'What holds a tradition together without a founder, a single book, or a central authority? A shared set of questions. For four thousand years, everything in Hinduism has circled these four:',
         bullets: [
@@ -239,9 +278,19 @@ export const philosophyData: PhilosophicalConcept[] = [
         ],
       },
       {
+        id: 'overview-way-1',
+        kind: 'waypoint',
+        title: '3 of 7 banked',
+        learnIndex: 3,
+        storyText:
+          'You have the shape and the questions. Next, where the tradition wrote its answers down: its library.',
+      },
+      {
         id: 'overview-shruti',
         title: 'The First Shelf: What Was Heard',
         subtitle: 'Shruti — the Vedas and their crown',
+        takeaway:
+          'Hindu scripture is not one book but a library on two shelves. The first is Shruti, "what was heard": the four Vedas, crowned by the Upanishads.',
         storyText:
           'Ask "what is the Hindu Bible?" and the honest answer is: there isn\u2019t one. There is a **library**, with two great shelves.\n\nThe first shelf is called **Shruti** — **"that which was heard."** The tradition holds that these texts were not composed but received, by sages in deep states of attention. They are the four **Vedas**:',
         bullets: [
@@ -283,6 +332,8 @@ export const philosophyData: PhilosophicalConcept[] = [
         id: 'overview-one-truth',
         title: 'One Truth, Many Names',
         subtitle: 'The oldest answer to the oldest question',
+        takeaway:
+          'The oldest answer to "one god or many?" is that truth is one, and the wise call it by many names. The many gods are faces of a single reality.',
         openingVerse: {
           sanskrit: '\u090f\u0915\u0902 \u0938\u0926\u094d\u0935\u093f\u092a\u094d\u0930\u093e \u092c\u0939\u0941\u0927\u093e \u0935\u0926\u0928\u094d\u0924\u093f',
           transliteration: 'eka\u1e43 sad vipr\u0101 bahudh\u0101 vadanti',
@@ -305,6 +356,14 @@ export const philosophyData: PhilosophicalConcept[] = [
             why: 'The Rig Veda says it plainly: “Truth is one; the wise call it by many names.” The many gods are faces of a single reality, not rival deities.',
           },
         ],
+      },
+      {
+        id: 'overview-way-2',
+        kind: 'waypoint',
+        title: '5 of 7 banked',
+        learnIndex: 5,
+        storyText:
+          'One reality, many names. Now the faces it meets you through, and what a whole life is for.',
       },
       {
         id: 'overview-faces',
@@ -336,6 +395,8 @@ export const philosophyData: PhilosophicalConcept[] = [
         id: 'overview-aims',
         title: 'The Four Aims of a Life',
         subtitle: 'What is all this for?',
+        takeaway:
+          'Hinduism names four aims for a life: right living, prosperity, pleasure, and liberation. It blesses prosperity and pleasure too, not only duty and liberation.',
         storyText:
           'Hinduism is unusually generous about what a life is for. The tradition names four aims — the **purusharthas**:',
         bullets: [
@@ -345,7 +406,7 @@ export const philosophyData: PhilosophicalConcept[] = [
           '**Moksha** — liberation: the final freedom that asks what the other three were for',
         ],
         teachingText:
-          'Notice the generosity. A tradition that blesses prosperity and pleasure alongside duty and liberation is claiming a good life and a spiritual one were **never two different things**.',
+          'The generosity is the point. A tradition that blesses prosperity and pleasure right alongside duty and liberation is saying a good life and a spiritual one were never two different things.',
         citation: 'Purusharthas: Dharmashastra tradition',
         checks: [
           {
@@ -381,6 +442,8 @@ export const philosophyData: PhilosophicalConcept[] = [
         id: 'overview-which',
         title: 'Which Hinduism Is the Right One?',
         subtitle: 'Many rivers, one ocean',
+        takeaway:
+          'There is no single right Hinduism, by design. Many streams, one ocean, and no belief test to belong: it is closer to belonging to a people than to joining a club.',
         storyText:
           'By now you may suspect the answer: **there is no single right one**, and the tradition says so on purpose. Historically, Hindus have organized their devotion in great streams:',
         bullets: [
@@ -420,7 +483,9 @@ export const philosophyData: PhilosophicalConcept[] = [
       },
     ],
     reflectionQuestions: [
-      'Of the four aims — right living, prosperity, pleasure, liberation — which one has been running your life lately?',
+      'Of the four aims, right living, prosperity, pleasure, and liberation, which one has been running your life lately?',
+      'Hinduism organizes itself around four timeless questions. Which of the four, what am I, why suffering, what after death, how to live, is most alive for you right now?',
+      'There is no belief test for belonging, only a practice you keep. What is one practice, however small, that already connects you to this family?',
     ],
   },
   {
@@ -497,13 +562,36 @@ export const philosophyData: PhilosophicalConcept[] = [
       iconImage: '/images/philosophy/branches-icon.jpg',
     },
     difficulty: 'beginner',
+    kicker:
+      "No pope, no single church. Hinduism is four great streams flowing side by side, and your family already drinks from one.",
+    learnItems: [
+      'Hinduism has no central authority: it runs on sampradayas, lineages of teacher and student',
+      'Vaishnavism centers on Vishnu, who descends as avatars; its method is loving devotion',
+      'Shaivism centers on Shiva, the wild god found at the edges of comfort and form',
+      'Shaktism centers on Shakti, the Goddess, as ultimate power itself',
+      'Smartas honor all the faces as one Brahman; underneath run the philosophical schools',
+      'Your own family sits somewhere on this map, usually a blend',
+    ],
+    handoff:
+      'The four streams are one tradition seen through four different loves. That is the deep habit of Hindu thought: one reality, and many true names for it.',
     sections: [
+      {
+        id: 'branches-intro',
+        kind: 'intro',
+        title: "What's ahead",
+        storyText:
+          "Hinduism can look like a hundred different religions wearing one name. This part is the map. Instead of one church, it has four great **streams** of devotion, plus the schools of philosophy that run underneath them all.\n\nOver the next few pages you'll meet each stream, see what it centers on and what it gives the whole tradition, and then find where your own family sits on the map.",
+      },
       {
         id: 'branches-why',
         title: 'Why There Is No Hindu Pope',
         subtitle: 'Lineages instead of a church',
-        storyText: 'Every tradition faces the same problem: how do you keep a teaching alive across generations without freezing it or losing it?\n\nMost religions solved it with a center — a church, a council, a chair somewhere with the final word. Hinduism solved it with lineages: **sampradayas**, living chains of teacher and student, each "handing over" (the word\'s literal meaning) a complete way of approaching the divine. No lineage could silence another; each rose or fell on the depth of its saints and the loyalty of its households.\n\nThe result, after three thousand years, is an ecosystem — **great streams flowing side by side toward the same ocean**.',
-        teachingText: 'Hold this frame and the tradition\'s bewildering variety becomes legible. When you meet a Hindu practice that looks nothing like your family\'s, you are seeing another stream — older than most countries, carried by unbroken handover, and headed the same direction as yours.',
+        takeaway:
+          'Hinduism has no central authority. It runs on sampradayas, living chains of teacher and student, each handing down a whole way to approach the divine.',
+        storyText:
+          "Every tradition faces the same problem. How do you keep a teaching alive across generations without freezing it or losing it?\n\nMost religions solved it with a center: a church, a council, a chair somewhere with the final word. Hinduism solved it with lineages. **Sampradayas** are living chains of teacher and student, each one handing over (the word's literal meaning) a complete way of approaching the divine. No lineage could silence another. Each rose or fell on the depth of its saints and the loyalty of its households.\n\nThe result, after three thousand years, is less a single church than an ecosystem: great streams flowing side by side toward the same ocean.",
+        teachingText:
+          "Hold this frame and the tradition's bewildering variety becomes readable. When you meet a Hindu practice that looks nothing like your family's, you are seeing another stream, older than most countries, carried by unbroken handover, and headed the same direction as yours.",
         citationLink: 'gita:4',
         citation: 'Sampradaya ("handing over"): standard Sanskrit etymology; the Gita\'s pluralism: Bhagavad Gita 4.11',
         checks: [
@@ -522,11 +610,36 @@ export const philosophyData: PhilosophicalConcept[] = [
         ],
       },
       {
+        id: 'branches-sampradaya-term',
+        kind: 'term',
+        title: 'Key word',
+        keyVerse: {
+          sanskrit: 'सम्प्रदाय',
+          transliteration: 'sampradāya',
+          meaning: 'a handing-over; a lineage',
+        },
+        storyText:
+          "**Sampradaya** literally means a handing-over. It is the name for a living chain of teacher and student that carries a whole way of approaching the divine down the generations.\n\nHinduism has no central office. It has these lineages instead, many of them, side by side. That is why there is no single Hindu authority: the tradition is held by the chains, not by a chair.",
+        reappears: 'The four streams ahead are families of sampradayas, each handing down its own way to love God.',
+      },
+      {
+        id: 'branches-way-1',
+        kind: 'waypoint',
+        title: '1 of 6 banked',
+        learnIndex: 1,
+        storyText:
+          'One tradition, no center. Now the four great streams it flows in, starting with the largest.',
+      },
+      {
         id: 'branches-vaishnava',
         title: 'Vaishnavism: The Way of the Beloved',
         subtitle: 'The divine that descends',
-        storyText: 'The largest stream approaches the ultimate as **Vishnu** — the sustainer who refuses to stay remote.\n\nVaishnavism is built on the **avatar** principle: when the world tilts, the divine descends into it, as Rama, as Krishna — walking, suffering, delighting, near. Its great text is the **Bhagavata Purana**, its method is **bhakti** — love as a spiritual technology — and its emotional register runs from the majesty of Rama\'s court to the butter-thief mischief of the child Krishna.\n\nIf your family\'s year peaks at Janmashtami or Ram Navami, if the harmonium and the kirtan feel like home, you have drunk from this stream.',
-        teachingText: 'Vaishnavism\'s wager is that **love is the strongest solvent of ego** — stronger than austerity, stronger than analysis.\n\nWhere other paths climb toward the divine, the Vaishnava lets the divine come close enough to adore. Its gift to the whole tradition is warmth: the insistence that the absolute has a face that smiles back.',
+        takeaway:
+          'Vaishnavism approaches the divine as Vishnu, who descends into the world as avatars like Rama and Krishna. Its method is loving devotion.',
+        storyText:
+          "The largest stream approaches the ultimate as **Vishnu**, the sustainer who refuses to stay remote.\n\nVaishnavism is built on the **avatar** idea: when the world tilts, the divine comes down into it, as Rama, as Krishna, walking, suffering, delighting, near. Its great text is the **Bhagavata Purana**, its method is **bhakti**, love turned into a spiritual practice, and its mood runs from the majesty of Rama's court to the butter-thief mischief of the child Krishna.\n\nIf your family's year peaks at Janmashtami or Ram Navami, if the harmonium and the kirtan feel like home, you have drunk from this stream.",
+        teachingText:
+          "Vaishnavism's wager is that love dissolves the ego better than anything else, better than austerity, better than analysis. Where other paths climb toward the divine, the Vaishnava lets the divine come close enough to adore. Its gift to the whole tradition is warmth: the insistence that the absolute has a face that smiles back.",
         citationLink: 'gita:4',
         citation: 'Bhagavata Purana (the tradition\'s central text); avatar doctrine: Bhagavad Gita 4.7–8',
       },
@@ -534,25 +647,45 @@ export const philosophyData: PhilosophicalConcept[] = [
         id: 'branches-shaiva',
         title: 'Shaivism: The Way of the Wild God',
         subtitle: 'Stillness and the dance',
-        storyText: 'The second great stream approaches the ultimate as **Shiva** — the god who fits in no palace.\n\nShaivism holds together what looks like contradiction: the motionless ascetic on Kailash and **Nataraja**, the cosmic dancer whose steps create and dissolve worlds; the householder with Parvati and the wanderer of cremation grounds. Its ancient theological root is the Shvetashvatara Upanishad, which names Rudra-Shiva as the one God; its practices run from the austere (vibhuti, vows, silence) to the ecstatic.\n\nIf your family keeps Maha Shivratri through the night, or your altar holds a **linga** — the formless marker of the formless — this is your stream.',
-        teachingText: 'Shaivism\'s wager is that **the divine is found at the edges** — of comfort, of form, of the self.\n\nIt gave the tradition its yoga of transformation: nothing, not even destruction, is outside God. Its gift is fearlessness: a god who sits calmly in the cremation ground has nothing left to threaten him with.',
+        takeaway:
+          'Shaivism approaches the divine as Shiva, the wild god who fits in no palace, and finds the sacred at the edges of comfort and form.',
+        storyText:
+          "The second great stream approaches the ultimate as **Shiva**, the god who fits in no palace.\n\nShaivism holds together what looks like a contradiction: the motionless ascetic on Mount Kailash and **Nataraja**, the cosmic dancer whose steps create and dissolve worlds; the householder with Parvati and the wanderer of the cremation grounds. Its ancient root is the Shvetashvatara Upanishad, which names Rudra-Shiva as the one God. Its practices run from the austere, with sacred ash, vows, and silence, to the ecstatic.\n\nIf your family keeps Maha Shivratri through the night, or your altar holds a **linga**, the formless marker of the formless, this is your stream.",
+        teachingText:
+          "Shaivism's wager is that the divine is found at the edges: of comfort, of form, of the self. It gave the tradition its yoga of transformation, the claim that nothing, not even destruction, is outside God. Its gift is fearlessness. A god who sits calmly in the cremation ground has nothing left to be threatened with.",
         citation: 'Shvetashvatara Upanishad (esp. chapters 3–4), tr. Müller (public domain); Nataraja iconography: Shaiva tradition',
       },
       {
         id: 'branches-shakta',
         title: 'Shaktism: The Way of the Mother',
         subtitle: 'Power itself, personified',
-        storyText: 'The third stream makes the boldest claim of all: ultimate reality is **Shakti** — power, energy, the force that makes everything go — and Shakti is **the Goddess**.\n\nIn Shaktism, Durga, Kali, Lakshmi, and Saraswati are the supreme, and the male gods act only by the power she lends. Its charter text is the **Devi Mahatmya**, in which the gods, defeated, pool their energies and the Goddess emerges to do what none of them could.\n\nBengal\'s Durga Puja, the year\'s twin Navratris, the whispered power of the word "Maa" — all flow from this stream.',
-        teachingText: 'Shaktism\'s wager is that the divine IS the world\'s aliveness — and therefore fiercely, maternally near.\n\nIts gift to the tradition is the theology every child already knows: **the first face of unconditional power most humans meet is a mother\'s**.',
+        takeaway:
+          'Shaktism makes the boldest claim: ultimate reality is Shakti, power itself, and Shakti is the Goddess.',
+        storyText:
+          "The third stream makes the boldest claim of all. Ultimate reality is **Shakti**, power, energy, the force that makes everything go, and Shakti is **the Goddess**.\n\nIn Shaktism, Durga, Kali, Lakshmi, and Saraswati are the supreme, and the male gods act only by the power she lends them. Its charter text is the **Devi Mahatmya**, in which the gods, defeated, pool their energies and the Goddess emerges to do what none of them could.\n\nBengal's Durga Puja, the year's twin Navratris, the whispered power of the word 'Maa,' all flow from this stream.",
+        teachingText:
+          "Shaktism's wager is that the divine is the world's own aliveness, and so is fiercely, maternally near. Its gift to the tradition is the theology every child already knows: the first face of unconditional power most humans ever meet is a mother's.",
         citationLink: 'deity:durga',
         citation: 'Devi Mahatmya (Markandeya Purana, chapters 81–93), tr. public-domain editions',
       },
       {
+        id: 'branches-way-2',
+        kind: 'waypoint',
+        title: '4 of 6 banked',
+        learnIndex: 4,
+        storyText:
+          'Three streams, three loves: the beloved, the wild god, the mother. Now the stream that refuses to choose, and the philosophy running under them all.',
+      },
+      {
         id: 'branches-smarta',
         title: 'Smartism and the Schools',
-        subtitle: 'All faces, one reality — and the philosophers underneath',
-        storyText: 'The fourth stream, associated with the great reformer **Shankara**, refuses to choose.\n\nSmarta practice sets five (sometimes six) deities on one altar — Vishnu, Shiva, Devi, Ganesha, Surya — and worships the one Brahman through whichever face the worshiper loves: the **ishta-devata** principle made liturgy.\n\nBeneath all four streams run the **darshanas**, the six classical schools of philosophy. Two remain giants: **Vedanta**, the inquiry into Brahman and Atman that Shankara sharpened into Advaita (non-dualism), and **Yoga**, Patanjali\'s discipline of stilling the mind. The streams tell you whom to love; the schools examine what loving them means.',
-        teachingText: 'Smartism is the tradition auditing itself: if Truth is one and the wise call it by many names, then the names must be interchangeable at the altar.\n\nAnd the schools are the tradition thinking: Hinduism never separated devotion from philosophy — its greatest philosophers wrote hymns, and its greatest hymns argue metaphysics.',
+        subtitle: 'All faces, one reality, and the philosophers underneath',
+        takeaway:
+          'Smartas worship all the faces as one Brahman, through whichever the worshiper loves. Underneath every stream run the six schools of philosophy.',
+        storyText:
+          "The fourth stream, linked with the great reformer **Shankara**, refuses to choose.\n\nSmarta worship sets five deities on one altar, Vishnu, Shiva, Devi, Ganesha, and Surya, and honors the one **Brahman** through whichever face the worshiper loves. It is the **ishta-devata** idea, your own chosen form of God, made into a liturgy.\n\nBeneath all four streams run the **darshanas**, the six classical schools of philosophy. Two remain giants: **Vedanta**, the inquiry into Brahman and the self that Shankara sharpened into Advaita, or non-dualism, and **Yoga**, Patanjali's discipline of stilling the mind. The streams tell you whom to love. The schools examine what loving them means.",
+        teachingText:
+          "Smartism is the tradition auditing itself. If truth is one and the wise call it by many names, then the names must be interchangeable at the altar. And the schools are the tradition thinking. Hinduism never split devotion from philosophy: its greatest philosophers wrote hymns, and its greatest hymns argue metaphysics.",
         citation: 'Smarta panchayatana worship: tradition attributed to Adi Shankara; the six darshanas: classical doxography',
         checks: [
           {
@@ -573,6 +706,8 @@ export const philosophyData: PhilosophicalConcept[] = [
         id: 'branches-yours',
         title: 'Your Family\'s Stream',
         subtitle: 'Reading your own inheritance',
+        takeaway:
+          'Your own family sits somewhere on this map, usually a blend, and the handover is happening now, with you as the next pair of hands.',
         storyText: 'Now look homeward.',
         bullets: [
           'Which deity anchored your grandparents\' altar?',
@@ -580,7 +715,8 @@ export const philosophyData: PhilosophicalConcept[] = [
           'Whose stories were told when the power went out?'
         ],
         sectionHeader: 'The living part',
-        teachingText: 'The answers locate your family in this map — Vaishnava-leaning, Shaiva-leaning, Shakta-leaning, or (most common of all) **a blend the streams themselves would smile at**. There is no purity test. The blending is what three thousand years of neighboring streams naturally do.\n\nThis is one common map; ask your family how they walk it. Ask which stream their parents drank from, and their parents before. The answers you gather are the living part of the tradition, **the handover happening in real time, with you as the next pair of hands**.',
+        teachingText:
+          "The answers place your family on this map: Vaishnava-leaning, Shaiva-leaning, Shakta-leaning, or, most common of all, a blend the streams themselves would smile at. There is no purity test. The blending is what three thousand years of neighboring streams naturally do.\n\nThis is one common map. Ask your family how they walk it. Ask which stream their parents drank from, and their parents before them. The answers you gather are the living part of the tradition, the handover happening in real time, with you as the next pair of hands.",
         citation: 'Family sampradaya practice: living tradition — the map here is descriptive, not prescriptive',
       },
     ],
@@ -608,6 +744,8 @@ export const philosophyData: PhilosophicalConcept[] = [
     ],
     reflectionQuestions: [
       'What practice did you grow up with at home without ever being told its name or story?',
+      "Of the four streams, which one's mood, the beloved, the wild god, the mother, or the philosopher, pulls you most, and why that one?",
+      'The map says most families are a blend. What two or three streams might be mixed in your own inheritance?',
     ],
   },
   {
@@ -680,7 +818,7 @@ export const philosophyData: PhilosophicalConcept[] = [
     },
     podcastEpisodes: [],
     images: {
-      heroImage: require('../../assets/images/covers/generic-cover.jpg'),
+      heroImage: require('../../assets/images/covers/maya-cover.png'),
       iconImage: '/images/philosophy/maya-icon.jpg',
     },
     difficulty: 'intermediate',
@@ -928,7 +1066,7 @@ export const philosophyData: PhilosophicalConcept[] = [
     },
     podcastEpisodes: [],
     images: {
-      heroImage: require('../../assets/images/covers/generic-cover.jpg'),
+      heroImage: require('../../assets/images/covers/brahman-atman-cover.png'),
       iconImage: '/images/philosophy/brahman-atman-icon.jpg',
     },
     difficulty: 'advanced',
@@ -1183,34 +1321,120 @@ export const philosophyData: PhilosophicalConcept[] = [
     },
     podcastEpisodes: [],
     images: {
-      heroImage: require('../../assets/images/covers/generic-cover.jpg'),
+      heroImage: require('../../assets/images/covers/prana-cover.png'),
       iconImage: '/images/philosophy/prana-icon.jpg',
     },
     difficulty: 'beginner',
+    kicker:
+      'Breath is the one life-support you can leave on automatic or take by the hand. The tradition calls that handle prana, and treats it as chief.',
+    learnItems: [
+      'Breath is chief: subtract it and every other power collapses at once',
+      'Breath is the one vital process with a handle on both sides, automatic and willed',
+      'Pranayama works that handle: settle the breath to settle the mind',
+      'You can audit a day by what restores your energy and what drains it',
+    ],
+    handoff:
+      'Prana is the tradition looking hard at one ordinary thing, the breath, and finding the whole self in it. That is how much of Hindu thought works: an everyday thing, examined until it opens.',
     sections: [
+      {
+        id: 'prana-intro',
+        kind: 'intro',
+        title: "What's ahead",
+        storyText:
+          "**Prana** is a Sanskrit word usually translated as breath, but it means something larger: the life-force, the living energy the breath carries through the body.\n\nOver the next few pages you'll meet an old parable about why breath is chief among the body's powers, why it is the one you can actually take hold of, the discipline built on that (**pranayama**), and a simple way to tend your own life-force through a day.",
+      },
       {
         id: 'prana-quarrel',
         title: 'The Quarrel of the Faculties',
-        subtitle: 'Who is chief? Leave, and we\'ll see',
-        storyText: 'The faculties of the body once argued over who was supreme — speech, sight, hearing, mind, breath, each claiming the throne. They took the dispute to the creator, who gave the only empirical answer in the history of such quarrels: **the one whose departure ruins the body is chief.**\n\nSo they left, one at a time, a year each. Speech left; the body lived on, mute but alive. Sight left; blind, but alive. Hearing left; deaf, alive. Mind left; mindless as an infant — alive.\n\nThen **Prana**, the breath, merely stirred to go — and the Upanishad gives it the tradition\'s most vivid simile: **as a great horse tearing up its tether-pegs**, breath rising tore every faculty loose at once. Remain, they said, hurriedly. You are chief.',
-        teachingText: 'The parable is a ranking algorithm you can use on your own life: order your dependencies not by how loudly they claim importance but by **what actually collapses when each is subtracted**.\n\nThe tradition ran the algorithm on the body and found breath. Run it on your days — sleep, attention, relationships, phone — and see what is genuinely chief, then tend that first.',
-        citation: 'Chandogya Upanishad 5.1.6–15; parallel telling in Prashna Upanishad 2 — tr. Müller (public domain)',
+        subtitle: "Who is chief? Leave, and we'll see",
+        takeaway:
+          'The body\'s powers argued over which was chief, and one test settled it: the one whose leaving ruins the body. That was breath.',
+        storyText:
+          "The powers of the body once argued over which of them was supreme: speech, sight, hearing, mind, and breath, each claiming to be the most important. They took the quarrel to the creator, who gave them a simple test. Whichever one, by leaving, ruins the body is the chief.\n\nSo they left, one at a time, a year each. Speech left, and the body lived on, mute but alive. Sight left, and it was blind, but alive. Hearing left, deaf but alive. Mind left, and the body was mindless as an infant, but still alive.\n\nThen **Prana**, the breath, merely stirred to go. And the Upanishad gives it the tradition's most vivid image: like a great horse tearing up the pegs it is tied to, the rising breath tore every other power loose at once. Stay, they said, quickly. You are the chief.",
+        teachingText:
+          "The parable is a test you can run on your own life. Rank the things you depend on not by how loudly each claims to matter, but by what actually falls apart when you take it away. The tradition ran that test on the body and found breath. Run it on your days, on sleep, attention, the people close to you, the phone, and see what is genuinely chief. Then tend that first.",
+        citation: 'Chandogya Upanishad 5.1.6–15; parallel telling in Prashna Upanishad 2 (tr. Müller, public domain)',
+        checks: [
+          {
+            id: 'chk:concept:prana:chief',
+            kind: 'mcq',
+            practice: true,
+            prompt: "In the parable, how do the body's powers decide which of them is chief?",
+            options: [
+              { text: 'By which one, when it leaves, ruins the body, which turns out to be breath', correct: true },
+              { text: 'By which one argues loudest for itself' },
+              { text: 'By age: the oldest power wins' },
+            ],
+            why: 'Speech, sight, hearing, and mind could each leave and the body lived on. When breath stirred to go, it tore every other power loose at once. The one whose absence ruins the body is chief.',
+          },
+        ],
+      },
+      {
+        id: 'prana-term',
+        kind: 'term',
+        title: 'Key word',
+        keyVerse: {
+          sanskrit: 'प्राण',
+          transliteration: 'prāṇa',
+          meaning: 'the life-breath',
+        },
+        storyText:
+          "**Prana** comes from a root meaning to breathe forth. It names both the ordinary breath in your chest and the larger life-energy the tradition says that breath carries.\n\nThe practice of working with it has its own name, **pranayama**: *prana*, the life-breath, and *ayama*, to extend or regulate. Breath, made into a discipline.",
+        reappears: "You'll meet pranayama on the page after next, as the discipline of the handle.",
+      },
+      {
+        id: 'prana-way-1',
+        kind: 'waypoint',
+        title: '1 of 4 banked',
+        learnIndex: 1,
+        storyText:
+          'Breath is chief. Next, the strange thing that makes it chief: it is the one life-support you can actually take hold of.',
       },
       {
         id: 'prana-hinge',
         title: 'The Handle on the Door',
         subtitle: 'Why breath, of all things',
-        storyText: 'Of everything your body does to keep you alive, almost all of it runs locked away from your will: you cannot decide your heartbeat, instruct your digestion, or negotiate with your immune system.\n\n**Breath is the great exception** — it runs perfectly on automatic, and yet the moment you attend to it, it is yours to slow, deepen, hold, release. It is the one vital process with **a handle on both sides of the door**: autonomic and voluntary.\n\nThe tradition noticed this anomaly thousands of years ago and drew the engineering conclusion — if mind and body meet anywhere, they meet here, and whoever governs the meeting place can influence both sides.',
+        takeaway:
+          'Breath is the one vital process you can leave on automatic or take hold of, so mind and body meet there. Where breath goes, the mind follows.',
+        storyText:
+          "Almost everything your body does to keep you alive runs locked away from your will. You cannot decide your heartbeat, order your digestion, or negotiate with your immune system.\n\n**Breath is the great exception.** It runs perfectly well on its own, and yet the moment you pay attention to it, it is yours to slow, deepen, hold, or release. It is the one vital process with a handle on both sides of the door, automatic and willed at once.\n\nThe tradition noticed this thousands of years ago and drew a plain conclusion. If mind and body meet anywhere, they meet here, at the breath. And whoever governs the meeting place can reach both sides.",
         sectionHeader: 'Where prana goes, mind follows',
-        teachingText: 'Hence the tradition\'s working axiom: **breath and mind ride together.** Agitate one and the other bolts; settle one and the other settles.\n\nYou have verified this backwards all your life — fear shortens breath, grief makes it ragged. Pranayama simply runs the causation forward on purpose: lengthen the exhale and the panic, finding its vehicle slowing, dismounts.',
+        teachingText:
+          "So the tradition's working rule is that breath and mind ride together. Stir one and the other bolts. Settle one and the other settles.\n\nYou have proved this backwards all your life. Fear shortens the breath, grief makes it ragged. Pranayama simply runs the cause the other way on purpose: lengthen the out-breath, and the panic, feeling its ride slow down, climbs off.",
         citation: 'The breath-mind coupling: Hatha and Yoga traditions (e.g., Hatha Yoga Pradipika 2.2: "when breath wanders, the mind is unsteady")',
+        checks: [
+          {
+            id: 'chk:concept:prana:handle',
+            kind: 'mcq',
+            practice: true,
+            prompt: "What makes breath special among the body's automatic systems?",
+            options: [
+              { text: 'It is the one you can leave on automatic or take hold of, so mind and body meet there', correct: true },
+              { text: 'It is the only system that never stops, even in sleep' },
+              { text: 'It is controlled entirely by the will, never automatically' },
+            ],
+            why: 'Heartbeat and digestion run locked away from the will. Breath runs on its own too, but you can also take it by the hand, which is why the tradition treats it as the meeting place of mind and body.',
+          },
+        ],
+      },
+      {
+        id: 'prana-way-2',
+        kind: 'waypoint',
+        title: '2 of 4 banked',
+        learnIndex: 2,
+        storyText:
+          'You have the handle. Next, the discipline built on it, and what it is really for.',
       },
       {
         id: 'prana-discipline',
         title: 'Pranayama: The Discipline of the Handle',
         subtitle: 'From the Gita to the box breath',
-        storyText: 'The Gita lists among its sacrifices "the offering of prana into apana and apana into prana" — the in-breath and out-breath poured into each other, **breath itself made the ritual**.\n\nFrom that seed grew **pranayama**, the yogic science of breath regulation: extension of the exhale, balanced counts, retention introduced gradually and with a teacher. The tradition treats it with respect bordering on caution — this is a real intervention in a real system, not a wellness garnish.\n\nTwenty-five centuries later, cardiologists measure heart-rate variability, special forces teach box breathing before combat, and therapists prescribe the long exhale for panic — **the handle, rediscovered wing by wing**.',
-        teachingText: 'The modern rediscoveries validate the map but miss the destination.\n\nBreathwork as mere performance-enhancement is pranayama with the top sawn off: in the tradition, the settled breath is not the goal but the doorway — a nervous system quiet enough that the deeper inquiries (who is breathing?) can finally be heard. **Calm is the vestibule, not the temple.**',
+        takeaway:
+          'Pranayama is the discipline built on that handle. A settled breath is not the goal, though, but the doorway to something quieter.',
+        storyText:
+          "The Gita counts among its offerings 'the offering of the in-breath into the out-breath, and the out-breath into the in,' the two breaths poured into each other, the breath itself made into a ritual.\n\nFrom that seed grew **pranayama**, the yogic craft of breath regulation: lengthening the exhale, balancing the counts, adding held breaths slowly and with a teacher. The tradition treats it with a respect close to caution. This is a real change to a real system, not a wellness garnish.\n\nTwenty-five centuries later, cardiologists measure heart-rate variability, soldiers are taught box breathing before combat, and therapists prescribe the long exhale for panic. The handle, rediscovered one part at a time.",
+        teachingText:
+          "The modern rediscoveries prove the map but stop short of where it leads. Breathwork as pure performance-boost is pranayama with the top sawn off. In the tradition, the settled breath is not the destination but the door: a nervous system quiet enough that the deeper question, who is breathing, can finally be heard. The calm is the entryway, not the room itself.",
         citationLink: 'gita:4',
         citation: 'Bhagavad Gita 4.29, tr. Sivananda (public domain); graduated pranayama: Yoga Sutras 2.49–53',
       },
@@ -1218,9 +1442,13 @@ export const philosophyData: PhilosophicalConcept[] = [
         id: 'prana-tending',
         title: 'Tending the Chief',
         subtitle: 'A life-force maintenance view of your day',
-        storyText: 'The tradition\'s five-fold map of prana — energies of **intake, elimination, circulation, ascent, and integration** — reads like a maintenance manual: life-force is drawn in, moved, spent, and restored, and a day can be audited by its prana books.\n\nWhat genuinely restores yours — sleep, food that agrees with you, morning air, certain people? What reliably drains it — certain other people, the 1 a.m. scroll, rooms you leave tireder than you entered?\n\nThe vocabulary is ancient; the audit is uncomfortably contemporary.',
+        takeaway:
+          'You tend your own life-force by auditing a day honestly: what genuinely restores your energy, and what reliably drains it.',
+        storyText:
+          "The tradition maps prana in five movements: the energies of **taking in, letting go, circulating, rising, and integrating**. It reads like a maintenance manual. Life-force is drawn in, moved, spent, and restored, and a day can be checked against its own accounts.\n\nWhat genuinely restores yours? Sleep, food that agrees with you, morning air, certain people? And what reliably drains it? Certain other people, the one-in-the-morning scroll, rooms you leave more tired than you entered?\n\nThe vocabulary is ancient. The audit is uncomfortably current.",
         sectionHeader: 'The audit',
-        teachingText: 'For one week, keep the books: two columns, **restored** and **drained**, filled honestly each evening. The tradition\'s wager is that you already know the answers and have been overruling them — and that the chief faculty, like any chief, mostly needs you to **stop working against it**.\n\nGuard the breath\'s hours (dawn, dusk, before sleep), spend attention like the currency it is, and the whole staff of faculties works better under a well-tended chief.',
+        teachingText:
+          "For one week, keep the books. Two columns, **restored** and **drained**, filled in honestly each evening. The tradition's wager is that you already know the answers and have been overruling them, and that the chief, like any chief, mostly needs you to stop working against it.\n\nGuard the breath's best hours: dawn, dusk, and the minutes before sleep. Spend your attention like the currency it is. Tend the chief well, and the whole staff of faculties works better under it.",
         citation: 'The five pranas (prana, apana, vyana, udana, samana): Prashna Upanishad 3; Taittiriya Upanishad 2',
       },
     ],
@@ -1244,6 +1472,8 @@ export const philosophyData: PhilosophicalConcept[] = [
     ],
     reflectionQuestions: [
       'What reliably restores your energy, and what reliably drains it?',
+      'Breath and mind ride together. Next time you notice your breath is short or ragged, what might it be telling you about your mind?',
+      'The parable ranks what is chief by what collapses without it. Run that test on your week: what comes out on top, and are you tending it first?',
     ],
   },
   {
@@ -1316,54 +1546,143 @@ export const philosophyData: PhilosophicalConcept[] = [
     },
     podcastEpisodes: [],
     images: {
-      heroImage: require('../../assets/images/covers/generic-cover.jpg'),
+      heroImage: require('../../assets/images/covers/guru-cover.png'),
       iconImage: '/images/philosophy/guru-icon.jpg',
     },
     difficulty: 'beginner',
+    kicker:
+      "The tradition that wrote the world's longest books still insists the deepest things pass person to person, at close range. That teacher is the guru.",
+    learnItems: [
+      'Some knowledge needs a person: only someone who can see you can untie your particular knot',
+      "The Gita's method for receiving it: approach humbly, question hard, and serve",
+      "Ekalavya's story is the warning label: honor teachers, but verify them too",
+      'You already have gurus, and someone downstream is waiting for you to become one',
+    ],
+    handoff:
+      'The guru idea ends by pointing at you: first a student, then a teacher. Much of Hindu thought turns like that, from something you receive into something you pass on.',
     sections: [
+      {
+        id: 'guru-intro',
+        kind: 'intro',
+        title: "What's ahead",
+        storyText:
+          "**Guru** is a Sanskrit word for a spiritual teacher, but more precisely it means a remover of darkness. The tradition treats the living teacher as something no book can replace.\n\nOver the next few pages you'll see why some knowledge needs a person, the Gita's three-step method for receiving it, a hard story the tradition tells against its own teachers, and why you are already part of the chain, in both directions.",
+      },
       {
         id: 'guru-why-person',
         title: 'Why Wisdom Needs a Person',
-        subtitle: 'The bandwidth problem no book solves',
-        storyText: 'The tradition that produced the world\'s longest texts holds a surprising position: **texts are not enough.**\n\nThe Upanishads — the crown of the scriptures — are named not for their content but for their delivery posture: **upa-ni-shad**, to sit down near. Whatever these teachings are, the name insists, they pass at close range.\n\nThe reason is diagnostic, not mystical: your ignorance is not general but specific — a particular knot, tied by your particular history, invisible to you precisely because you see by means of it. A book addresses everyone\'s knot. Only something that can look at you — question you, catch you, wait for you — addresses yours. **Gu-ru: the remover of darkness.** Not all darkness. Yours.',
-        teachingText: 'This is why the tradition ranks the living teacher above the library, and why every serious craft still does: the surgeon trains under surgeons, the pianist under pianists, the meditator under meditators.\n\n**Information scales; correction does not.** What can be broadcast was never the bottleneck.',
+        subtitle: 'The problem no book solves',
+        takeaway:
+          'Some knowledge cannot come from a book. Only someone who can look at you can untie the particular knot your own history tied.',
+        storyText:
+          "The tradition that produced some of the world's longest texts holds a surprising position. Texts are not enough.\n\nThe **Upanishads**, the crown of the scriptures, are named not for what they say but for how they are received. **Upa-ni-shad** means to sit down near. Whatever these teachings are, the name insists, they pass at close range.\n\nThe reason is practical, not mystical. Your confusion is not general but specific: a particular knot, tied by your particular history, and invisible to you precisely because you see by means of it. A book can only address everyone's knot at once. Only something that can look at you, question you, catch you, and wait for you, can address yours. **Gu-ru** means the remover of darkness. Not all darkness. Yours.",
+        teachingText:
+          "This is why the tradition ranks the living teacher above the library, and why every serious craft still does. The surgeon trains under surgeons, the pianist under pianists, the meditator under meditators. Information spreads easily. Correction does not. What can be broadcast was never the hard part.",
         citation: 'Upanishad etymology (upa-ni-shad, "sitting near"): standard; gu-ru etymology: Advayataraka Upanishad 16',
+        checks: [
+          {
+            id: 'chk:concept:guru:why-person',
+            kind: 'mcq',
+            practice: true,
+            prompt: 'Why does the tradition insist a book is not enough, and that wisdom needs a person?',
+            options: [
+              { text: 'Your confusion is specific to you, and only someone who can see you can address it', correct: true },
+              { text: 'The tradition never trusted the written word at all' },
+              { text: 'Books were too expensive for most people to own' },
+            ],
+            why: 'A book can only address everyone\'s knot at once. Your particular knot, tied by your history, needs something that can look at you, question you, and wait for you. That is what "guru" names.',
+          },
+        ],
+      },
+      {
+        id: 'guru-term',
+        kind: 'term',
+        title: 'Key word',
+        keyVerse: {
+          sanskrit: 'गुरु',
+          transliteration: 'guru',
+          meaning: 'remover of darkness',
+        },
+        storyText:
+          "The word breaks into two syllables the tradition reads as a definition. **Gu** means darkness, and **ru** means the one who removes it. A guru is not only a teacher of facts but someone who clears a specific darkness: yours.\n\nA related word is **parampara**, the unbroken chain of teachers handing the light down, one to the next, across centuries.",
+        reappears: 'Parampara comes back at the end: the chain only stays unbroken if each person takes both roles.',
+      },
+      {
+        id: 'guru-way-1',
+        kind: 'waypoint',
+        title: '1 of 4 banked',
+        learnIndex: 1,
+        storyText:
+          'Wisdom needs a person. Next, the exact method the Gita gives for receiving it, in three verbs.',
       },
       {
         id: 'guru-protocol',
         title: 'The Protocol: Approach, Serve, Question',
         subtitle: 'Gita 4.34 as an operating manual',
+        takeaway:
+          'The Gita gives the method in three verbs: approach with humility, question hard, and serve, so you are near enough to catch what a teacher lives.',
         openingVerse: {
           sanskrit: 'तद्विद्धि प्रणिपातेन परिप्रश्नेन सेवया',
           transliteration: 'tad viddhi praṇipātena paripraśnena sevayā',
           meaning: 'Know that by prostration, by repeated question, and by service — the knowers of Truth will teach you',
         },
-        storyText: 'The Gita compresses the whole transmission protocol into one verse with three verbs:',
+        storyText: 'The Gita compresses the whole method of learning from a teacher into one verse with three verbs:',
         bullets: [
-          '**Pranipata** — approach with humility. The bowed head is not self-abasement but an open port; nothing enters a vessel that arrives full.',
-          '**Pariprashna** — question, repeatedly. The tradition has no use for silent nodding; the root means thorough, probing inquiry, and the entire Gita is itself one long pariprashna by Arjuna.',
-          '**Seva** — serve. Put yourself usefully near the teacher, because wisdom leaks continuously from how a knower lives, and only proximity collects it.'
+          '**Pranipata**, approach with humility. The bowed head is not self-abasement but an open door. Nothing enters a vessel that arrives already full.',
+          '**Pariprashna**, question, and keep questioning. The tradition has no use for silent nodding. The word means thorough, probing inquiry, and the whole Gita is one long pariprashna by Arjuna.',
+          '**Seva**, serve. Put yourself usefully near the teacher, because wisdom leaks out of how a knower lives, and only closeness collects it.'
         ],
-        teachingText: 'Three verbs — and note what is absent: no fee, no enrollment, no passive consumption.\n\nRun the protocol on your own ambitions. For whatever you most want to learn: whom could you approach with genuine humility? What service would put you in the room where their judgment is exercised? And do you have real questions — or only the wish to have already learned?\n\nThe verse is twenty-five centuries old and outperforms most modern pedagogy.',
+        teachingText:
+          "Three verbs, and notice what is missing: no fee, no enrollment, no sitting back to be filled. Run the method on your own ambitions. For whatever you most want to learn, whom could you approach with genuine humility? What service would put you in the room where their judgment actually gets used? And do you have real questions, or only the wish to have already learned? The verse is twenty-five centuries old and still beats most modern teaching.",
         citationLink: 'gita:4',
         citation: 'Bhagavad Gita 4.34, tr. Sivananda (public domain)',
+        checks: [
+          {
+            id: 'chk:concept:guru:protocol',
+            kind: 'mcq',
+            practice: true,
+            prompt: "The Gita's three verbs for learning from a teacher are approach, question, and serve. What does 'serve' add?",
+            options: [
+              { text: 'It puts you close enough to catch the wisdom that leaks from how a knower lives', correct: true },
+              { text: 'It pays the teacher the fee that is owed' },
+              { text: 'It proves you are the most deserving student' },
+            ],
+            why: 'The tradition says wisdom leaks continuously from how a knower lives, and only closeness collects it. Service is how you stay near enough to catch it.',
+          },
+        ],
       },
       {
         id: 'guru-ekalavya',
         title: 'Ekalavya: The Story the Tradition Tells Against Itself',
         subtitle: 'Devotion, a clay statue, and a thumb',
-        storyText: 'The Mahabharata tells it without flinching.\n\n**Ekalavya**, a tribal prince, asks **Drona** — teacher of the royal cousins — to accept him. Drona refuses; his obligations belong to the princes. Ekalavya bows, withdraws to the forest, shapes a clay image of Drona, and practices archery before it with total devotion until he surpasses every royal student.\n\nWhen Drona discovers this — and sees Arjuna\'s promised supremacy threatened — he does something the epic lets stand in its full ugliness: he claims the traditional teacher\'s fee, **guru-dakshina**, from a student he never taught. He asks for Ekalavya\'s right thumb.\n\nAnd Ekalavya, without hesitation, cuts it off and lays it at the feet of the man who refused him.',
+        takeaway:
+          "Ekalavya's story is the tradition's warning against itself: a devoted student wronged by his teacher. Honor teachers, and verify them too.",
+        storyText:
+          "The Mahabharata tells it without flinching.\n\n**Ekalavya**, a tribal prince, asks **Drona**, the teacher of the royal cousins, to accept him as a student. Drona refuses. His duty belongs to the princes. Ekalavya bows, goes off into the forest, shapes a clay image of Drona, and practices archery before it with such devotion that he surpasses every royal student.\n\nWhen Drona discovers this, and sees Arjuna's promised place as the greatest archer threatened, he does something the epic lets stand in its full ugliness. He claims the traditional teacher's fee, **guru-dakshina**, from a student he never taught. He asks for Ekalavya's right thumb.\n\nAnd Ekalavya, without hesitating, cuts it off and lays it at the feet of the man who had refused him.",
         sectionHeader: 'Reading it honestly',
-        teachingText: 'The story honors Ekalavya extravagantly — his devotion made a clay statue into a working guru, proof that **the student\'s fire matters more than the teacher\'s presence**. And it convicts Drona quietly, in the way epics convict: by consequences and by the reader\'s own recoil.\n\nThe tradition keeps this story on purpose. It is the warning label on the guru principle: the channel is sacred; the humans in it can fail it; and reverence was never meant to disable your judgment. **Honor teachers. Verify them too.**',
+        teachingText:
+          "The story honors Ekalavya without limit. His devotion turned a clay statue into a working teacher, which says the student's fire can matter more than the teacher's presence. And it convicts Drona quietly, the way epics do, by consequences and by the reader's own recoil. The tradition keeps this story on purpose. It is the warning label on the whole guru idea: the role is sacred, the humans filling it can fail it, and reverence was never meant to switch off your judgment. Honor your teachers. Check them too.",
         citation: 'Mahabharata, Adi Parva (Sambhava sub-parva, the Ekalavya episode), tr. K.M. Ganguli (public domain)',
+      },
+      {
+        id: 'guru-way-2',
+        kind: 'waypoint',
+        title: '3 of 4 banked',
+        learnIndex: 3,
+        storyText:
+          'The method, and its warning. One turn remains, and it moves the whole idea from the page into your own life, in both directions.',
       },
       {
         id: 'guru-now',
         title: 'Your Gurus, Present Tense',
         subtitle: 'The chain runs through ordinary rooms',
-        storyText: 'Strip the exotic costume off the word and count your actual gurus: the grandmother whose festival hands taught yours; the teacher who saw you before you were visible to yourself; the mentor whose one sentence rerouted a decade; the friend who plays Jambavan and reminds you of strength you had misfiled.\n\nThe tradition\'s claim is that the darkness-removing function is real, distributable, and **already operating in your life, mostly unthanked**.\n\n**Guru Purnima**, the summer full moon, exists precisely for the accounting: one day a year to name the chain you hang from.',
+        takeaway:
+          'You already have gurus, mostly unthanked. And the chain runs both ways: someone downstream is waiting for you to become one.',
+        storyText:
+          "Take the exotic costume off the word and count your actual gurus: the grandmother whose festival hands taught yours, the teacher who saw you before you were visible to yourself, the mentor whose one sentence rerouted a decade, the friend who reminds you of a strength you had filed away and forgotten.\n\nThe tradition's claim is that this darkness-removing work is real, that it is spread across many people, and that it is already running in your life, mostly unthanked.\n\n**Guru Purnima**, the summer full moon, exists for exactly this accounting: one day a year to name the chain you hang from.",
         sectionHeader: 'Both directions',
-        teachingText: 'And the chain points both ways. **Parampara** — the unbroken succession — only stays unbroken if each link accepts both roles.\n\nSomewhere downstream of you, someone is sitting in your old darkness, and what you carry — the recipe, the prayer, the hard-won professional judgment, this very tradition you are learning — is the lamp they are waiting for.\n\nThe final teaching of the guru principle is that you do not get to remain only a student. **Sit near. Then be sat near.**',
+        teachingText:
+          "And the chain runs both ways. **Parampara**, the unbroken succession, only stays unbroken if each link accepts both roles. Somewhere downstream of you, someone is sitting in the darkness you have already come through, and what you carry, the recipe, the prayer, the hard-won judgment, even this tradition you are learning now, is the lamp they are waiting for. The last teaching of the guru idea is that you do not get to stay only a student. First you sit near. Then you are sat near.",
         citation: 'Guru Purnima and parampara: living tradition; the teaching function as distributed: cf. Dattatreya\'s 24 gurus, Bhagavata Purana 11.7–9',
       },
     ],
@@ -1390,7 +1709,9 @@ export const philosophyData: PhilosophicalConcept[] = [
       },
     ],
     reflectionQuestions: [
-      'Who has been a real teacher in your life — and have you ever thanked them?',
+      'Who has been a real teacher in your life, and have you ever thanked them?',
+      "The Gita's method is approach, question, serve. For something you badly want to learn, which of the three are you skipping?",
+      "Ekalavya's story says honor teachers but verify them. Is there anyone whose authority you have let switch off your own judgment?",
     ],
   },
   {
@@ -3433,81 +3754,179 @@ export const philosophyData: PhilosophicalConcept[] = [
       iconImage: '/images/philosophy/bhakti-icon.jpg'
     },
     difficulty: 'beginner',
+    kicker:
+      "The path that asks for nothing you don't already have. Its only instrument is the heart, and it carries you the rest of the way.",
+    learnItems: [
+      "Bhakti is the way of love: it asks only for the heart, which everyone already has",
+      'There are four paths up the mountain, one for each temperament: doer, thinker, quiet one, lover',
+      'Do your honest part with love, and what you cannot manage is managed: the end of carrying it all alone',
+      "The offering that counts is a leaf or some water given with love, the one ingredient no money can buy",
+      'The path has a ladder reaching all the way down: on your worst day, its lowest rung is still the path',
+      'Walked far enough, all the paths braid into love',
+    ],
+    handoff:
+      "Bhakti is where the four paths meet: doing, thinking, and stilling all ripen into love. That is the tradition's quiet bet, that whatever door you came in by, you arrive in the same room.",
     sections: [
+      {
+        id: 'bhakti-intro',
+        kind: 'intro',
+        title: "What's ahead",
+        storyText:
+          "**Bhakti** is the way of love, one of the great paths in Hinduism, and the one open to absolutely everyone. Where other paths ask for renunciation, study, or years of meditation, bhakti asks only for the heart.\n\nOver the next few pages you'll meet the four temperaments and their paths, the promise that you don't have to carry everything alone, the offering anyone can afford, and the ladder that reaches all the way down to your worst day.",
+      },
       {
         id: 'bhakti-opening',
         title: 'The Way of Love',
-        subtitle: 'A Song Rising from the Foot of the Mountain',
-        storyText: 'Every tradition must answer a hard question: is the spiritual summit only for spiritual athletes — the ones who can renounce, reason, and meditate for decades?\n\nThe Gita\'s answer transformed India: **no**. There is a path that asks for nothing you don\'t already have, because its only instrument is the heart.\n\n**Bhakti** — from the root **bhaj**, to share, to adore — is the way of love. The Narada Bhakti Sutras, the classical manual of this path, define it in five Sanskrit words: **sā tv asmin parama-prema-rūpā** — "it is of the form of supreme love for Him." Not technique. Not attainment. Love, aimed all the way up.',
-        citation: 'Narada Bhakti Sutra 2.'
+        subtitle: 'A song rising from the foot of the mountain',
+        takeaway:
+          'Bhakti is the way of love. It asks for nothing you do not already have, because its only instrument is the heart.',
+        storyText:
+          "Every tradition has to answer a hard question. Is the spiritual summit only for spiritual athletes, the ones who can renounce, reason, and meditate for decades?\n\nThe Gita's answer changed India. No. There is a path that asks for nothing you do not already have, because its only instrument is the heart.\n\n**Bhakti**, from the root **bhaj**, meaning to share and to adore, is the way of love. The Narada Bhakti Sutras, the classic manual of this path, define it in five Sanskrit words, *sa tu asmin parama-prema-rupa*: 'it is of the form of supreme love for Him.' Not technique. Not attainment. Love, aimed all the way up.",
+        citation: 'Narada Bhakti Sutra 2.',
+        checks: [
+          {
+            id: 'chk:concept:bhakti-paths:heart',
+            kind: 'mcq',
+            practice: true,
+            prompt: 'What does the path of bhakti center on that the other paths (renunciation, study, long meditation) do not?',
+            options: [
+              { text: 'Nothing but the heart: love aimed at the divine, which everyone already has', correct: true },
+              { text: 'Decades of training under a strict guru' },
+              { text: 'The ability to read and chant Sanskrit' },
+            ],
+            why: 'The Gita\'s radical answer is that the summit is not only for spiritual athletes. Bhakti asks only for love, the one instrument every person already carries.',
+          },
+        ],
+      },
+      {
+        id: 'bhakti-term',
+        kind: 'term',
+        title: 'Key word',
+        keyVerse: {
+          sanskrit: 'भक्ति',
+          transliteration: 'bhakti',
+          meaning: 'loving devotion',
+        },
+        storyText:
+          "**Bhakti** comes from the root **bhaj**, meaning to share, to belong to, to adore. It is love turned toward the divine and made into a whole spiritual path.\n\nThe classic manual of that path, the Narada Bhakti Sutras, defines it in five words: *sa tu asmin parama-prema-rupa*, meaning 'it is of the form of supreme love for Him.' Not a technique. Not an achievement. Love, aimed all the way up.",
+        reappears: 'Watch this love quietly become the point of every other path by the end.',
+      },
+      {
+        id: 'bhakti-way-1',
+        kind: 'waypoint',
+        title: '1 of 6 banked',
+        learnIndex: 1,
+        storyText:
+          'Love is the instrument. Next, why there is more than one way up, and how to find the one that fits you.',
       },
       {
         id: 'bhakti-four-paths',
         title: 'Four Roads Up One Mountain',
-        subtitle: 'Trailhead Signs Pointing to the Same Peak',
-        storyText: 'The Gita is a map of several **yogas** — several disciplines of union, one for each human temperament:',
+        subtitle: 'Trailhead signs pointing to the same peak',
+        takeaway:
+          'There are four paths up the one mountain, one for each temperament: the doer, the thinker, the quiet one, and the lover. Start at the trailhead nearest you.',
+        storyText: 'The Gita is a map of several **yogas**, several disciplines of union, one for each kind of person:',
         bullets: [
           '**Karma yoga** — for the doer, whose temple is work offered without clinging.',
-          '**Jnana yoga** — for the thinker, who discriminates the eternal from the passing until only the real remains.',
+          '**Jnana yoga** — for the thinker, who separates the eternal from the passing until only the real remains.',
           '**Dhyana yoga** — for the quiet one, who stills the restless mind "as a lamp in a windless place."',
           '**Bhakti yoga** — for the lover, who simply cannot stop adoring.'
         ],
-        teachingText: 'The tradition\'s honesty here is remarkable — it looked at human beings, saw four temperaments, and refused to force one mold on all. The question is not "which path is highest?" but **"which trailhead is nearest to where you already stand?"**\n\nIdentify your native trailhead honestly. When life is hardest, do you cope by doing, understanding, quieting, or loving? That reflex is your yoga. Start there — a practice aligned with temperament survives; a borrowed one impresses for a month and dies.',
+        teachingText:
+          "The tradition's honesty here is remarkable. It looked at human beings, saw four temperaments, and refused to force one mold on all. The question is not which path is highest, but which trailhead is nearest to where you already stand. Find your own honestly. When life is hardest, do you cope by doing, by understanding, by growing quiet, or by loving? That reflex is your yoga. Start there. A practice that fits your temperament survives. A borrowed one impresses for a month and then dies.",
         citationLink: 'gita:6',
-        citation: 'Lamp image: Bhagavad Gita 6.19 (tr. Swami Sivananda).'
+        citation: 'Lamp image: Bhagavad Gita 6.19 (tr. Swami Sivananda).',
+        checks: [
+          {
+            id: 'chk:concept:bhakti-paths:trailhead',
+            kind: 'mcq',
+            practice: true,
+            prompt: 'The Gita offers four paths, one per temperament. How should you choose which to walk?',
+            options: [
+              { text: 'Start at the trailhead nearest your own nature: how you already cope when life is hard', correct: true },
+              { text: 'Always take bhakti, since love is the highest path' },
+              { text: 'Walk all four at once to be safe' },
+            ],
+            why: 'A practice that fits your temperament survives; a borrowed one dies in a month. So the question is not which path is highest, but which is nearest to where you already stand.',
+          },
+        ],
       },
       {
         id: 'bhakti-carried',
         title: 'The Promise of Being Carried',
-        subtitle: 'Strong Hands Beneath a Tired Traveler',
+        subtitle: 'Strong hands beneath a tired traveler',
+        takeaway:
+          "Krishna's promise: do your honest part with love, and what you cannot manage is managed. It is the end of carrying everything alone.",
         keyVerse: {
           sanskrit: 'अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते। तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम्॥',
           transliteration: 'ananyāśh chintayanto māṁ ye janāḥ paryupāsate, teṣhāṁ nityābhiyuktānāṁ yoga-kṣhemaṁ vahāmy aham',
           meaning: 'For those who worship Me alone, thinking of no other, ever united — I secure what they lack and preserve what they have.',
           source: 'Bhagavad Gita 9.22 (tr. Swami Sivananda)'
         },
-        storyText: 'Nine chapters into the Gita, Krishna makes the promise on which the whole devotional tradition stands: **yoga-kshemam vahamy aham** — "I carry their acquisition and their security."\n\nEvery other path leaves the seeker holding the project of themselves. Bhakti alone transfers the luggage.\n\nGenerations of India\'s householders — farmers, mothers, clerks with no leisure for philosophy — have run their lives on this verse: do your part with love, and what you cannot manage is managed. It is not a license for passivity; it is **the end of carrying everything alone**.',
-        teachingText: 'Make the experiment the verse invites: pick one worry you have white-knuckled for months, do your honest part today, and each time the mind reaches to re-grip it, say inwardly: **carried**.\n\nThe devotional claim is not that problems vanish but that the aloneness inside them does.'
+        storyText:
+          "Nine chapters into the Gita, Krishna makes the promise the whole devotional tradition stands on: *yoga-kshemam vahamy aham*, meaning 'I carry what they lack and preserve what they have.'\n\nEvery other path leaves the seeker holding the whole project of themselves. Bhakti alone takes the luggage.\n\nGenerations of India's householders, farmers, mothers, clerks with no leisure for philosophy, have run their lives on this verse: do your part with love, and what you cannot manage is managed. It is not a license for passivity. It is the end of carrying everything alone.",
+        teachingText:
+          "Try the experiment the verse invites. Pick one worry you have white-knuckled for months. Do your honest part today, and each time your mind reaches to grip it again, say inwardly: carried. The devotional claim is not that the problem vanishes, but that the aloneness inside it does."
       },
       {
         id: 'bhakti-leaf',
         title: 'A Leaf, a Flower, a Fruit, Some Water',
-        subtitle: 'Small Offerings on an Open Palm',
+        subtitle: 'Small offerings on an open palm',
+        takeaway:
+          'The offering that counts is a leaf, a flower, a fruit, some water, given with love. The love is the only ingredient no money can buy.',
         keyVerse: {
           sanskrit: 'पत्रं पुष्पं फलं तोयं यो मे भक्त्या प्रयच्छति। तदहं भक्त्युपहृतमश्नामि प्रयतात्मनः॥',
           transliteration: 'patraṁ puṣhpaṁ phalaṁ toyaṁ yo me bhaktyā prayachchhati, tad ahaṁ bhakty-upahṛitam aśhnāmi prayatātmanaḥ',
           meaning: 'Whoever offers Me with devotion a leaf, a flower, a fruit, or water — that offering of love from the pure-hearted, I accept.',
           source: 'Bhagavad Gita 9.26 (tr. Swami Sivananda)'
         },
-        storyText: 'With this verse the Gita quietly overthrew religious economics.\n\nIn a world of costly sacrifices and priestly gatekeeping, Krishna names a complete offering: **a leaf. A flower. A fruit. Water.** Things the poorest person on earth can find in an hour. The only ingredient that matters — **bhaktya**, with love — cannot be bought at any price.\n\nThe tradition\'s stories delight in this inversion: Krishna choosing the widow Shabari\'s tasted berries over royal feasts, Vidura\'s simple greens over Duryodhana\'s banquet. The size of the gift measures the giver\'s wealth; the love in it measures the gift.',
-        teachingText: 'Whatever your practice, this verse keeps it honest and possible. No time, no money, no Sanskrit? **A glass of water placed with full attention is a complete act of worship.**\n\nDo one leaf-sized offering daily — food cooked with love, a task done as gift — and watch how the smallness of the vessel stops mattering.'
+        storyText:
+          "With this verse the Gita quietly overturned religious economics.\n\nIn a world of costly sacrifices and priestly gatekeeping, Krishna names a complete offering: a leaf, a flower, a fruit, some water. Things the poorest person on earth can find within an hour. The only ingredient that matters, **bhaktya**, with love, cannot be bought at any price.\n\nThe tradition's stories delight in this reversal: Krishna choosing the old forest woman Shabari's tasted berries over royal feasts, and Vidura's simple greens over Duryodhana's banquet. The size of the gift measures the giver's wealth. The love in it measures the gift.",
+        teachingText:
+          "Whatever your practice, this verse keeps it honest and within reach. No time, no money, no Sanskrit? A glass of water placed with full attention is already a complete act of worship. Do one leaf-sized offering a day, food cooked with love, a task done as a gift, and watch how the smallness of the vessel stops mattering."
+      },
+      {
+        id: 'bhakti-way-2',
+        kind: 'waypoint',
+        title: '4 of 6 banked',
+        learnIndex: 4,
+        storyText:
+          'Carried, and cheap to offer. Now the kindest part of the whole path: what to do when you cannot manage even that.',
       },
       {
         id: 'bhakti-ladder',
         title: 'The Ladder That Reaches All the Way Down',
-        subtitle: 'Rungs Descending into Reach',
-        storyText: 'The twelfth chapter contains the Gita\'s gentlest engineering: **a ladder for those who cannot do the highest thing.**\n\nFix your mind wholly on Me, Krishna begins — and immediately anticipates the honest reply: I can\'t. Then he descends, rung by rung:',
+        subtitle: 'Rungs descending into reach',
+        takeaway:
+          'The path has a ladder that reaches all the way down. On your worst day, its lowest rung is still the path.',
+        storyText:
+          "The twelfth chapter holds the Gita's gentlest piece of engineering: a ladder for those who cannot do the highest thing.\n\nFix your mind wholly on Me, Krishna begins, and then immediately answers the honest reply, I can't. So he climbs down, rung by rung:",
         bullets: [
           'Can\'t fix the mind? **Practice** remembering, forgetting, and remembering again.',
           'Can\'t sustain the practice? **Work for Me** — let your hands do what your mind cannot hold.',
           'Even that too much? **Do your own work and release the fruits.**'
         ],
-        teachingText: 'Every rung is honored; no one is turned away for starting low. And the chapter ends with love\'s portrait: the devotee "from whom the world feels no fear" — friendly, compassionate, free of possessiveness — beloved not for feats but for gentleness.\n\nIn dry seasons, **climb down with dignity** instead of quitting in shame. Can\'t feel devotion? Practice remembering. Can\'t practice? Offer your work. Can\'t offer? Just release one outcome today. The ladder\'s lowest rung is available on your worst day, and it is still the path.',
+        teachingText:
+          "Every rung is honored. No one is turned away for starting low. And the chapter ends with a portrait of love: the devotee 'from whom the world feels no fear,' friendly, kind, free of grasping, beloved not for feats but for gentleness. In dry seasons, climb down with dignity instead of quitting in shame. Can't feel devotion? Practice remembering. Can't practice? Offer your work. Can't offer? Just release one outcome today. The lowest rung is there on your worst day, and it is still the path.",
         citationLink: 'gita:12',
         citation: 'Bhagavad Gita 12.8–12, 12.13–15 (tr. Swami Sivananda).'
       },
       {
         id: 'bhakti-braid',
         title: 'Where All the Paths Braid',
-        subtitle: 'Three Streams Becoming One River',
+        subtitle: 'Three streams becoming one river',
+        takeaway:
+          'Walked far enough, all the paths braid into one. Doing, thinking, and stilling each ripen into love.',
         keyVerse: {
           sanskrit: 'भक्त्या त्वनन्यया शक्यमहमेवंविधोऽर्जुन। ज्ञातुं द्रष्टुं च तत्त्वेन प्रवेष्टुं च परंतप॥',
           transliteration: 'bhaktyā tv ananyayā śhakyam aham evaṁ-vidho \'rjuna, jñātuṁ draṣhṭuṁ cha tattvena praveṣhṭuṁ cha parantapa',
           meaning: 'But by single-minded devotion I can be known, seen, and in truth entered into, O Arjuna.',
           source: 'Bhagavad Gita 11.54 (tr. Swami Sivananda)'
         },
-        storyText: 'After granting Arjuna the overwhelming vision of the cosmic form — the vision philosophy strains toward — Krishna reveals what actually opened the door: not austerity, not study, not sacrifice, "but by single-minded devotion I can be known."\n\nThe paths, walked far enough, **braid**. Karma yoga matures when action becomes offering — which is love. Jnana matures when the knower falls silent before what is known — which is love. Meditation matures when stillness becomes presence with the beloved — which is love.\n\nAnd the Gita\'s very last teaching verse hands Arjuna the braided rope: "Abandon all dharmas and take refuge in Me alone... do not grieve."',
-        teachingText: 'Wherever you started — doing, thinking, sitting — notice love quietly becoming the point. The task done for its own sake starts feeling like a gift to someone.\n\nThat shift is not a distraction from your path; **it is your path ripening**. Follow the warmth. Every road on the map was always a road home.',
+        storyText:
+          "After giving Arjuna the overwhelming vision of the cosmic form, the vision philosophy strains toward, Krishna reveals what actually opened the door: not austerity, not study, not sacrifice, 'but by single-minded devotion I can be known.'\n\nThe paths, walked far enough, braid together. Karma yoga ripens when action becomes an offering, which is love. Jnana ripens when the knower falls silent before what is known, which is love. Meditation ripens when stillness becomes presence with the beloved, which is love.\n\nAnd the Gita's very last teaching verse hands Arjuna the braided rope: 'Abandon all dharmas and take refuge in Me alone. Do not grieve.'",
+        teachingText:
+          "Wherever you started, doing, thinking, or sitting, notice love quietly becoming the point. The task done for its own sake starts to feel like a gift to someone. That shift is not a distraction from your path. It is your path ripening. Follow the warmth. Every road on the map was always a road home.",
         citationLink: 'gita:18',
         citation: 'Bhagavad Gita 18.66 (tr. Swami Sivananda).'
       }
@@ -3527,7 +3946,9 @@ export const philosophyData: PhilosophicalConcept[] = [
       },
     ],
     reflectionQuestions: [
-      'When life gets hard, what do you naturally reach for first — action, understanding, stillness, or love?'
+      'When life gets hard, what do you naturally reach for first: action, understanding, stillness, or love?',
+      "Krishna's promise is that you don't have to carry everything alone. What is one worry you could do your honest part on today, and then hand over?",
+      'The offering that counts is small but given with love. What is one leaf-sized thing you could offer this week with your full attention?',
     ]
   }
 ];
