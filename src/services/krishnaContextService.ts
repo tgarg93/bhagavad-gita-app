@@ -63,19 +63,17 @@ class KrishnaContextService {
 
     const lines: string[] = [];
 
+    // Depersonalized (Dec 2026): Gemini's free tier lets Google retain and review
+    // what it receives, and v1 ships without an AI-consent step. So the block
+    // carries only non-identifying preferences picked from fixed lists — never
+    // the user's name, family tradition, extracted life facts, or the rolling
+    // reflection summary (those stay on-device and on the You tab).
     if (profile.onboarded) {
       const who: string[] = [];
-      if (profile.name) who.push(`name: ${profile.name}`);
       who.push(`familiarity with Hindu teachings: ${profile.familiarity}`);
       if (profile.intentions.length) who.push(`intentions: ${profile.intentions.join(', ')}`);
       if (profile.interests.length) who.push(`interests: ${profile.interests.join(', ')}`);
-      if (profile.familyStream && profile.familyStream !== 'Not sure') {
-        who.push(`family's devotional tradition centers on: ${profile.familyStream}`);
-      }
       who.push(`daily practice goal: ${profile.dailyGoalMinutes} minutes`);
-      for (const fact of userKnowledge.knownStructuredLines(profile)) {
-        who.push(`${fact.label.toLowerCase()}: ${fact.value}`);
-      }
       lines.push(`About them — ${who.join('; ')}.`);
     }
 
@@ -85,10 +83,6 @@ class KrishnaContextService {
       `${progression.stats.reflections} personal reflections written` +
       (progression.nextLevel ? `; ${progression.pointsToNext} wisdom points from ${progression.nextLevel.sanskrit}.` : ' — the highest level.')
     );
-
-    if (profile.profileSummary) {
-      lines.push(`What you know of their inner journey — ${profile.profileSummary}`);
-    }
 
     const c = this.currentContent;
     if (c.type === 'verse' && c.chapter && c.verse) {

@@ -84,7 +84,7 @@ hinduism,bhagavad gita,krishna,vedas,upanishads,ramayana,diwali,festivals,mantra
 
 | Data type (Apple category) | What it is in Dharma | Purposes | Linked to user? |
 |---|---|---|---|
-| Contact Info → **Name** | Optional first name in the profile; synced; sent to Gemini as context | App Functionality, Product Personalization | Yes |
+| Contact Info → **Name** | Optional first name in the profile; synced (never sent to Gemini) | App Functionality, Product Personalization | Yes |
 | Sensitive Info | Religious/philosophical: family tradition (`familyStream`), intentions, interests | App Functionality, Product Personalization | Yes |
 | User Content → **Other User Content** | Reflections, study notes, Ask Krishna messages (sent to Gemini; not stored by us) | App Functionality | Yes |
 | Identifiers → **User ID** | Anonymous Supabase account id | App Functionality | Yes |
