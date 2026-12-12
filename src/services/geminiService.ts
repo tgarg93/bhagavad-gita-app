@@ -221,7 +221,7 @@ class GeminiService {
     }
 
     const systemText = contextBlock
-      ? `${KRISHNA_PERSONA.systemPrompt}\n\nContext about this person and what they're reading (weave in naturally when relevant — never recite it back). If their name is known, address them by it naturally, though not in every message:\n${contextBlock}`
+      ? `${KRISHNA_PERSONA.systemPrompt}\n\nContext about this person and what they're reading (weave in naturally when relevant — never recite it back):\n${contextBlock}`
       : KRISHNA_PERSONA.systemPrompt;
 
     this.chatHistory = [

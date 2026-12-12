@@ -30,15 +30,13 @@ const AskKrishnaScreen: React.FC = () => {
   // Today's chai question leads the suggestions — the brief's hand-off
   const todaysPrompt = React.useRef(getDailyAtom().krishnaPrompt).current;
   const isFocused = useIsFocused();
-  const [apiKey, setApiKey] = useState('');
   const [showApiKeyInput, setShowApiKeyInput] = useState(false);
   const scrollViewRef = useRef<ScrollView>(null);
 
   const chat = useKrishnaChat({
     active: isFocused,
     onNotReady: () => {
-      Alert.alert('Error', ERROR_MESSAGES.API_KEY_MISSING);
-      setShowApiKeyInput(true);
+      Alert.alert('Krishna is offline', ERROR_MESSAGES.NETWORK_ERROR);
     },
   });
 
@@ -61,24 +59,6 @@ const AskKrishnaScreen: React.FC = () => {
       }, 100);
     }
   }, [chat.displayMessages.length, lastMessageLength]);
-
-  const setupGeminiAPI = async () => {
-    if (!apiKey.trim()) {
-      Alert.alert('Error', 'Please enter a valid Gemini API key');
-      return;
-    }
-
-    try {
-      await geminiService.initialize(apiKey.trim());
-      geminiService.startKrishnaChat();
-      await chat.refresh();
-      setShowApiKeyInput(false);
-      Alert.alert('Success', 'Connected to Krishna! You can now start chatting.');
-    } catch (error) {
-      console.error('Failed to initialize Gemini:', error);
-      Alert.alert('Error', 'Failed to connect. Please check your API key and try again.');
-    }
-  };
 
   const clearChat = () => {
     Alert.alert(
@@ -113,48 +93,12 @@ const AskKrishnaScreen: React.FC = () => {
         <View style={styles.setupContainer}>
           <Text style={styles.setupTitle}>Connection Issue</Text>
           <Text style={styles.setupDescription}>
-            {chat.initError?.isAuth
-              ? 'Krishna needs a valid Gemini API key. Add one below, or set EXPO_PUBLIC_GEMINI_API_KEY in the app configuration.'
-              : 'Unable to connect to Krishna. Please check your internet connection and try again.'}
+            Krishna couldn't connect just now. Check your internet connection and try again.
           </Text>
-          {chat.initError?.detail && !chat.initError.isAuth && (
-            <Text style={styles.setupErrorDetail} numberOfLines={3}>{chat.initError.detail}</Text>
-          )}
 
           <TouchableOpacity style={styles.setupButton} onPress={chat.reinitialize}>
-            <Text style={styles.setupButtonText}>Retry Connection</Text>
+            <Text style={styles.setupButtonText}>Try again</Text>
           </TouchableOpacity>
-
-          {chat.initError?.isAuth && (
-            <>
-              <Text style={styles.dividerText}>or</Text>
-
-              <TextInput
-                style={styles.apiKeyInput}
-                value={apiKey}
-                onChangeText={setApiKey}
-                placeholder="Enter custom Gemini API key..."
-                placeholderTextColor={DharmaColors.text.tertiary}
-                secureTextEntry
-                autoCapitalize="none"
-                autoCorrect={false}
-              />
-
-              <TouchableOpacity style={styles.secondaryButton} onPress={setupGeminiAPI}>
-                <Text style={styles.secondaryButtonText}>Use Custom Key</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity
-                style={styles.helpButton}
-                onPress={() => Alert.alert(
-                  'Get API Key',
-                  'Visit https://aistudio.google.com/apikey to get your free Gemini API key'
-                )}
-              >
-                <Text style={styles.helpButtonText}>How to get API key?</Text>
-              </TouchableOpacity>
-            </>
-          )}
         </View>
       </SafeAreaView>
     );

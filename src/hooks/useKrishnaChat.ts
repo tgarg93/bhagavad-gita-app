@@ -78,7 +78,9 @@ export function useKrishnaChat(opts: {
   const [initError, setInitError] = useState<KrishnaChatInitError | null>(null);
   const [discussing, setDiscussing] = useState<CurrentContent>({ type: 'none' });
   const [remainingToday, setRemainingToday] = useState<number | null>(null);
-  const initRunning = useRef(false);
+  // The in-flight init, so a concurrent caller (an early send) can await it
+  // instead of starting a second one or giving up.
+  const initRunning = useRef<Promise<void> | null>(null);
   // Coalesces the per-token re-renders during streaming so a fast chunk stream
   // doesn't thrash React.
   const lastTokenRenderRef = useRef(0);
@@ -87,30 +89,33 @@ export function useKrishnaChat(opts: {
     setRemainingToday(await chatQuotaService.getRemainingToday());
   }, []);
 
-  const reinitialize = useCallback(async () => {
-    if (initRunning.current) return;
-    initRunning.current = true;
-    try {
-      await geminiService.autoInitialize();
-      const contextBlock = await krishnaContext.buildContextBlock();
-      const current = krishnaContext.getCurrentContent();
-      seededContentKey = coarseContentKey(current);
-      setDiscussing(current);
-      geminiService.startKrishnaChat(contextBlock);
-      krishnaContext.maybeRefreshSummary();
-      setSession(geminiService.getCurrentSession());
-      setIsInitialized(true);
-      setInitError(null);
-    } catch (error) {
-      console.error('Failed to initialize chat:', error);
-      setInitError({
-        isAuth: isAuthError(error),
-        detail: error instanceof Error ? error.message : String(error),
-      });
-    } finally {
-      initRunning.current = false;
-    }
-    await loadQuota();
+  const reinitialize = useCallback((): Promise<void> => {
+    if (initRunning.current) return initRunning.current;
+    const run = (async () => {
+      try {
+        await geminiService.autoInitialize();
+        const contextBlock = await krishnaContext.buildContextBlock();
+        const current = krishnaContext.getCurrentContent();
+        seededContentKey = coarseContentKey(current);
+        setDiscussing(current);
+        geminiService.startKrishnaChat(contextBlock);
+        krishnaContext.maybeRefreshSummary();
+        setSession(geminiService.getCurrentSession());
+        setIsInitialized(true);
+        setInitError(null);
+      } catch (error) {
+        console.error('Failed to initialize chat:', error);
+        setInitError({
+          isAuth: isAuthError(error),
+          detail: error instanceof Error ? error.message : String(error),
+        });
+      } finally {
+        initRunning.current = null;
+      }
+      await loadQuota();
+    })();
+    initRunning.current = run;
+    return run;
   }, [loadQuota]);
 
   const refresh = useCallback(async () => {
@@ -151,9 +156,14 @@ export function useKrishnaChat(opts: {
       const messageText = (typeof text === 'string' ? text : inputText).trim();
       if (!messageText) return;
 
+      // A send that beats the first connect (tapping a suggestion the moment the
+      // tab opens) waits for it instead of failing.
       if (!isInitialized || !geminiService.isReady()) {
-        onNotReady?.();
-        return;
+        await reinitialize();
+        if (!geminiService.isReady()) {
+          onNotReady?.();
+          return;
+        }
       }
 
       if (messageText.length > RATE_LIMITS.maxMessageLength) {
@@ -199,7 +209,7 @@ export function useKrishnaChat(opts: {
         }));
       }
     },
-    [inputText, isInitialized, onNotReady]
+    [inputText, isInitialized, onNotReady, reinitialize]
   );
 
   const fillInput = useCallback((t: string) => setInputText(t), []);
