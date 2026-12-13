@@ -10,6 +10,7 @@ import MarigoldShower from './MarigoldShower';
 import LearnList from './LearnList';
 import ProgressRungs from './ProgressRungs';
 import CelebrationGauge from './CelebrationGauge';
+import { maybeAskForReviewAfterLevelUp } from '../services/reviewPromptService';
 import {
   getProgression,
   progressWithinBand,
@@ -166,6 +167,7 @@ const JourneyCelebration: React.FC<JourneyCelebrationProps> = ({
       if (prog.level.level > lastCelebrated) {
         await LocalStorageService.saveLastCelebratedLevel(prog.level.level);
         capture('level_up', { level: prog.level.level, levelName: prog.level.sanskrit });
+        maybeAskForReviewAfterLevelUp(prog.level.level);
         setTimeout(() => {
           setLevelUp(true);
           Animated.timing(levelUpAnim, { toValue: 1, duration: 400, useNativeDriver: true }).start();

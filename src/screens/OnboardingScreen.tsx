@@ -10,6 +10,7 @@ import {
   Image,
   Animated,
   AccessibilityInfo,
+  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -36,6 +37,14 @@ import { ONBOARDING_ATOM } from '../data/dailyAtoms';
 import DailyChaiCard from '../components/DailyChaiCard';
 import ProgressRungs from '../components/ProgressRungs';
 import { LEVELS, LEVEL_MEANINGS } from '../services/progressionService';
+import SignInSheet from '../components/SignInSheet';
+import {
+  SignInOutcome,
+  SignInProvider,
+  getAccountInfo,
+  isAppleSignInAvailable,
+  signIn,
+} from '../services/authService';
 
 interface OnboardingScreenProps {
   onComplete: () => void;
@@ -62,6 +71,7 @@ type StepId =
   | 'identity'
   | 'journey'
   | 'chai'
+  | 'account'
   | 'sendoff';
 
 const FIRST_RUN_STEPS: StepId[] = [
@@ -74,11 +84,12 @@ const FIRST_RUN_STEPS: StepId[] = [
   'identity',
   'journey',
   'chai',
+  'account', // optional sign-in (1.1); skipped when already signed in
   'sendoff',
 ];
 
 const EDIT_STEPS: StepId[] = FIRST_RUN_STEPS.filter(
-  s => s !== 'introApp' && s !== 'introKrishna' && s !== 'sendoff'
+  s => s !== 'introApp' && s !== 'introKrishna' && s !== 'account' && s !== 'sendoff'
 );
 
 // Every option label has to survive on ONE line. The label column is 290pt
@@ -251,7 +262,22 @@ const Reveal: React.FC<{
 };
 
 const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, mode = 'firstRun' }) => {
-  const steps = mode === 'edit' ? EDIT_STEPS : FIRST_RUN_STEPS;
+  // Already signed in (e.g. they used "Already use Dharma? Sign in" on a fresh
+  // account) → the save-your-journey step has nothing to offer. Filtering it
+  // out while ON it leaves `step` pointing at the send-off, which is the move.
+  const [signedIn, setSignedIn] = useState(false);
+  const steps = mode === 'edit'
+    ? EDIT_STEPS
+    : signedIn
+    ? FIRST_RUN_STEPS.filter(s => s !== 'account')
+    : FIRST_RUN_STEPS;
+  const [showSignIn, setShowSignIn] = useState(false);
+  const [signingIn, setSigningIn] = useState<SignInProvider | null>(null);
+  const [appleAvailable, setAppleAvailable] = useState(false);
+  useEffect(() => {
+    getAccountInfo().then(a => setSignedIn(a.signedIn));
+    isAppleSignInAvailable().then(setAppleAvailable);
+  }, []);
 
   const [step, setStep] = useState(0);
   const [familiarity, setFamiliarity] = useState<SpiritualProfile['familiarity'] | null>(null);
@@ -283,6 +309,7 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, mode = 
     journey: firstName
       ? `Here is the road we'll walk together, ${firstName} — six stages, one step at a time.`
       : "Here is the road we'll walk together — six stages, one step at a time.",
+    account: '', // a plain sign-in screen — no bubble
     chai: firstName
       ? `One more thing, ${firstName} — each morning I'll have chai waiting for you: one small sip of wisdom and the day's verse, right on your Home screen. Under a minute, I promise.`
       : "One more thing — each morning I'll have chai waiting for you: one small sip of wisdom and the day's verse, right on your Home screen. Under a minute, I promise.",
@@ -313,7 +340,8 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, mode = 
     (id === 'goal' && dailyGoal !== null) ||
     id === 'identity' ||
     id === 'journey' ||
-    id === 'chai';
+    id === 'chai' ||
+    id === 'account';
 
   const finish = async () => {
     // Merge, don't overwrite: replaying onboarding ("Edit my answers") must
@@ -395,6 +423,34 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, mode = 
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);
+
+  // A returning user restored an account from the welcome screen: if it held a
+  // finished profile they skip setup entirely; otherwise setup carries on, now
+  // signed in. From the account step, signing in moves on to the send-off.
+  const afterSignIn = async (
+    outcome: Extract<SignInOutcome, { status: 'linked' | 'restored' }>
+  ) => {
+    if (outcome.status === 'restored' && id === 'introApp') {
+      const profile = await LocalStorageService.getSpiritualProfile();
+      if (profile.onboarded) {
+        onComplete();
+        return;
+      }
+    }
+    if (outcome.status === 'restored') {
+      Alert.alert('Welcome back', 'Your progress has been restored.');
+    }
+    setSignedIn(true);
+  };
+
+  const handleProviderStep = async (provider: SignInProvider) => {
+    if (signingIn) return;
+    setSigningIn(provider);
+    const result = await signIn(provider);
+    setSigningIn(null);
+    if (result.status === 'linked' || result.status === 'restored') afterSignIn(result);
+    else if (result.status === 'error') Alert.alert('Sign-in failed', result.message);
+  };
 
   const exploreInstead = () => {
     if (departedRef.current) return;
@@ -574,6 +630,59 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, mode = 
           </Reveal>
         )}
 
+        {id === 'account' && (
+          <View style={styles.accountWrap}>
+            <View style={styles.accountLogo}>
+              <Image source={require('../../assets/dharma-lotus-transparent.png')} style={accountLogoStyle} />
+            </View>
+            <Text style={styles.accountTitle}>Save your journey</Text>
+            <Text style={styles.accountSub}>Keep your progress on any phone.</Text>
+            <View style={styles.accountButtons}>
+              <TouchableOpacity
+                style={styles.accountPill}
+                onPress={() => handleProviderStep('google')}
+                disabled={!!signingIn}
+                activeOpacity={0.8}
+              >
+                {signingIn === 'google' ? (
+                  <ActivityIndicator color={colors.neutrals.charcoalBlack} />
+                ) : (
+                  <>
+                    <Ionicons name="logo-google" size={18} color={colors.neutrals.charcoalBlack} />
+                    <Text style={styles.accountPillText}>Continue with Google</Text>
+                  </>
+                )}
+              </TouchableOpacity>
+              {appleAvailable && (
+                <TouchableOpacity
+                  style={styles.accountPill}
+                  onPress={() => handleProviderStep('apple')}
+                  disabled={!!signingIn}
+                  activeOpacity={0.8}
+                >
+                  {signingIn === 'apple' ? (
+                    <ActivityIndicator color={colors.neutrals.charcoalBlack} />
+                  ) : (
+                    <>
+                      <Ionicons name="logo-apple" size={19} color={colors.neutrals.charcoalBlack} />
+                      <Text style={styles.accountPillText}>Continue with Apple</Text>
+                    </>
+                  )}
+                </TouchableOpacity>
+              )}
+              <TouchableOpacity
+                style={styles.accountPill}
+                onPress={() => setShowSignIn(true)}
+                disabled={!!signingIn}
+                activeOpacity={0.8}
+              >
+                <Ionicons name="mail-outline" size={18} color={colors.neutrals.charcoalBlack} />
+                <Text style={styles.accountPillText}>Continue with email</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        )}
+
         {id === 'sendoff' && (
           <Reveal active={krishnaDone} style={styles.transitionWrap}>
             <Text style={styles.transitionEyebrow}>YOUR FIRST STEP</Text>
@@ -598,7 +707,15 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, mode = 
       </ScrollView>
 
       {/* The send-off auto-advances; it has no button. */}
-      {id !== 'sendoff' && (
+      {id === 'account' && (
+        <TouchableOpacity style={styles.notNowBtn} onPress={next} disabled={!!signingIn}>
+          <Text style={styles.notNowText}>Not now</Text>
+        </TouchableOpacity>
+      )}
+
+      <SignInSheet visible={showSignIn} onClose={() => setShowSignIn(false)} onDone={afterSignIn} />
+
+      {id !== 'sendoff' && id !== 'account' && (
         <TouchableOpacity
           style={[styles.continueBtn, !canContinue && styles.continueBtnDisabled]}
           onPress={next}
@@ -613,13 +730,63 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, mode = 
           </Text>
         </TouchableOpacity>
       )}
+
+      {/* Returning users: restore an account instead of redoing setup. */}
+      {id === 'introApp' && mode === 'firstRun' && (
+        <TouchableOpacity style={styles.returningBtn} onPress={() => setShowSignIn(true)}>
+          <Text style={styles.returningText}>
+            Already use Dharma? <Text style={styles.returningLink}>Sign in</Text>
+          </Text>
+        </TouchableOpacity>
+      )}
     </SafeAreaView>
   );
 };
 
 const { colors, typography, spacing, borderRadius, shadows } = DharmaDesignSystem;
 
+// Image style kept outside StyleSheet.create (union error otherwise).
+const accountLogoStyle = { width: 40, height: 40 } as const;
+
 const styles = StyleSheet.create({
+  accountWrap: { alignItems: 'center', paddingHorizontal: 8, paddingTop: 48 },
+  accountLogo: {
+    width: 64,
+    height: 64,
+    borderRadius: 16,
+    backgroundColor: colors.neutrals.warmIvory,
+    borderWidth: 2,
+    borderColor: '#C9A227',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  accountTitle: {
+    marginTop: 18,
+    fontFamily: 'Crimson Text',
+    fontSize: 32,
+    lineHeight: 38,
+    fontWeight: '600',
+    color: colors.neutrals.charcoalBlack,
+  },
+  accountSub: { marginTop: 4, fontSize: 15, lineHeight: 22, color: '#616161' },
+  accountButtons: { alignSelf: 'stretch', marginTop: 40, gap: 12 },
+  accountPill: {
+    height: 52,
+    borderRadius: 26,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#DDD6C6',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+  },
+  accountPillText: { fontSize: 16, lineHeight: 22, fontWeight: '600', color: colors.neutrals.charcoalBlack },
+  notNowBtn: { height: 52, marginHorizontal: 24, marginBottom: 12, alignItems: 'center', justifyContent: 'center' },
+  notNowText: { fontSize: 15, lineHeight: 22, fontWeight: '600', color: '#616161' },
+  returningBtn: { height: 44, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
+  returningText: { fontSize: 14, lineHeight: 20, fontWeight: '500', color: '#616161' },
+  returningLink: { fontWeight: '700', color: colors.primary.peacockTeal },
   container: {
     flex: 1,
     backgroundColor: colors.neutrals.sandstoneBeige,

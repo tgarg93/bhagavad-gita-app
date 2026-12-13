@@ -7,5 +7,10 @@
          promoted to the production APNs environment automatically at signing. -->
     <key>aps-environment</key>
     <string>development</string>
+    <!-- Sign in with Apple (1.1 accounts): upgrades the anonymous user in place. -->
+    <key>com.apple.developer.applesignin</key>
+    <array>
+      <string>Default</string>
+    </array>
   </dict>
 </plist>

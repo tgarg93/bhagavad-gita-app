@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -15,6 +15,14 @@ import { DharmaDesignSystem } from '../constants/DharmaDesignSystem';
 import LocalStorageService from '../services/localStorageService';
 import AnalyticsService from '../services/analyticsService';
 import { deleteAccount } from '../services/supabaseClient';
+import * as AppleAuthentication from 'expo-apple-authentication';
+import {
+  AccountInfo,
+  SignInProvider,
+  getAccountInfo,
+  isAppleSignInAvailable,
+  signIn,
+} from '../services/authService';
 
 const C = DharmaDesignSystem.colors;
 const S = DharmaDesignSystem.spacing;
@@ -24,6 +32,34 @@ const PRIVACY_POLICY_URL = 'https://tgarg93.github.io/bhagavad-gita-app/privacy-
 
 const DataManagementScreen: React.FC = () => {
   const [loading, setLoading] = useState(false);
+  const [account, setAccount] = useState<AccountInfo | null>(null);
+  const [appleAvailable, setAppleAvailable] = useState(false);
+  const [signingIn, setSigningIn] = useState<SignInProvider | null>(null);
+
+  const refreshAccount = useCallback(async () => {
+    setAccount(await getAccountInfo());
+  }, []);
+
+  useEffect(() => {
+    refreshAccount();
+    isAppleSignInAvailable().then(setAppleAvailable);
+  }, [refreshAccount]);
+
+  const handleSignIn = async (provider: SignInProvider) => {
+    if (signingIn) return;
+    setSigningIn(provider);
+    const result = await signIn(provider);
+    setSigningIn(null);
+    await refreshAccount();
+    const name = provider === 'apple' ? 'Apple' : 'Google';
+    if (result.status === 'linked') {
+      Alert.alert("You're signed in", `Your progress is now saved to your ${name} account. If you reinstall or change phones, sign in again to bring it back.`);
+    } else if (result.status === 'restored') {
+      Alert.alert('Welcome back', 'Your progress from this account has been restored to this device.');
+    } else if (result.status === 'error') {
+      Alert.alert('Sign-in failed', result.message);
+    }
+  };
 
   const handleDeleteAccount = () => {
     Alert.alert(
@@ -74,6 +110,60 @@ const DataManagementScreen: React.FC = () => {
           </TouchableOpacity>
         </View>
 
+        {/* Sign in (optional) */}
+        {account && (
+          <View style={styles.card}>
+            <View style={styles.cardHeader}>
+              <Ionicons
+                name={account.signedIn ? 'checkmark-circle' : 'cloud-upload-outline'}
+                size={18}
+                color={C.primary.peacockTeal}
+              />
+              <Text style={styles.cardTitle}>
+                {account.signedIn ? 'Signed in' : 'Keep your progress safe'}
+              </Text>
+            </View>
+            {account.signedIn ? (
+              <Text style={styles.bodyText}>
+                {`Signed in with ${account.provider === 'apple' ? 'Apple' : 'Google'}`}
+                {account.email ? ` · ${account.email}` : ''}. Your progress is saved to this
+                account. If you reinstall or change phones, sign in again to bring it back.
+              </Text>
+            ) : (
+              <>
+                <Text style={styles.bodyText}>
+                  Sign in so your progress comes back if you reinstall or change phones.
+                  Optional: everything works the same without it.
+                </Text>
+                <TouchableOpacity
+                  style={styles.googleButton}
+                  onPress={() => handleSignIn('google')}
+                  disabled={!!signingIn}
+                  activeOpacity={0.8}
+                >
+                  {signingIn === 'google' ? (
+                    <ActivityIndicator size="small" color={C.neutrals.charcoalBlack} />
+                  ) : (
+                    <>
+                      <Ionicons name="logo-google" size={17} color={C.neutrals.charcoalBlack} />
+                      <Text style={styles.googleButtonText}>Continue with Google</Text>
+                    </>
+                  )}
+                </TouchableOpacity>
+                {appleAvailable && (
+                  <AppleAuthentication.AppleAuthenticationButton
+                    buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
+                    buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+                    cornerRadius={R.medium}
+                    style={appleButtonStyle}
+                    onPress={() => handleSignIn('apple')}
+                  />
+                )}
+              </>
+            )}
+          </View>
+        )}
+
         {/* Delete */}
         <View style={[styles.card, styles.dangerCard]}>
           <Text style={styles.dangerLabel}>Delete account</Text>
@@ -98,6 +188,10 @@ const DataManagementScreen: React.FC = () => {
     </SafeAreaView>
   );
 };
+
+// Same height as the Google button: Apple's review guidance is that Sign in
+// with Apple is offered as an equivalent option, not a lesser one.
+const appleButtonStyle = { height: 46, marginTop: S.sm } as const;
 
 const styles = StyleSheet.create({
   container: {
@@ -158,6 +252,24 @@ const styles = StyleSheet.create({
     paddingVertical: 13,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  googleButton: {
+    marginTop: S.md,
+    height: 46,
+    flexDirection: 'row',
+    gap: S.sm,
+    borderWidth: 1.5,
+    borderColor: C.neutrals.charcoalBlack,
+    borderRadius: R.medium,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
+  },
+  googleButtonText: {
+    fontSize: 15,
+    lineHeight: 20,
+    fontWeight: '600',
+    color: C.neutrals.charcoalBlack,
   },
   dangerButtonText: {
     fontSize: 15,

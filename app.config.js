@@ -36,7 +36,7 @@ export default {
   expo: {
     name: "Dharma",
     slug: "dharma-app",
-    version: "1.0.1",
+    version: "1.1.0",
     orientation: "portrait",
     icon: "./assets/icon.png",
     userInterfaceStyle: "light",
@@ -47,6 +47,14 @@ export default {
       "expo-dev-client",
       "expo-notifications",
       "expo-calendar",
+      // 1.1 accounts: Sign in with Apple entitlement + Google's reversed iOS
+      // client id URL scheme. ios/ is committed (not prebuilt), so the same
+      // values are mirrored by hand in ios/Dharma/{Dharma.entitlements,Info.plist}.
+      "expo-apple-authentication",
+      [
+        "@react-native-google-signin/google-signin",
+        { iosUrlScheme: "com.googleusercontent.apps.14532456158-sdkkokkjtuc1mjne2f93t7j6j4drm83d" },
+      ],
       [
         "expo-font",
         {
@@ -70,6 +78,7 @@ export default {
     ],
     ios: {
       supportsTablet: false,
+      usesAppleSignIn: true,
       bundleIdentifier: "com.tushargarg.dharma",
       // Remote push (win-back, §4.1). Declared here so a future `expo prebuild`
       // regenerates the entitlement; the committed ios/Dharma.entitlements
@@ -102,7 +111,7 @@ export default {
       package: "com.tushargarg.dharma",
       // Play Store build number. Bump by 1 before every Android upload (the
       // Android analog of iOS CFBundleVersion). Play rejects a re-used code.
-      versionCode: 2
+      versionCode: 3
     },
     extra: {
       // The `extra` block is the config channel PROVEN to survive the Xcode

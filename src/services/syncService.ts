@@ -1,7 +1,7 @@
 // Push-only sync: mirrors the synced AsyncStorage keys to the `user_data`
 // table (one jsonb row per key, RLS-scoped to the anonymous user). This is
-// C3 of the production plan — the server is a write-only backup for now;
-// nothing is ever pulled or merged (that's C4, after a TestFlight soak).
+// C3 of the production plan. Pulling happens only on an explicit account
+// restore (restoreFromServer, C4 — 1.1 sign-in), never on routine launches.
 //
 // Design rules:
 // - AsyncStorage stays the source of truth. Every sync failure is silent and
@@ -13,6 +13,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppState } from 'react-native';
 import { supabase, ensureSignedIn } from './supabaseClient';
+import { mergeKey, RAW_STRING_KEYS } from './syncMerge';
 
 // The synced keys (see the production plan for the per-key rationale).
 // Deliberately device-local: notification_settings, preferences, analytics,
@@ -168,6 +169,82 @@ class SyncService {
       console.log('[sync] push attempt failed (will retry):', e);
     } finally {
       this.pushing = false;
+    }
+  }
+
+  // Sign-out support: push everything still dirty and wait for it (unlike the
+  // fire-and-forget flushNow). Resolves true only if nothing is left unsent.
+  async flushAndWait(): Promise<boolean> {
+    if (this.pushTimer) {
+      clearTimeout(this.pushTimer);
+      this.pushTimer = null;
+    }
+    // A push already in flight holds the lock; wait it out, then push again.
+    for (let i = 0; i < 20 && this.pushing; i++) {
+      await new Promise(r => setTimeout(r, 150));
+    }
+    await this.pushDirty();
+    return this.dirty.size === 0;
+  }
+
+  // After sign-out wipes local data: forget the dirty set so nothing from the
+  // previous account is pushed into the next one.
+  async resetLocalState(): Promise<void> {
+    this.dirty.clear();
+    try {
+      await AsyncStorage.removeItem(SYNC_STATE_KEY);
+    } catch {
+      // ignore
+    }
+  }
+
+  // C4 restore: pull the signed-in user's backed-up rows and merge them into
+  // local storage (per-key monotone rules in syncMerge.ts — progress never goes
+  // backwards). Called by authService after switching to an existing account.
+  // Every merged key is marked dirty so the union is pushed back to the account.
+  // Returns how many keys changed locally; 0 on any failure (fail-soft).
+  async restoreFromServer(): Promise<number> {
+    if (!supabase) return 0;
+    try {
+      await this.loaded;
+      const { data: sessionData } = await supabase.auth.getSession();
+      const userId = sessionData.session?.user?.id;
+      if (!userId) return 0;
+      const { data, error } = await supabase
+        .from('user_data')
+        .select('key, value')
+        .eq('user_id', userId);
+      if (error || !data) {
+        console.log('[sync] restore pull failed:', error?.message);
+        return 0;
+      }
+      let changed = 0;
+      for (const row of data as { key: string; value: unknown }[]) {
+        if (!(SYNC_KEYS as readonly string[]).includes(row.key)) continue;
+        const raw = await AsyncStorage.getItem(row.key);
+        let local: unknown = undefined;
+        if (raw !== null) {
+          try {
+            local = RAW_STRING_KEYS.has(row.key) ? raw : JSON.parse(raw);
+          } catch {
+            local = raw;
+          }
+        }
+        const merged = mergeKey(row.key, local, row.value);
+        if (merged === undefined) continue;
+        const out = RAW_STRING_KEYS.has(row.key) ? String(merged) : JSON.stringify(merged);
+        if (out === raw) continue;
+        await AsyncStorage.setItem(row.key, out);
+        this.dirty.add(row.key);
+        changed++;
+      }
+      await this.saveState();
+      this.schedulePush();
+      console.log(`[sync] restored ${changed} key(s) from ${data.length} row(s)`);
+      return changed;
+    } catch (e) {
+      console.log('[sync] restore failed:', e);
+      return 0;
     }
   }
 

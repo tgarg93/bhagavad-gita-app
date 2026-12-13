@@ -6,6 +6,7 @@ import * as Sentry from '@sentry/react-native';
 import * as Notifications from 'expo-notifications';
 import { initTelemetry, capture } from './src/services/telemetryService';
 import { initSupabaseAuth } from './src/services/supabaseClient';
+import { onSignedOut } from './src/services/authService';
 import syncService from './src/services/syncService';
 import AppNavigator, { navigationRef } from './src/navigation/AppNavigator';
 import ErrorBoundary from './src/components/ErrorBoundary';
@@ -85,6 +86,10 @@ function App() {
     syncService.init();
 
       // Reopen a COMPLETED item — this is the one that used to land on the celebration
+
+    // Signing out wipes this phone's copy of the account: start over at
+    // onboarding, exactly like a fresh install.
+    onSignedOut(() => setNeedsOnboarding(true));
 
     // Check whether the spiritual-profile onboarding has been completed,
     // and opportunistically refresh the rolling profile summary
