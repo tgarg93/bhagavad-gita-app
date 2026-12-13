@@ -61,7 +61,12 @@ async function revokeAppleToken(authorizationCode: string): Promise<string> {
       grant_type: "authorization_code",
     }),
   });
-  if (!tokenRes.ok) return `token_${tokenRes.status}`;
+  if (!tokenRes.ok) {
+    // Apple's error code tells a bad key (invalid_client) from a bad or
+    // expired code (invalid_grant) — no token or user data in it.
+    const err = await tokenRes.json().catch(() => ({}));
+    return `token_${tokenRes.status}_${err.error ?? "unknown"}`;
+  }
   const tokens = await tokenRes.json();
   const token = tokens.refresh_token ?? tokens.access_token;
   if (!token) return "no_token";
