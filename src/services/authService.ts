@@ -204,6 +204,25 @@ function emailErrorMessage(code?: string): string {
   return "We couldn't send a code. Please try again.";
 }
 
+// Deleting a Sign in with Apple account: Apple requires us to revoke the
+// user's Apple token, and the server needs a fresh authorization code to do
+// it. Shows the Apple sheet once more. Returns:
+//   string    — the code (pass to deleteAccount)
+//   null      — not an Apple account, nothing to revoke
+//   'cancel'  — the user backed out of the Apple sheet (abort the deletion)
+export async function appleCodeForDeletion(): Promise<string | null | 'cancel'> {
+  const account = await getAccountInfo();
+  if (account.provider !== 'apple') return null;
+  try {
+    const credential = await AppleAuthentication.signInAsync({ requestedScopes: [] });
+    return credential.authorizationCode ?? null;
+  } catch (e: any) {
+    if (e?.code === 'ERR_REQUEST_CANCELED') return 'cancel';
+    console.log('[auth] apple re-auth for deletion failed:', e);
+    return null; // still delete; the server just can't revoke
+  }
+}
+
 // App.tsx registers this so a sign-out can return the app to onboarding
 // (the device is a fresh install again) without a restart.
 let signedOutListener: (() => void) | null = null;
@@ -231,6 +250,17 @@ export async function signOut(): Promise<boolean> {
   await ensureSignedIn();
   signedOutListener?.();
   return true;
+}
+
+// After the account is deleted on the server: same local reset as sign-out
+// (wipe, fresh anonymous identity, back to onboarding) minus the flush.
+export async function resetAfterDeletion(): Promise<void> {
+  await wipeLocalAccountData();
+  await syncService.resetLocalState();
+  if (supabase) await supabase.auth.signOut().catch(() => {});
+  if (googleConfigured) GoogleSignin.signOut().catch(() => {});
+  await ensureSignedIn();
+  signedOutListener?.();
 }
 
 async function wipeLocalAccountData(): Promise<void> {

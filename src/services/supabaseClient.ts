@@ -74,12 +74,14 @@ export function initSupabaseAuth(): void {
 // out so the local session is cleared. Returns false (rather than throwing) if
 // there is nothing to delete or the call fails — the caller still wipes local
 // data either way. A fresh anonymous user is created on the next foreground.
-export async function deleteAccount(): Promise<boolean> {
+// `extra` carries an Apple authorization code for Sign in with Apple users so
+// the server can revoke their Apple token (see authService.appleCodeForDeletion).
+export async function deleteAccount(extra: { appleAuthorizationCode?: string } = {}): Promise<boolean> {
   if (!supabase) return false;
   try {
     const { data } = await supabase.auth.getSession();
     if (!data.session) return false; // never signed in — nothing on the server
-    const { error } = await supabase.functions.invoke('delete-account', { body: {} });
+    const { error } = await supabase.functions.invoke('delete-account', { body: extra });
     if (error) {
       console.log('[supabase] account deletion failed:', error.message);
       return false;

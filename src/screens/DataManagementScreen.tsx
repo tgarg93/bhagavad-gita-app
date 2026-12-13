@@ -22,6 +22,8 @@ import {
   getAccountInfo,
   isAppleSignInAvailable,
   signIn,
+  appleCodeForDeletion,
+  resetAfterDeletion,
 } from '../services/authService';
 
 const C = DharmaDesignSystem.colors;
@@ -75,10 +77,16 @@ const DataManagementScreen: React.FC = () => {
             try {
               // Server first, then local — a returning user must never see
               // stale local data after asking to be deleted.
-              await deleteAccount();
-              await LocalStorageService.clearAllData();
+              // Apple accounts confirm with Apple once more so the server
+              // can revoke the Apple token (App Store requirement).
+              const appleCode = await appleCodeForDeletion();
+              if (appleCode === 'cancel') return;
+              const deleted = await deleteAccount(appleCode ? { appleAuthorizationCode: appleCode } : {});
+              if (!deleted && account?.signedIn) throw new Error('delete failed');
               await AnalyticsService.clearAnalyticsData();
-              Alert.alert('Deleted', 'Your account and all data have been erased. Please restart the app.');
+              Alert.alert('Deleted', 'Your account and all data have been erased.');
+              // Wipes this phone and returns to onboarding as a fresh install.
+              await resetAfterDeletion();
             } catch {
               Alert.alert('Something went wrong', 'We could not delete your account. Please try again.');
             } finally {
