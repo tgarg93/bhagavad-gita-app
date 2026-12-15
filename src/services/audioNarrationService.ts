@@ -927,7 +927,7 @@ export class AudioNarrationService {
 
       this.callbacks?.onSegmentStart(segment.id, this.currentIndex);
 
-      await this.backend.speak(
+      await this.speakWithFallback(
         segment.text,
         {
           language: this.getSpeechLanguage(segment.type),
@@ -1013,7 +1013,7 @@ export class AudioNarrationService {
         return;
       }
       if (token !== this.onceToken) return;
-      await this.backend.speak(
+      await this.speakWithFallback(
         seg.text,
         {
           language: this.getSpeechLanguage(type),
@@ -1062,6 +1062,45 @@ export class AudioNarrationService {
   }
 
   private availableVoices: Speech.Voice[] | null = null;
+  // Voices iOS listed but then refused to load. Seen in production on iOS 27:
+  // getAvailableVoicesAsync offered "com.apple.voice.super-compact.hi-IN.Lekha",
+  // and speak() threw "Cannot find voice with identifier", so every Sanskrit
+  // line failed and Daily Chai audio went silent.
+  private badVoices = new Set<string>();
+
+  // speak() with a safety net for voices that are listed but can't load:
+  // remember the voice as bad, then retry without it (the system default for
+  // the language). Devanagari has no safe default, so a Hindi failure is
+  // reported as an error, which every caller treats as "skip this segment".
+  private async speakWithFallback(
+    text: string,
+    options: TTSSpeakOptions,
+    events: { onStart: () => void; onDone: () => void; onError: (error: unknown) => void },
+    segmentId?: string
+  ): Promise<void> {
+    try {
+      await this.backend.speak(text, options, events, segmentId);
+      return;
+    } catch (error) {
+      if (!options.voice) {
+        events.onError(error);
+        return;
+      }
+      this.badVoices.add(options.voice);
+      for (const key of Object.keys(this.voiceCache)) {
+        if (this.voiceCache[key] === options.voice) delete this.voiceCache[key];
+      }
+      if ((options.language || '').startsWith('hi')) {
+        events.onError(error);
+        return;
+      }
+      try {
+        await this.backend.speak(text, { ...options, voice: undefined }, events, segmentId);
+      } catch (retryError) {
+        events.onError(retryError);
+      }
+    }
+  }
   private voiceCache: { [key: string]: string | undefined } = {};
 
   // Voice preference: Indian voices first, higher quality first.
@@ -1077,7 +1116,7 @@ export class AudioNarrationService {
       if (!this.availableVoices) {
         this.availableVoices = await Speech.getAvailableVoicesAsync();
       }
-      const voices = this.availableVoices;
+      const voices = this.availableVoices.filter(v => !this.badVoices.has(v.identifier));
       const isEnhanced = (v: Speech.Voice) =>
         v.quality === Speech.VoiceQuality.Enhanced ||
         /enhanced|premium|natural/i.test(v.name || '');

@@ -9,6 +9,7 @@ import {
   Linking,
   Platform,
   AppState,
+  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -140,7 +141,12 @@ const SettingsScreen: React.FC = () => {
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.row, styles.rowDivider]}
-            onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=Dharma%20support`)}
+            onPress={() =>
+              // No mail app set up (seen in production) → openURL rejects; show the address instead
+              Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=Dharma%20support`).catch(() =>
+                Alert.alert('Email us', `Write to us at ${SUPPORT_EMAIL} and we'll get back to you.`)
+              )
+            }
             activeOpacity={0.6}
           >
             <Text style={styles.rowLabel}>Contact &amp; support</Text>
