@@ -10,6 +10,7 @@ import {
   Platform,
   Image,
   ActivityIndicator,
+  AppState,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -27,6 +28,7 @@ import { getProgression, Progression } from '../services/progressionService';
 import LocalStorageService from '../services/localStorageService';
 import { capture } from '../services/telemetryService';
 import { AudioNarrationService } from '../services/audioNarrationService';
+import notificationService from '../services/notificationService';
 import {
   JourneyItem,
   JOURNEY_MODULES,
@@ -66,6 +68,29 @@ const HomeScreen: React.FC = () => {
   // dashboard never flashes empty/loading content in the moment before the
   // redirect below fires — cleared once that check resolves either way.
   const [suppressContent, setSuppressContent] = useState(() => journeyService.hasPendingStart());
+
+  // Daily Chai reaches people as an 8am notification. If notifications are
+  // off (and they still want the chai), say so under the card with a one-tap
+  // fix. Rechecked on focus and on return from the iOS Settings app.
+  const [chaiNotifOff, setChaiNotifOff] = useState(false);
+  const checkChaiNotif = React.useCallback(async () => {
+    const [state, settings] = await Promise.all([
+      notificationService.permissionState(),
+      notificationService.getSettings(),
+    ]);
+    setChaiNotifOff(state !== 'granted' && settings.dailyWisdom);
+  }, []);
+  useFocusEffect(React.useCallback(() => { checkChaiNotif(); }, [checkChaiNotif]));
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', s => {
+      if (s === 'active') checkChaiNotif();
+    });
+    return () => sub.remove();
+  }, [checkChaiNotif]);
+  const turnOnChai = async () => {
+    await notificationService.turnOn();
+    checkChaiNotif();
+  };
 
   // Refresh the journey position whenever Home regains focus
   useFocusEffect(
@@ -225,6 +250,19 @@ const HomeScreen: React.FC = () => {
                 : undefined
             }
           />
+          {chaiNotifOff && (
+            <TouchableOpacity
+              style={styles.chaiNudge}
+              onPress={turnOnChai}
+              activeOpacity={0.8}
+              accessibilityRole="button"
+              accessibilityLabel="Turn on notifications to get Daily Chai every morning at 8"
+            >
+              <Ionicons name="notifications-outline" size={16} color={DharmaDesignSystem.colors.primary.deepSaffron} />
+              <Text style={styles.chaiNudgeText}>Get this every morning at 8</Text>
+              <Text style={styles.chaiNudgeLink}>Turn on</Text>
+            </TouchableOpacity>
+          )}
         </View>
 
         {/* Continue your path — the guided journey's next step. Resume and
@@ -317,6 +355,29 @@ const HomeScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
+  chaiNudge: {
+    marginTop: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    minHeight: 44,
+    paddingHorizontal: 14,
+    borderRadius: 14,
+    backgroundColor: '#FFF3E0',
+  },
+  chaiNudgeText: {
+    flex: 1,
+    fontSize: 14,
+    lineHeight: 19,
+    fontWeight: '500',
+    color: '#5D4037',
+  },
+  chaiNudgeLink: {
+    fontSize: 14,
+    lineHeight: 19,
+    fontWeight: '700',
+    color: '#B23C00',
+  },
   container: {
     flex: 1,
     backgroundColor: DharmaDesignSystem.colors.neutrals.sandstoneBeige,

@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   Switch,
   Linking,
   Platform,
+  AppState,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -25,7 +26,7 @@ const PRIVACY_POLICY_URL = 'https://tgarg93.github.io/bhagavad-gita-app/privacy-
 const SUPPORT_EMAIL = 'tushargarg93@gmail.com';
 
 const REMINDER_ROWS: { key: keyof NotificationSettings; label: string; sub: string }[] = [
-  { key: 'dailyWisdom', label: 'Morning wisdom', sub: 'A daily Gita verse at 8:00' },
+  { key: 'dailyWisdom', label: 'Daily Chai', sub: 'One idea each morning at 8:00' },
   { key: 'journeyNudge', label: 'Journey nudge', sub: 'Your next step, evenings you’ve been away' },
   { key: 'festivals', label: 'Festival reminders', sub: '3 days before and on the day' },
   { key: 'streak', label: 'Streak protection', sub: 'A gentle 9pm nudge when a streak is at risk' },
@@ -42,6 +43,18 @@ const SettingsScreen: React.FC = () => {
   }, []);
 
   useFocusEffect(useCallback(() => { load(); }, [load]));
+  // Coming back from the iOS Settings app doesn't refocus this screen.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', state => {
+      if (state === 'active') load();
+    });
+    return () => sub.remove();
+  }, [load]);
+
+  const turnOnNotifications = async () => {
+    await notificationService.turnOn();
+    load();
+  };
 
   const toggleReminder = async (key: keyof NotificationSettings, value: boolean) => {
     const updated = await notificationService.updateSettings({ [key]: value });
@@ -69,9 +82,18 @@ const SettingsScreen: React.FC = () => {
           <View style={styles.card}>
             <Text style={styles.groupLabel}>Reminders</Text>
             {!remindersPermitted && (
-              <Text style={styles.hint}>
-                Notifications are off for this app — enable them in iOS Settings for reminders to arrive.
-              </Text>
+              <View style={styles.offBox}>
+                <Text style={styles.hint}>
+                  Notifications are off, so none of these reminders can reach you.
+                </Text>
+                <TouchableOpacity
+                  style={styles.offButton}
+                  onPress={turnOnNotifications}
+                  accessibilityRole="button"
+                >
+                  <Text style={styles.offButtonText}>Turn on notifications</Text>
+                </TouchableOpacity>
+              </View>
             )}
             {REMINDER_ROWS.map((row, i) => (
               <View key={row.key} style={[styles.row, i > 0 && styles.rowDivider]}>
@@ -158,6 +180,23 @@ const styles = StyleSheet.create({
     color: C.primary.peacockTeal,
     marginTop: S.sm,
     marginBottom: S.xs,
+  },
+  offBox: {
+    marginBottom: S.sm,
+  },
+  offButton: {
+    alignSelf: 'flex-start',
+    marginTop: 6,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    borderRadius: 20,
+    backgroundColor: C.primary.deepSaffron,
+  },
+  offButtonText: {
+    fontSize: 14,
+    lineHeight: 18,
+    fontWeight: '600',
+    color: '#FFFFFF',
   },
   hint: {
     fontSize: 13,

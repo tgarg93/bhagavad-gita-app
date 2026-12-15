@@ -8,7 +8,7 @@
 import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
 import Constants from 'expo-constants';
-import { Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import LocalStorageService, { NotificationSettings } from './localStorageService';
 import journeyService from './journeyService';
 import { buildDailyAtom } from '../data/dailyAtoms';
@@ -93,6 +93,30 @@ class NotificationService {
     return settings;
   }
 
+  // 'granted' | 'askable' (iOS will still show its prompt) | 'blocked' (only
+  // the system Settings app can turn them on).
+  async permissionState(): Promise<'granted' | 'askable' | 'blocked'> {
+    try {
+      const p = await Notifications.getPermissionsAsync();
+      if (p.status === 'granted') return 'granted';
+      return p.canAskAgain ? 'askable' : 'blocked';
+    } catch {
+      return 'blocked';
+    }
+  }
+
+  // The one "turn notifications on" action every surface uses: show iOS's
+  // prompt if it can still appear, otherwise open Dharma's page in the system
+  // Settings app (the only place a past "Don't Allow" can be undone).
+  // Resolves true only when permission is granted right now.
+  async turnOn(): Promise<boolean> {
+    if ((await this.permissionState()) === 'blocked') {
+      Linking.openSettings().catch(() => {});
+      return false;
+    }
+    return this.ensurePermissions();
+  }
+
   async hasPermission(): Promise<boolean> {
     try {
       const { status } = await Notifications.getPermissionsAsync();
@@ -115,7 +139,12 @@ class NotificationService {
         await this.rescheduleAll();
         return true;
       }
-      if (settings.permissionAsked) return false; // don't nag; iOS won't re-prompt anyway
+      // Ask whenever iOS still can. Gate on iOS's own canAskAgain, not our
+      // permissionAsked flag: the flag could block the prompt forever while the
+      // system state was still undetermined, leaving the user with no reminders
+      // and no way to opt in. iOS shows its prompt once per install, so this
+      // never nags; once answered, canAskAgain is false.
+      if (!current.canAskAgain) return false;
       const { status } = await Notifications.requestPermissionsAsync();
       await LocalStorageService.saveNotificationSettings({ ...settings, permissionAsked: true });
       if (status === 'granted') {

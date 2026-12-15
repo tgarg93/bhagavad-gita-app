@@ -45,6 +45,7 @@ import {
   isAppleSignInAvailable,
   signIn,
 } from '../services/authService';
+import notificationService from '../services/notificationService';
 
 interface OnboardingScreenProps {
   onComplete: () => void;
@@ -279,6 +280,13 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, mode = 
     isAppleSignInAvailable().then(setAppleAvailable);
   }, []);
 
+  // The chai step doubles as the reminder opt-in: Daily Chai arrives as an
+  // 8am notification, so this is where we ask, with the card on screen to
+  // show what they'd be saying yes to. Skipped when already allowed.
+  const [chaiAsk, setChaiAsk] = useState(false);
+  useEffect(() => {
+    notificationService.permissionState().then(st => setChaiAsk(st !== 'granted'));
+  }, []);
   const [step, setStep] = useState(0);
   const [familiarity, setFamiliarity] = useState<SpiritualProfile['familiarity'] | null>(null);
   const [intentions, setIntentions] = useState<string[]>([]);
@@ -357,13 +365,8 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, mode = 
     };
     if (firstName) patch.name = firstName; // first name only; skip keeps any earlier name
     await LocalStorageService.updateSpiritualProfile(patch);
-    // A completed onboarding is the warm moment to ask about reminders
-    try {
-      const { notificationService } = require('../services/notificationService');
-      notificationService.ensurePermissions();
-    } catch {
-      // notifications module unavailable (pre-rebuild) — fine
-    }
+    // No permission prompt here any more: the chai step asks, in context, and
+    // "Not now" there must not be followed by the system prompt anyway.
     onComplete();
   };
 
@@ -371,6 +374,14 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, mode = 
   // becomes the rail's first milestone, then the journey view enters with
   // that milestone settling in (JourneyPathView's entrance prop).
   const jigyasuExit = useRef(new Animated.Value(0)).current;
+
+  // Yes to the morning chai: iOS's prompt (or Settings if they once said no),
+  // then on with setup whatever they chose there.
+  const sendChaiDaily = async () => {
+    const granted = await notificationService.turnOn();
+    setChaiAsk(!granted);
+    next();
+  };
 
   const next = () => {
     // The identity card is the one step with bespoke behavior: it animates into
@@ -627,6 +638,11 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, mode = 
                 Home screen shows, action-less. Fixed and short so the preview
                 reads clean on any date instead of truncating a long daily atom. */}
             <DailyChaiCard atom={ONBOARDING_ATOM} />
+            {chaiAsk && (
+              <Text style={styles.chaiAskNote}>
+                I'll bring it to you at 8 each morning, so you never have to remember.
+              </Text>
+            )}
           </Reveal>
         )}
 
@@ -718,16 +734,24 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, mode = 
       {id !== 'sendoff' && id !== 'account' && (
         <TouchableOpacity
           style={[styles.continueBtn, !canContinue && styles.continueBtnDisabled]}
-          onPress={next}
+          onPress={id === 'chai' && chaiAsk ? sendChaiDaily : next}
           disabled={!canContinue}
         >
           <Text style={styles.continueText}>
-            {id === 'goal'
+            {id === 'chai' && chaiAsk
+              ? 'Send it to me each morning'
+              : id === 'goal'
               ? "I'm committed"
               : id === 'identity'
               ? 'See your journey →'
               : 'Continue'}
           </Text>
+        </TouchableOpacity>
+      )}
+
+      {id === 'chai' && chaiAsk && (
+        <TouchableOpacity style={styles.notNowBtn} onPress={next}>
+          <Text style={styles.notNowText}>Not now</Text>
         </TouchableOpacity>
       )}
 
@@ -782,6 +806,14 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   accountPillText: { fontSize: 16, lineHeight: 22, fontWeight: '600', color: colors.neutrals.charcoalBlack },
+  chaiAskNote: {
+    marginTop: 14,
+    textAlign: 'center',
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: '500',
+    color: '#5D4037',
+  },
   notNowBtn: { height: 52, marginHorizontal: 24, marginBottom: 12, alignItems: 'center', justifyContent: 'center' },
   notNowText: { fontSize: 15, lineHeight: 22, fontWeight: '600', color: '#616161' },
   returningBtn: { height: 44, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
