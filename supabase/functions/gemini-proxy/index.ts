@@ -61,6 +61,42 @@ const admin = createClient(
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
 );
 
+// Gemini occasionally answers 503 (overloaded) or 429 (busy) for a moment, and
+// the network can drop. Those are worth exactly one more try after a short
+// pause; the first real user's first Krishna question was lost to a single 503
+// (Dec 2026). Anything else (400 etc.) fails at once: retrying can't fix it.
+// A retry only ever follows a response with no usable body, so no one gets a
+// doubled or half-repeated answer. A network failure on the last try comes
+// back as a synthetic 599 response (NETWORK_FAILED) so callers report it like
+// any other upstream error.
+const TRANSIENT = new Set([429, 500, 502, 503, 504]);
+const RETRY_DELAY_MS = 1000;
+const NETWORK_FAILED = 599;
+const statusLabel = (s: number) => (s === NETWORK_FAILED ? "network" : s);
+
+async function callGemini(method: string, body: string): Promise<Response> {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:${method}`;
+  const attempt = () =>
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY },
+      body,
+    });
+  for (let i = 0; ; i++) {
+    const last = i === 1;
+    try {
+      const res = await attempt();
+      if (res.ok || last || !TRANSIENT.has(res.status)) return res;
+      await res.body?.cancel().catch(() => {});
+      console.warn("gemini transient", res.status, "- retrying once");
+    } catch (error) {
+      if (last) return new Response(String(error), { status: NETWORK_FAILED });
+      console.warn("gemini network error - retrying once:", String(error));
+    }
+    await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
+  }
+}
+
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -124,22 +160,12 @@ Deno.serve(async (req) => {
   // other callers (reflections, grading, summaries) fall through to the
   // buffered { text } path below, unchanged.
   if (body.stream === true) {
-    const stream = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": GEMINI_API_KEY,
-        },
-        body: geminiBody,
-      },
-    );
+    const stream = await callGemini("streamGenerateContent?alt=sse", geminiBody);
     if (!stream.ok || !stream.body) {
       const detail = await stream.text().catch(() => "");
       console.error("gemini stream error", stream.status, detail.slice(0, 500));
-      reportToSentry("upstream_error", { status: stream.status, stream: true, detail: detail.slice(0, 300) });
-      return json({ error: "upstream_error", status: stream.status }, 502);
+      reportToSentry("upstream_error", { status: statusLabel(stream.status), stream: true, detail: detail.slice(0, 300) });
+      return json({ error: "upstream_error", status: statusLabel(stream.status) }, 502);
     }
     return new Response(stream.body, {
       status: 200,
@@ -150,23 +176,13 @@ Deno.serve(async (req) => {
     });
   }
 
-  const upstream = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": GEMINI_API_KEY,
-      },
-      body: geminiBody,
-    },
-  );
+  const upstream = await callGemini("generateContent", geminiBody);
 
   if (!upstream.ok) {
-    const detail = await upstream.text();
+    const detail = await upstream.text().catch(() => "");
     console.error("gemini upstream error", upstream.status, detail.slice(0, 500));
-    reportToSentry("upstream_error", { status: upstream.status, stream: false, detail: detail.slice(0, 300) });
-    return json({ error: "upstream_error", status: upstream.status }, 502);
+    reportToSentry("upstream_error", { status: statusLabel(upstream.status), stream: false, detail: detail.slice(0, 300) });
+    return json({ error: "upstream_error", status: statusLabel(upstream.status) }, 502);
   }
 
   const result = await upstream.json();
