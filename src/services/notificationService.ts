@@ -8,7 +8,7 @@
 import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
 import Constants from 'expo-constants';
-import { Linking, Platform } from 'react-native';
+import { Alert, Linking, Platform } from 'react-native';
 import LocalStorageService, { NotificationSettings } from './localStorageService';
 import journeyService from './journeyService';
 import { buildDailyAtom } from '../data/dailyAtoms';
@@ -106,12 +106,22 @@ class NotificationService {
   }
 
   // The one "turn notifications on" action every surface uses: show iOS's
-  // prompt if it can still appear, otherwise open Dharma's page in the system
-  // Settings app (the only place a past "Don't Allow" can be undone).
+  // prompt if it can still appear, otherwise send them to the system Settings
+  // app (the only place a past "Don't Allow" can be undone). iOS shows its
+  // prompt once per install, so after a no there is no one-tap path. And
+  // iOS 18 tends to land on the Settings "Apps" list rather than Dharma's
+  // page, so say exactly what to tap before leaving.
   // Resolves true only when permission is granted right now.
   async turnOn(): Promise<boolean> {
     if ((await this.permissionState()) === 'blocked') {
-      Linking.openSettings().catch(() => {});
+      Alert.alert(
+        'Turn on notifications',
+        'Your iPhone only asks once, so this switch lives in Settings.\n\nTap Dharma (if you see a list of apps), then Notifications, then turn on Allow Notifications.',
+        [
+          { text: 'Not now', style: 'cancel' },
+          { text: 'Open Settings', onPress: () => { Linking.openSettings().catch(() => {}); } },
+        ]
+      );
       return false;
     }
     return this.ensurePermissions();
