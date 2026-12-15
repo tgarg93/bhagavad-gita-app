@@ -24,7 +24,7 @@ const S = DharmaDesignSystem.spacing;
 const R = DharmaDesignSystem.borderRadius;
 
 const PRIVACY_POLICY_URL = 'https://tgarg93.github.io/bhagavad-gita-app/privacy-policy.html';
-const SUPPORT_EMAIL = 'tushargarg93@gmail.com';
+const SUPPORT_EMAIL = 'tushar@getdharma.ai';
 
 const REMINDER_ROWS: { key: keyof NotificationSettings; label: string; sub: string }[] = [
   { key: 'dailyWisdom', label: 'Daily Chai', sub: 'One idea each morning at 8:00' },
