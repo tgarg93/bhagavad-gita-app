@@ -16,18 +16,38 @@ import { isChatLimitError, DAILY_CHAT_LIMIT } from '../services/chatQuotaService
 import chatQuotaService from '../services/chatQuotaService';
 import { KRISHNA_PERSONA, ERROR_MESSAGES, RATE_LIMITS } from '../config/geminiConfig';
 import krishnaContext, { CurrentContent } from '../services/krishnaContextService';
+import { detectCrisis, CRISIS_FALLBACK_REPLY, SUPPORT_LINK_TEXT } from '../services/crisisSupport';
 
 // Krishna's one closing line for the day. Derived into displayMessages when
 // the quota is spent — never stored, so it disappears on its own after
-// midnight and renders identically on every surface.
+// midnight and renders identically on every surface. Late at night "a night to
+// settle" reads as a brush-off to someone who can't sleep, so it softens.
 const QUOTA_BUBBLE_TEXT =
   "You've asked your five for today — a good question deserves a night to settle. I'll be here tomorrow.";
+const QUOTA_BUBBLE_TEXT_NIGHT =
+  "That was your fifth question for today. Rest if you can, and I'll be here when the day begins.";
+const isLateNight = (d: Date) => d.getHours() >= 22 || d.getHours() < 5;
+export const quotaBubbleText = (now: Date = new Date()): string =>
+  isLateNight(now) ? QUOTA_BUBBLE_TEXT_NIGHT : QUOTA_BUBBLE_TEXT;
+
+const supportCardMessage = (): GeminiMessage => ({
+  id: `support-${Date.now()}`,
+  text: '',
+  isUser: false,
+  timestamp: new Date(),
+  kind: 'support',
+});
 
 // The chat restarts only when the *identity* of what's being read changes —
 // not on every page swipe or snippet update. Module-level (not a per-instance
 // ref) because two surfaces share one thread: if the sheet seeded the chat,
 // the tab must not restart it just because its own stale ref disagrees.
 let seededContentKey = '';
+// The page snippet Krishna last saw (in the seed context block or a message
+// preface). Swiping verse to verse inside one prayer or Gita chapter doesn't
+// re-seed the thread, so a changed snippet rides along on the next send.
+let lastSeenSnippet = '';
+const MAX_PREFACE_SNIPPET = 400;
 
 const coarseContentKey = (c: CurrentContent): string => {
   if (c.type === 'none') return 'none';
@@ -60,6 +80,8 @@ export interface KrishnaChat {
   /** null until first load */
   remainingToday: number | null;
   quotaExhausted: boolean;
+  /** Appends the crisis support card (the exhausted-state link calls this). */
+  showSupport: () => void;
 }
 
 export function useKrishnaChat(opts: {
@@ -97,6 +119,7 @@ export function useKrishnaChat(opts: {
         const contextBlock = await krishnaContext.buildContextBlock();
         const current = krishnaContext.getCurrentContent();
         seededContentKey = coarseContentKey(current);
+        lastSeenSnippet = current.snippet ?? '';
         setDiscussing(current);
         geminiService.startKrishnaChat(contextBlock);
         krishnaContext.maybeRefreshSummary();
@@ -171,6 +194,17 @@ export function useKrishnaChat(opts: {
         return;
       }
 
+      // Distress always gets an answer and the support card, whatever the
+      // quota or the model does (services/crisisSupport.ts).
+      const crisis = detectCrisis(messageText);
+
+      const now = krishnaContext.getCurrentContent();
+      const snippet = now.snippet ?? '';
+      const modelPreface =
+        snippet && snippet !== lastSeenSnippet
+          ? `(They are now looking at: "${snippet.slice(0, MAX_PREFACE_SNIPPET)}")`
+          : undefined;
+
       setInputText('');
       try {
         setSession(prev => ({ ...prev, isTyping: true }));
@@ -182,10 +216,29 @@ export function useKrishnaChat(opts: {
           lastTokenRenderRef.current = now;
           setSession(geminiService.getCurrentSession());
         };
-        await geminiService.sendMessage(messageText, onToken);
+        await geminiService.sendMessage(messageText, onToken, { bypassQuota: crisis, modelPreface });
+        if (modelPreface) lastSeenSnippet = snippet;
+        if (crisis) geminiService.appendLocalMessage(supportCardMessage());
         setSession(geminiService.getCurrentSession());
         setRemainingToday(await chatQuotaService.getRemainingToday());
       } catch (error) {
+        if (crisis) {
+          // Model down, rate-limited, or safety-blocked: never the generic
+          // apology here. Krishna's authored reply, then the card.
+          console.warn('Crisis message send failed; using authored reply:', error);
+          geminiService.appendLocalMessage(
+            {
+              id: `krishna-fallback-${Date.now()}`,
+              text: CRISIS_FALLBACK_REPLY,
+              isUser: false,
+              timestamp: new Date(),
+            },
+            messageText
+          );
+          geminiService.appendLocalMessage(supportCardMessage());
+          setSession(geminiService.getCurrentSession());
+          return;
+        }
         if (isChatLimitError(error)) {
           // Blocked before any mutation (stale counter, midnight race, the
           // other surface spent the last one): give the typed text back and
@@ -214,15 +267,28 @@ export function useKrishnaChat(opts: {
 
   const fillInput = useCallback((t: string) => setInputText(t), []);
 
+  // Once the five are spent the input locks, so the support card must stay one
+  // tap away: a quiet link under the closing line that opens into the card in
+  // place. (Derived, like the closing line — nothing stored.)
+  const [supportOpen, setSupportOpen] = useState(false);
+  const showSupport = useCallback(() => setSupportOpen(true), []);
+
   const quotaExhausted = remainingToday === 0;
   const displayMessages = quotaExhausted
     ? [
         ...session.messages,
         {
           id: 'quota-msg',
-          text: QUOTA_BUBBLE_TEXT,
+          text: quotaBubbleText(),
           isUser: false,
           timestamp: new Date(),
+        } as GeminiMessage,
+        {
+          id: supportOpen ? 'quota-support-card' : 'quota-support-link',
+          text: supportOpen ? '' : SUPPORT_LINK_TEXT,
+          isUser: false,
+          timestamp: new Date(),
+          kind: supportOpen ? 'support' : 'support-link',
         } as GeminiMessage,
       ]
     : session.messages;
@@ -241,6 +307,7 @@ export function useKrishnaChat(opts: {
     discussing,
     remainingToday,
     quotaExhausted,
+    showSupport,
   };
 }
 

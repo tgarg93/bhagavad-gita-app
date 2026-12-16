@@ -11,11 +11,14 @@ import {
   Image,
   ImageStyle,
   Animated,
+  Alert,
+  Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useKeepAwake } from 'expo-keep-awake';
 import { DharmaDesignSystem } from '../constants/DharmaDesignSystem';
 import { getPrayerById, lessonCount, lessonOfVerse, PrayerVerse } from '../data/prayers';
 import LocalStorageService from '../services/localStorageService';
@@ -51,6 +54,11 @@ type ScriptEmphasis = 'roman' | 'devanagari';
 const LOOP_STEPS = [1, 3, Number.POSITIVE_INFINITY];
 const loopLabel = (n: number) => (Number.isFinite(n) ? `×${n}` : '∞');
 
+const NO_HINDI_VOICE_HELP =
+  Platform.OS === 'ios'
+    ? 'Your iPhone has no Hindi voice yet, so the Sanskrit stays silent. Open Settings → Accessibility → Spoken Content → Voices → Hindi, and download one. Then come back and press play.'
+    : 'Your phone has no Hindi voice yet, so the Sanskrit stays silent. Open Settings and search for "Text-to-speech", then install Hindi voice data for your speech engine. Then come back and press play.';
+
 const PrayerPlayerScreen: React.FC = () => {
   const navigation = useNavigation();
   const route = useRoute();
@@ -74,6 +82,22 @@ const PrayerPlayerScreen: React.FC = () => {
   const [initialIndex, setInitialIndex] = useState(0);
   const [mode, setMode] = useState<PlayerMode>('learn');
   const [script, setScript] = useState<ScriptEmphasis>('roman');
+  // Someone reciting the Chalisa off the screen at the altar shouldn't watch it
+  // dim mid-verse. Scoped to this screen; released on leave.
+  useKeepAwake();
+  // A Devanagari reader picks अ once, not every time they open a prayer.
+  useEffect(() => {
+    LocalStorageService.getPrayerScript().then(saved => {
+      if (saved) setScript(saved);
+    });
+  }, []);
+  const toggleScript = useCallback(() => {
+    setScript(s => {
+      const next: ScriptEmphasis = s === 'roman' ? 'devanagari' : 'roman';
+      LocalStorageService.setPrayerScript(next);
+      return next;
+    });
+  }, []);
   const [loopStep, setLoopStep] = useState(0);
   const [playingVerse, setPlayingVerse] = useState<number | null>(null);
   const [showKrishnaSheet, setShowKrishnaSheet] = useState(false);
@@ -132,17 +156,36 @@ const PrayerPlayerScreen: React.FC = () => {
   }, [audioService]);
 
   const speakVerse = useCallback(
-    (verseIndex: number) => {
+    async (verseIndex: number) => {
       const verse = prayer?.verses[verseIndex];
       if (!prayer || !verse) return;
       playSessionRef.current += 1;
       const session = playSessionRef.current;
+      // Verses are pure Devanagari. With no Hindi voice the utterance is
+      // skipped and "finishes" instantly — so say why there's no sound instead
+      // of looping silently (common on Android; also iOS without the voice).
+      if (!(await audioService.hasSanskritVoice())) {
+        if (session !== playSessionRef.current) return;
+        playingVerseRef.current = null;
+        setPlayingVerse(null);
+        Alert.alert('Add a Hindi voice to hear this', NO_HINDI_VOICE_HELP);
+        return;
+      }
+      if (session !== playSessionRef.current) return;
       playingVerseRef.current = verseIndex;
       setPlayingVerse(verseIndex);
       let loopsDone = 0;
       const playOnce = () => {
+        const startedAt = Date.now();
         audioService.speakSequence([{ text: verse.devanagari, type: 'sanskrit' }], () => {
           if (session !== playSessionRef.current) return; // stopped or superseded
+          // Belt and braces: an utterance that "ended" almost at once didn't
+          // play (voice vanished, engine error). Never loop on that.
+          if (Date.now() - startedAt < 300) {
+            playingVerseRef.current = null;
+            setPlayingVerse(null);
+            return;
+          }
           if (modeRef.current === 'listen') {
             const next = verseIndex + 1;
             autoAdvanceRef.current = true;
@@ -416,7 +459,7 @@ const PrayerPlayerScreen: React.FC = () => {
           </View>
         </View>
         <TouchableOpacity
-          onPress={() => setScript(s => (s === 'roman' ? 'devanagari' : 'roman'))}
+          onPress={toggleScript}
           style={styles.headerBtn}
         >
           <Text style={styles.scriptToggle}>{script === 'roman' ? 'अ' : 'Aa'}</Text>

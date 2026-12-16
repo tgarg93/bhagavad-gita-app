@@ -5,10 +5,11 @@ import { ContentCard, ContentSection, ContentCategory } from '../types/contentTy
 import { PRAYERS, lessonCount } from './prayers';
 import { getStoriesByCollection, Story } from './stories';
 import { expandedScripturesData } from './expandedScriptures';
-import { getAllFestivals } from './festivals';
+import { getAllFestivals, getNextOccurrence } from './festivals';
 import { getAllDeities } from './godsAndDeities';
 import { getCoreConceptsData, getEthicalValuesData, getSpiritualPathsData } from './philosophyAndTeachings';
 import { getYogaPathsData, getBeginnerPractices } from './yogaAndPractices';
+import { searchCards } from './search';
 
 // Convert data to unified ContentCard format
 const convertPrayersToCards = (): ContentCard[] => {
@@ -81,15 +82,22 @@ const convertScripturesToCards = (): ContentCard[] => {
 
 const convertFestivalsToCards = (): ContentCard[] => {
   try {
-    const today = new Date();
+    // Dates come from the festival's NEXT occurrence (local midnight), never the
+    // vestigial `festival.date` — that is the 2025 date, so every card used to
+    // read "Jan 14 • 700 days ago" (and `new Date('YYYY-MM-DD')` parses as UTC,
+    // a day early across the Americas).
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const DAY = 1000 * 60 * 60 * 24;
+    const ymd = (d: Date) =>
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     return getAllFestivals().map(festival => {
-      const festivalStartDate = new Date(festival.date);
-      const festivalEndDate = new Date(festivalStartDate.getTime() + ((festival.duration - 1) * 24 * 60 * 60 * 1000));
-      const daysUntilStart = Math.ceil((festivalStartDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-      const daysUntilEnd = Math.ceil((festivalEndDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+      const next = getNextOccurrence(festival);
+      const daysUntilStart = next ? Math.round((next.start.getTime() - today.getTime()) / DAY) : 0;
+      const daysUntilEnd = next ? Math.round((next.end.getTime() - today.getTime()) / DAY) : 0;
 
       // Check if festival is currently ongoing
-      const isOngoing = today >= festivalStartDate && today <= festivalEndDate;
+      const isOngoing = !!next && today >= next.start && today <= next.end;
 
       return {
         id: festival.id,
@@ -104,9 +112,9 @@ const convertFestivalsToCards = (): ContentCard[] => {
         estimatedTime: `${festival.duration} day${festival.duration > 1 ? 's' : ''}`,
         progress: 0,
         isFavorite: false,
-        isNew: isOngoing || Math.abs(daysUntilStart) <= 7, // Mark as new if ongoing or within 7 days
-        festivalDate: festival.date,
-        daysUntil: isOngoing ? daysUntilEnd : daysUntilStart, // Days until end if ongoing, otherwise days until start
+        isNew: isOngoing || (!!next && daysUntilStart <= 7), // Mark as new if ongoing or within 7 days
+        festivalDate: next ? ymd(next.start) : undefined,
+        daysUntil: next ? (isOngoing ? daysUntilEnd : daysUntilStart) : undefined, // Days until end if ongoing, otherwise days until start
         isOngoing: isOngoing
       };
     });
@@ -340,30 +348,12 @@ export const getFeaturedContent = (): ContentCard[] => {
 
 // Search functionality
 export const searchContent = (query: string, categories?: ContentCategory[]): ContentCard[] => {
-  const searchTerm = query.toLowerCase().trim();
-  if (!searchTerm) return [];
-  
   let content = getAllContent();
-  
-  // Filter by categories if provided
   if (categories && categories.length > 0) {
     content = content.filter(card => categories.includes(card.category));
   }
-  
-  // Search in title, description, tags, and sanskritName
-  return content.filter(card => {
-    const titleMatch = card.title.toLowerCase().includes(searchTerm);
-    const descMatch = card.description.toLowerCase().includes(searchTerm);
-    const tagMatch = card.tags.some(tag => tag.toLowerCase().includes(searchTerm));
-    const sanskritMatch = card.sanskritName?.toLowerCase().includes(searchTerm);
-    
-    return titleMatch || descMatch || tagMatch || sanskritMatch;
-  }).sort((a, b) => {
-    // Prioritize title matches
-    const aTitle = a.title.toLowerCase().includes(searchTerm) ? 1 : 0;
-    const bTitle = b.title.toLowerCase().includes(searchTerm) ? 1 : 0;
-    return bTitle - aTitle;
-  });
+  // Word-level, full-text matching — see src/data/search.ts
+  return searchCards(query, content);
 };
 
 // Get recommendations based on user activity

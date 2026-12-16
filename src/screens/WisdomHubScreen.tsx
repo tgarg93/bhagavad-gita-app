@@ -21,6 +21,8 @@ import { getContentSections, getFeaturedContent, searchContent } from '../data/c
 import { hasReaderContent } from '../data/readerContent';
 import { collectionForCardId } from '../data/scriptureTexts';
 import journeyService from '../services/journeyService';
+import { ALL_AUTHORED_ATOMS, DailyAtom, ATOM_TAGS } from '../data/dailyAtoms';
+import { searchAtoms } from '../data/search';
 import { ContentSection, ContentCard, ContentCategory } from '../types/contentTypes';
 
 // Map a WisdomHub card onto its journey-completion key (null = not tracked)
@@ -34,6 +36,12 @@ const journeyIdForCard = (card: ContentCard): string | null => {
   }
 };
 
+// The row of answers that opens Learn: the "Why do we…?" questions people
+// actually get asked (the authored pool leads with the ritual-etiquette
+// originals and the "always wondered" canon). The full set lives one tap away.
+const QUESTION_PREVIEW: DailyAtom[] = ALL_AUTHORED_ATOMS.filter(a => a.type === 'why').slice(0, 12);
+const QUESTION_TOTAL = ALL_AUTHORED_ATOMS.length;
+
 const { width } = Dimensions.get('window');
 const CARD_WIDTH = width * 0.75;
 const CARD_SPACING = DharmaDesignSystem.spacing.md;
@@ -44,6 +52,7 @@ const WisdomHubScreen: React.FC = () => {
   const [featuredContent, setFeaturedContent] = useState<ContentCard[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<ContentCard[]>([]);
+  const [atomResults, setAtomResults] = useState<DailyAtom[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [completionMap, setCompletionMap] = useState<Record<string, string>>({});
 
@@ -64,10 +73,12 @@ const WisdomHubScreen: React.FC = () => {
     if (searchQuery.trim()) {
       const results = searchContent(searchQuery);
       setSearchResults(results);
+      setAtomResults(searchAtoms(searchQuery));
       setIsSearching(true);
     } else {
       setIsSearching(false);
       setSearchResults([]);
+      setAtomResults([]);
     }
   }, [searchQuery]);
 
@@ -129,7 +140,9 @@ const WisdomHubScreen: React.FC = () => {
   };
 
   const formatFestivalDate =(date: string, daysUntil: number) => {
-    const festivalDate = new Date(date);
+    // Local-midnight parse: new Date('YYYY-MM-DD') is UTC, a day early in the Americas
+    const [y, m, d] = date.split('-').map(Number);
+    const festivalDate = new Date(y, m - 1, d);
     const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const formattedDate = `${monthNames[festivalDate.getMonth()]} ${festivalDate.getDate()}`;
     
@@ -278,7 +291,77 @@ const WisdomHubScreen: React.FC = () => {
     );
   };
 
+  const openQuestion = (atom?: DailyAtom, query?: string) =>
+    (navigation as any).navigate('Questions', { atomId: atom?.id, query });
+
+  const askKrishna = (prefill: string) =>
+    (navigation as any).navigate('MainTabs', { screen: 'Ask Krishna', params: { prefill } });
+
+  const renderQuestionCard = ({ item }: { item: DailyAtom }) => (
+    <TouchableOpacity style={styles.questionCard} onPress={() => openQuestion(item)} activeOpacity={0.85}>
+      <Text style={styles.questionTag}>{ATOM_TAGS[item.type]}</Text>
+      <Text style={styles.questionHook} numberOfLines={4}>{item.hook}</Text>
+    </TouchableOpacity>
+  );
+
+  const renderQuestionsSection = () => (
+    <View style={styles.section}>
+      <View style={styles.sectionHeader}>
+        <View style={styles.sectionTitleContainer}>
+          <Ionicons
+            name="help-circle-outline"
+            size={24}
+            color={DharmaDesignSystem.colors.primary.deepSaffron}
+            style={styles.sectionIcon}
+          />
+          <View style={styles.sectionTitleText}>
+            <Text style={styles.sectionTitle}>Questions people ask</Text>
+            <Text style={styles.sectionDescription}>Cited answers to what you get asked</Text>
+          </View>
+        </View>
+        <TouchableOpacity onPress={() => openQuestion()} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+          <Text style={styles.seeAll}>See all {QUESTION_TOTAL} ›</Text>
+        </TouchableOpacity>
+      </View>
+      <FlatList
+        data={QUESTION_PREVIEW}
+        renderItem={renderQuestionCard}
+        keyExtractor={a => a.id}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.cardsContainer}
+      />
+    </View>
+  );
+
+  // Answers matching the search, as a short list under the content results
+  const renderAtomResults = () =>
+    atomResults.length > 0 && (
+      <View style={styles.searchResultsContainer}>
+        <Text style={styles.searchResultsTitle}>Questions & answers ({atomResults.length})</Text>
+        {atomResults.slice(0, 5).map(atom => (
+          <TouchableOpacity key={atom.id} style={styles.answerRow} onPress={() => openQuestion(atom)}>
+            <Text style={styles.answerHook}>{atom.hook}</Text>
+            <Ionicons name="chevron-forward" size={18} color={DharmaDesignSystem.colors.neutrals.softAsh} />
+          </TouchableOpacity>
+        ))}
+        {atomResults.length > 5 && (
+          <TouchableOpacity onPress={() => openQuestion(undefined, searchQuery)}>
+            <Text style={[styles.seeAll, styles.seeAllInline]}>See all {atomResults.length} answers ›</Text>
+          </TouchableOpacity>
+        )}
+      </View>
+    );
+
+  const renderAskKrishnaFallback = () => (
+    <TouchableOpacity style={styles.askFallback} onPress={() => askKrishna(searchQuery.trim())}>
+      <Ionicons name="chatbubble-ellipses-outline" size={18} color={DharmaDesignSystem.colors.primary.peacockTeal} />
+      <Text style={styles.askFallbackText} numberOfLines={1}>Ask Krishna: “{searchQuery.trim()}” ›</Text>
+    </TouchableOpacity>
+  );
+
   const renderSearchResults = () => {
+    if (searchResults.length === 0) return null;
     return (
       <View style={styles.searchResultsContainer}>
         <Text style={styles.searchResultsTitle}>
@@ -316,17 +399,23 @@ const WisdomHubScreen: React.FC = () => {
         <View style={styles.contentSpacer} />
         {/* Search Results or Regular Content */}
         {isSearching ? (
-          searchResults.length > 0 ? (
-            renderSearchResults()
+          searchResults.length > 0 || atomResults.length > 0 ? (
+            <>
+              {renderAtomResults()}
+              {renderSearchResults()}
+              {renderAskKrishnaFallback()}
+            </>
           ) : (
             <View style={styles.noResultsContainer}>
               <Ionicons name="search" size={48} color={DharmaDesignSystem.colors.neutrals.softAsh} />
-              <Text style={styles.noResultsText}>No results found for "{searchQuery}"</Text>
-              <Text style={styles.noResultsSubtext}>Try different keywords or browse categories below</Text>
+              <Text style={styles.noResultsText}>Nothing here yet for "{searchQuery}"</Text>
+              <Text style={styles.noResultsSubtext}>Krishna can answer it, or try other words.</Text>
+              {renderAskKrishnaFallback()}
             </View>
           )
         ) : (
           <>
+            {renderQuestionsSection()}
             {/* Content Sections */}
             {sections.map(renderSection)}
           </>
@@ -514,6 +603,84 @@ const styles = StyleSheet.create({
     color: DharmaDesignSystem.colors.neutrals.charcoalBlack,
     paddingHorizontal: DharmaDesignSystem.spacing.lg,
     marginBottom: DharmaDesignSystem.spacing.md,
+  },
+  seeAll: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontWeight: '600',
+    color: DharmaDesignSystem.colors.primary.peacockTeal,
+    marginLeft: DharmaDesignSystem.spacing.sm,
+  },
+  seeAllInline: {
+    paddingHorizontal: DharmaDesignSystem.spacing.lg,
+    paddingTop: DharmaDesignSystem.spacing.xs,
+    marginLeft: 0,
+  },
+  questionCard: {
+    width: width * 0.62,
+    minHeight: 120,
+    marginRight: CARD_SPACING,
+    padding: DharmaDesignSystem.spacing.md,
+    backgroundColor: DharmaDesignSystem.colors.neutrals.white,
+    borderRadius: DharmaDesignSystem.borderRadius.large,
+    borderWidth: 1,
+    borderColor: 'rgba(230, 81, 0, 0.14)',
+    ...DharmaDesignSystem.shadows.soft,
+  },
+  questionTag: {
+    fontSize: 11,
+    lineHeight: 14,
+    fontWeight: '700',
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+    color: DharmaDesignSystem.colors.primary.deepSaffron,
+    marginBottom: DharmaDesignSystem.spacing.xs,
+  },
+  questionHook: {
+    fontSize: 17,
+    lineHeight: 24,
+    fontWeight: '600',
+    color: DharmaDesignSystem.colors.neutrals.charcoalBlack,
+  },
+  answerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: DharmaDesignSystem.spacing.sm,
+    marginHorizontal: DharmaDesignSystem.spacing.lg,
+    marginBottom: DharmaDesignSystem.spacing.sm,
+    padding: DharmaDesignSystem.spacing.md,
+    backgroundColor: DharmaDesignSystem.colors.neutrals.white,
+    borderRadius: DharmaDesignSystem.borderRadius.large,
+    borderWidth: 1,
+    borderColor: 'rgba(230, 81, 0, 0.12)',
+  },
+  answerHook: {
+    flex: 1,
+    fontSize: 16,
+    lineHeight: 22,
+    fontWeight: '600',
+    color: DharmaDesignSystem.colors.neutrals.charcoalBlack,
+  },
+  askFallback: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: DharmaDesignSystem.spacing.sm,
+    alignSelf: 'stretch',
+    justifyContent: 'center',
+    marginTop: DharmaDesignSystem.spacing.md,
+    marginHorizontal: DharmaDesignSystem.spacing.lg,
+    paddingHorizontal: DharmaDesignSystem.spacing.lg,
+    paddingVertical: DharmaDesignSystem.spacing.sm,
+    borderRadius: DharmaDesignSystem.borderRadius.round,
+    borderWidth: 1,
+    borderColor: DharmaDesignSystem.colors.primary.peacockTeal,
+  },
+  askFallbackText: {
+    fontSize: 15,
+    lineHeight: 20,
+    fontWeight: '600',
+    color: DharmaDesignSystem.colors.primary.peacockTeal,
+    flexShrink: 1,
   },
   noResultsContainer: {
     alignItems: 'center',

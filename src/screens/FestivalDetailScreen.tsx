@@ -13,6 +13,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { DharmaDesignSystem } from '../constants/DharmaDesignSystem';
 import SourcesCard from '../components/SourcesCard';
+import { atomsForFestival } from '../data/search';
 import ChapterReflection from '../components/ChapterReflection';
 import deviceCalendarService from '../services/deviceCalendarService';
 import {
@@ -77,6 +78,9 @@ const FestivalDetailScreen: React.FC = () => {
     if (daysUntil === 1) return 'Tomorrow';
     return `In ${daysUntil} days`;
   };
+
+  // The cited Daily Chai answers that touch this festival or its god
+  const festivalQuestions = atomsForFestival(festival.id, festival.name);
 
   const renderSection = (title: string, children: React.ReactNode) => (
     <View style={styles.section}>
@@ -302,6 +306,22 @@ const FestivalDetailScreen: React.FC = () => {
               </View>
             ))}
 
+          {festivalQuestions.length > 0 &&
+            renderSection(`Questions about ${festival.name}`, (
+              <View>
+                {festivalQuestions.map(atom => (
+                  <TouchableOpacity
+                    key={atom.id}
+                    style={styles.questionRow}
+                    onPress={() => (navigation as any).navigate('Questions', { atomId: atom.id })}
+                  >
+                    <Text style={styles.questionHook}>{atom.hook}</Text>
+                    <Ionicons name="chevron-forward" size={18} color={colors.neutrals.softAsh} />
+                  </TouchableOpacity>
+                ))}
+              </View>
+            ))}
+
           {festival.familyActivities?.length > 0 &&
             renderSection('With Family', (
               <View>
@@ -309,6 +329,19 @@ const FestivalDetailScreen: React.FC = () => {
                   <View key={activity.id} style={styles.card}>
                     <Text style={styles.ritualName}>{activity.title}</Text>
                     <Text style={styles.bodyText}>{activity.description}</Text>
+                    {/* The steps were always in the data; the card used to drop them,
+                        so "Kite Making Workshop" was a title with no way to do it. */}
+                    {activity.materials?.length > 0 && (
+                      <Text style={styles.ritualMaterials}>
+                        You'll need: {activity.materials.join(', ')}
+                      </Text>
+                    )}
+                    {activity.instructions?.map((step, i) => (
+                      <View key={i} style={styles.bulletRow}>
+                        <Text style={styles.stepNumber}>{i + 1}.</Text>
+                        <Text style={styles.bulletText}>{step}</Text>
+                      </View>
+                    ))}
                     <Text style={styles.activityMeta}>
                       {activity.ageGroup.replace(/_/g, ' ')} · {activity.duration}
                     </Text>
@@ -568,6 +601,21 @@ const styles = StyleSheet.create({
     color: colors.primary.peacockTeal,
     textAlign: 'center',
     marginTop: spacing.xs,
+  },
+  questionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingVertical: spacing.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.neutrals.gentleMist,
+  },
+  questionHook: {
+    flex: 1,
+    fontSize: 16,
+    lineHeight: 22,
+    fontWeight: '600',
+    color: colors.neutrals.charcoalBlack,
   },
   activityMeta: {
     ...typography.sizes.caption,

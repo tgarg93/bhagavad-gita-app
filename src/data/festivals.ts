@@ -230,8 +230,8 @@ export const festivalData: Festival[] = [
     dateType: 'solar',
     type: 'harvest',
     significance: 'Marks the sun\'s transition into Capricorn, beginning of longer days and the harvest season',
-    description: 'A joyous harvest festival celebrating the sun god Surya and marking the end of winter solstice',
-    fullStory: 'Makar Sankranti is one of the few Hindu festivals that follows the solar calendar, making it fall on the same date every year. This sacred day marks the sun\'s northward journey (Uttarayana) and entry into the zodiac sign of Capricorn (Makar). According to Hindu astronomy, this transition is highly auspicious as it signifies the beginning of the gods\' day and the gradual lengthening of daylight hours. The festival celebrates the triumph of light over darkness, both literally and metaphorically, representing spiritual awakening and the soul\'s journey towards enlightenment.',
+    description: 'A joyous harvest festival celebrating the sun god Surya and marking the sun\'s turn north after the winter solstice',
+    fullStory: 'Makar Sankranti is one of the few Hindu festivals that follows the solar calendar, so it falls on nearly the same date every year (January 14 or 15). This sacred day marks the sun\'s northward journey (Uttarayana) and entry into the zodiac sign of Capricorn (Makar). According to Hindu astronomy, this transition is highly auspicious as it signifies the beginning of the gods\' day and the gradual lengthening of daylight hours. The festival celebrates the triumph of light over darkness, both literally and metaphorically, representing spiritual awakening and the soul\'s journey towards enlightenment.',
     sections: [
       {
         id: 'sankranti-sun-turns',
@@ -1616,7 +1616,7 @@ export const festivalData: Festival[] = [
     traditions: [
       'Reading Ramayana',
       'Ram Katha recitation',
-      'Processions with Ram idols',
+      'Processions with murtis of Rama',
       'Visiting Ram temples',
       'Charitable activities'
     ],
@@ -3036,7 +3036,7 @@ export const festivalData: Festival[] = [
     significance: 'Birth celebration of Lord Ganesha',
     description: 'Festival celebrating Lord Ganesha, the remover of obstacles',
     traditions: [
-      'Installing Ganesha idols',
+      'Installing Ganesha murtis',
       'Daily prayers for 11 days',
       'Modak offerings',
       'Cultural programs',
@@ -3132,7 +3132,7 @@ export const festivalData: Festival[] = [
         commonMistakes: ['Treating visarjan as disposal rather than farewell — the send-off deserves as much love as the welcome']
       }
     ],
-    fullStory: 'Ganesh Chaturthi celebrates the birth of Lord Ganesha, the beloved elephant-headed deity who removes obstacles and grants wisdom. This festival involves bringing beautifully crafted Ganesha idols into homes and communities, worshiping them for 1-11 days, and then ceremonially immersing them in water bodies. The festival combines devotion, artistry, community spirit, and environmental consciousness.',
+    fullStory: 'Ganesh Chaturthi celebrates the birth of Lord Ganesha, the beloved elephant-headed deity who removes obstacles and grants wisdom. This festival involves bringing beautifully crafted Ganesha murtis (sacred images) into homes and communities, worshiping them for 1-11 days, and then ceremonially immersing them in water bodies. The festival combines devotion, artistry, community spirit, and environmental consciousness.',
     kicker:
       'Most festivals visit a god. This one brings him home as a guest, feeds him for days, and then teaches you to let him go.',
     learnItems: [
@@ -3290,7 +3290,7 @@ export const festivalData: Festival[] = [
     ],
     regionalVariations: [],
     modernAdaptations: [
-      'Eco-friendly clay idols',
+      'Eco-friendly clay murtis',
       'Water-soluble paints',
       'Community environmental initiatives'
     ],
@@ -3779,9 +3779,9 @@ export const festivalData: Festival[] = [
       {
         region: 'West Bengal',
         localName: 'Durga Puja',
-        uniqueTraditions: ['Magnificent clay idols in pandals', 'Cultural programs and performances', 'Sindoor Khela on final day'],
+        uniqueTraditions: ['Magnificent clay murtis in pandals', 'Cultural programs and performances', 'Sindoor Khela on final day'],
         specialFoods: ['Bhog prasad', 'Fish curry', 'Bengali sweets', 'Khichuri'],
-        localCustoms: 'Focus on artistic idol creation, cultural celebrations, and community bonding'
+        localCustoms: 'Focus on artistic murti-making, cultural celebrations, and community bonding'
       },
       {
         region: 'North India',
@@ -4942,7 +4942,7 @@ export const festivalData: Festival[] = [
         name: 'Lakshmi Puja (Wealth Worship)',
         description: 'Main ritual of Diwali invoking Goddess Lakshmi for prosperity',
         timeOfDay: 'evening',
-        materials: ['Lakshmi idol/image', 'Gold coins', 'Red cloth', 'Lotus flowers', 'Ghee diyas', 'Incense', 'Sweets'],
+        materials: ['Lakshmi murti or picture', 'Gold coins', 'Red cloth', 'Lotus flowers', 'Ghee diyas', 'Incense', 'Sweets'],
         steps: [
           {
             stepNumber: 1,
@@ -4952,14 +4952,14 @@ export const festivalData: Festival[] = [
           },
           {
             stepNumber: 2,
-            instruction: 'Place Lakshmi idol on red cloth with gold coins',
+            instruction: 'Place the Lakshmi murti or picture on red cloth with gold coins',
             explanation: 'Red symbolizes prosperity, gold represents wealth',
-            tips: ['Face the idol towards the entrance', 'Arrange coins in a pattern']
+            tips: ['Face the murti towards the entrance', 'Arrange coins in a pattern']
           },
           {
             stepNumber: 3,
             instruction: 'Light ghee diyas and offer lotus flowers',
-            explanation: 'Light attracts positive energy, lotus is Lakshmi\'s favorite',
+            explanation: 'The lamps light the way for Lakshmi to enter the home, and the lotus is her seat in tradition',
             tips: ['Use pure ghee for best results', 'Arrange diyas in odd numbers']
           },
           {
@@ -5348,7 +5348,7 @@ export const festivalData: Festival[] = [
         id: 'chhath-ghat',
         title: 'The Festival With Nothing in Between',
         subtitle: 'A River Ghat at Dusk',
-        storyText: 'Picture a festival with no priest, no idol, and no temple. What is left?\n\nEverything, it turns out. At dusk on Kartika\'s sixth day, the riverbanks of Bihar fill with thousands of families. Women in turmeric-yellow saris walk into the water until it reaches their waists. In their raised hands are winnowing baskets of fruit and homemade sweets. Facing them: the setting sun. Nothing stands between the worshipper and the worshipped, and that is the design.\n\nThis is **Chhath**, from the word for sixth. It honors **Surya**, the sun, the one deity in the Hindu world no one has ever needed a murti to see, together with **Chhathi Maiya**, the mother goddess of the sixth day, protector of children. Most vratis, the fasting worshippers, are mothers, and the blessing most asked is not for themselves. It is for their children\'s lives and health.\n\nThe sun is the oldest god in the tradition\'s book. The Rig Veda, its most ancient text, sings to him again and again. Chhath\'s form is folk and regional; its object is as old as the scriptures get.',
+        storyText: 'Picture a festival with no priest, no murti, and no temple. What is left?\n\nEverything, it turns out. At dusk on Kartika\'s sixth day, the riverbanks of Bihar fill with thousands of families. Women in turmeric-yellow saris walk into the water until it reaches their waists. In their raised hands are winnowing baskets of fruit and homemade sweets. Facing them: the setting sun. Nothing stands between the worshipper and the worshipped, and that is the design.\n\nThis is **Chhath**, from the word for sixth. It honors **Surya**, the sun, the one deity in the Hindu world no one has ever needed a murti to see, together with **Chhathi Maiya**, the mother goddess of the sixth day, protector of children. Most vratis, the fasting worshippers, are mothers, and the blessing most asked is not for themselves. It is for their children\'s lives and health.\n\nThe sun is the oldest god in the tradition\'s book. The Rig Veda, its most ancient text, sings to him again and again. Chhath\'s form is folk and regional; its object is as old as the scriptures get.',
         citation: 'Rig Veda 1.50 (to Surya, tr. Griffith); the festival\'s form — regional tradition of Bihar and Mithila, labeled as such.',
         checks: [
           {
@@ -5475,7 +5475,7 @@ export const festivalData: Festival[] = [
         learningObjective: 'Chhath\'s signature teaching in one exercise: gratitude faces what is leaving as well as what is arriving'
       }
     ],
-    culturalImpact: 'Chhath demonstrates that grandeur needs no apparatus: a festival with no priests, no idols, and no temples that nonetheless moves millions, cleans rivers, levels social rank in cold water, and calls a diaspora home every Kartika.',
+    culturalImpact: 'Chhath demonstrates that grandeur needs no apparatus: a festival with no priests, no murtis, and no temples that nonetheless moves millions, cleans rivers, levels social rank in cold water, and calls a diaspora home every Kartika.',
     relatedFestivals: ['diwali-2025', 'makar-sankranti-2025'],
     heroImageUrl: require('../../assets/images/covers/generic-cover.jpg'), // TODO cover shopping list: chhath-puja-cover.png
   }

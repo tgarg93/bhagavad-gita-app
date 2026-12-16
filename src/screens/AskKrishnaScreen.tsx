@@ -13,17 +13,17 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused, useRoute, useNavigation } from '@react-navigation/native';
 import { DharmaColors } from '../constants/colors';
 import { DharmaDesignSystem } from '../constants/DharmaDesignSystem';
 import DharmaHeader from '../components/ui/DharmaHeader';
 import DharmaHeaderAction from '../components/ui/DharmaHeaderAction';
-import { Bubble } from '../components/ChapterReflection';
 import { geminiService, GeminiMessage } from '../services/geminiService';
 import { RATE_LIMITS, ERROR_MESSAGES } from '../config/geminiConfig';
 import { getDailyAtom } from '../data/dailyAtoms';
 import { useKrishnaChat, buildSuggestedChips, DAILY_CHAT_LIMIT } from '../hooks/useKrishnaChat';
 import { capture } from '../services/telemetryService';
+import KrishnaChatMessage from '../components/KrishnaChatMessage';
 import AiDisclaimer from '../components/AiDisclaimer';
 
 const AskKrishnaScreen: React.FC = () => {
@@ -48,6 +48,20 @@ const AskKrishnaScreen: React.FC = () => {
   useEffect(() => {
     if (isFocused) capture('ask_krishna_opened', { source: 'tab' });
   }, [isFocused]);
+
+  // A question handed over from elsewhere (the Questions screen's "Ask Krishna
+  // about this", a search with no answer) fills the input — never auto-sends,
+  // same as the chips, so it can't spend a question without a tap.
+  const route = useRoute();
+  const navigation = useNavigation();
+  const prefill = (route.params as { prefill?: string } | undefined)?.prefill;
+  useEffect(() => {
+    if (prefill) {
+      chat.fillInput(prefill);
+      (navigation as any).setParams({ prefill: undefined });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefill]);
 
   // Follow both new messages AND the last bubble growing as a reply streams in.
   const lastMessageLength =
@@ -83,7 +97,7 @@ const AskKrishnaScreen: React.FC = () => {
   // Same bubbles as the reflection conversations — avatar beside the bubble
   const renderMessage = (message: GeminiMessage) => (
     <View key={message.id} style={styles.messageSpacing}>
-      <Bubble role={message.isUser ? 'user' : 'krishna'} text={message.text} rich />
+      <KrishnaChatMessage message={message} onShowSupport={chat.showSupport} />
     </View>
   );
 

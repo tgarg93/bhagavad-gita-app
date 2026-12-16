@@ -101,9 +101,17 @@ export interface NotificationSettings {
   dailyWisdom: boolean;
   journeyNudge: boolean;
   festivals: boolean;
-  streak: boolean;
+  streak: boolean; // vestigial: the streak push was cut (Dec 2026); kept so stored settings parse
   permissionAsked?: boolean;
+  /** Daily Chai delivery hour, 0–23 local (default 8). Morning puja people want 6; night readers 20. */
+  chaiHour?: number;
 }
+
+export const DEFAULT_CHAI_HOUR = 8;
+
+/** "6 am", "8 pm", "noon" — for every surface that promises the chai time. */
+export const formatChaiHour = (h: number = DEFAULT_CHAI_HOUR): string =>
+  h === 12 ? 'noon' : h === 0 ? 'midnight' : `${h % 12} ${h < 12 ? 'am' : 'pm'}`;
 
 export const DEFAULT_NOTIFICATION_SETTINGS: NotificationSettings = {
   dailyWisdom: true,
@@ -243,6 +251,8 @@ class LocalStorageService {
     PRAYER_RECITATIONS: 'prayer_recitations',
     FOUNDATIONS_PROGRESS: 'foundations_progress',
     PUSH_REGISTRATION: 'push_registration',
+    // Device-local (not synced): which script the prayer player leads with.
+    PRAYER_SCRIPT: 'prayer_script_emphasis',
   };
 
   private static readonly TOTAL_GITA_VERSES = 700;
@@ -632,6 +642,23 @@ class LocalStorageService {
     } catch (error) {
       console.error('Error saving notification settings:', error);
     }
+  }
+
+  // ——— Prayer player script (Aa / अ), remembered across sessions ———
+
+  static async getPrayerScript(): Promise<'roman' | 'devanagari' | null> {
+    try {
+      const v = await AsyncStorage.getItem(this.KEYS.PRAYER_SCRIPT);
+      return v === 'roman' || v === 'devanagari' ? v : null;
+    } catch {
+      return null;
+    }
+  }
+
+  static async setPrayerScript(script: 'roman' | 'devanagari') {
+    try {
+      await AsyncStorage.setItem(this.KEYS.PRAYER_SCRIPT, script);
+    } catch {}
   }
 
   // ——— Push registration (Expo token, synced to the server) ———

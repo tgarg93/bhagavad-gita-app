@@ -659,6 +659,10 @@ const ContentReaderScreen: React.FC = () => {
       // "Card 5 of 26").
       const ordinal = cardOrdinals.get(activePage.sectionIndex);
       if (ordinal != null) return { sub: `Card ${ordinal} of ${cardCount}`, progress };
+      // A card-based reader's supporting (non-takeaway) sections are not
+      // "parts": counting them as "Part 1 of 6" collided with the cover's
+      // "Foundations · Part 1 of 8". They carry the reader's own label instead.
+      if (cardCount > 0) return { sub: content.readerLabel, progress };
       return { sub: `Part ${activePage.sectionIndex + 1} of ${partCount}`, progress };
     }
     if (activePage.kind === 'check') return { sub: 'Check yourself', progress };

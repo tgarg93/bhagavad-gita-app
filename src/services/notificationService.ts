@@ -9,8 +9,9 @@ import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
 import Constants from 'expo-constants';
 import { Alert, Linking, Platform } from 'react-native';
-import LocalStorageService, { NotificationSettings } from './localStorageService';
+import LocalStorageService, { NotificationSettings, DEFAULT_CHAI_HOUR } from './localStorageService';
 import journeyService from './journeyService';
+import { getProgression } from './progressionService';
 import { buildDailyAtom } from '../data/dailyAtoms';
 import { dailyPickService } from './dailyPickService';
 import { getUpcomingFestivals, getNextOccurrence } from '../data/festivals';
@@ -116,7 +117,9 @@ class NotificationService {
     if ((await this.permissionState()) === 'blocked') {
       Alert.alert(
         'Turn on notifications',
-        'Your iPhone only asks once, so this switch lives in Settings.\n\nTap Dharma (if you see a list of apps), then Notifications, then turn on Allow Notifications.',
+        Platform.OS === 'ios'
+          ? 'Your iPhone only asks once, so this switch lives in Settings.\n\nTap Dharma (if you see a list of apps), then Notifications, then turn on Allow Notifications.'
+          : 'Notifications for Dharma are turned off in your phone\'s settings.\n\nOpen Settings, tap Notifications, then turn on Show notifications.',
         [
           { text: 'Not now', style: 'cancel' },
           { text: 'Open Settings', onPress: () => { Linking.openSettings().catch(() => {}); } },
@@ -191,9 +194,10 @@ class NotificationService {
       //    pure given a snapshot), and each day agrees with the Home card.
       if (settings.dailyWisdom) {
         const snapshot = await dailyPickService.buildSnapshot();
+        const hour = settings.chaiHour ?? DEFAULT_CHAI_HOUR; // user-chosen in Settings
         for (let day = 0; day < 28; day++) {
-          const fireDate = at(daysFromNow(day), 8, 0);
-          if (fireDate.getTime() <= Date.now()) continue; // today 8am already past
+          const fireDate = at(daysFromNow(day), hour, 0);
+          if (fireDate.getTime() <= Date.now()) continue; // today's slot already past
           const atom = buildDailyAtom(fireDate, snapshot);
           requests.push({
             content: {
@@ -213,15 +217,31 @@ class NotificationService {
         }
       }
 
-      // 2) Evening journey nudge — only fires after ≥1 day of absence
+      // 2) Evening journey nudge — only fires after ≥1 day of absence.
+      // Status, not pressure: it says where the reader is (mid-item → "pick up
+      // where you left off") and who they are becoming (the next level's name),
+      // never a streak count. The old 21:00 "🔥 N-day streak on the line" push
+      // was cut (Dec 2026): it contradicted "status over streaks" and stacked a
+      // third notification onto day 2 for a one-session user.
       if (settings.journeyNudge) {
         const next = await journeyService.getNextUnfinished();
         if (next) {
+          const midItem = (await LocalStorageService.getReaderPosition(next.id)) > 0;
+          let toward = '';
+          try {
+            const { nextLevel } = await getProgression();
+            if (nextLevel) toward = ` Every step brings you closer to ${nextLevel.sanskrit}, ${nextLevel.english}.`;
+          } catch {
+            // progression unavailable — the nudge still stands on its own
+          }
+          const body = midItem
+            ? `Pick up where you left off in ${next.title}.${toward}`
+            : `Next step: ${next.title}. A few quiet minutes is all it takes.${toward}`;
           for (const day of [1, 3, 7, 14, 21, 28]) {
             requests.push({
               content: {
                 title: 'Your path awaits 🛕',
-                body: `Next step: ${next.title}. A few quiet minutes is all it takes.`,
+                body,
                 data: { url: 'journey' },
               },
               trigger: {
@@ -260,24 +280,6 @@ class NotificationService {
               trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: morningOf },
             });
           }
-        }
-      }
-
-      // 4) Streak protection — tomorrow 21:00 (today's open already counted)
-      if (settings.streak) {
-        const { streak } = await journeyService.getStreak();
-        if (streak >= 1) {
-          requests.push({
-            content: {
-              title: `🔥 ${streak}-day streak on the line`,
-              body: 'One small step tonight keeps your journey unbroken.',
-              data: { url: 'journey' },
-            },
-            trigger: {
-              type: Notifications.SchedulableTriggerInputTypes.DATE,
-              date: at(daysFromNow(1), 21, 0),
-            },
-          });
         }
       }
 

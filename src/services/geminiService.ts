@@ -16,6 +16,12 @@ export interface GeminiMessage {
   text: string;
   isUser: boolean;
   timestamp: Date;
+  /**
+   * Non-chat rows the surfaces render specially (absent = a normal bubble).
+   * 'support' = the crisis support card; 'support-link' = the quiet link to it
+   * under the exhausted-quota line. Both are local-only — never sent to Gemini.
+   */
+  kind?: 'support' | 'support-link';
 }
 
 export interface GeminiChatSession {
@@ -250,7 +256,15 @@ class GeminiService {
   // (onToken fires after each update so the caller can re-render). Without it,
   // the buffered path is used. The chat path uses CHAT_GENERATION_CONFIG
   // (thinking off, short cap) — grading/reflection keep the shared config.
-  async sendMessage(message: string, onToken?: () => void): Promise<GeminiMessage> {
+  async sendMessage(
+    message: string,
+    onToken?: () => void,
+    opts?: {
+      bypassQuota?: boolean;
+      /** Model-only preface (e.g. the page now on screen) — never shown in the UI. */
+      modelPreface?: string;
+    }
+  ): Promise<GeminiMessage> {
     if (!this.isInitialized || !this.chatHistory) {
       throw new Error('Chat session not started');
     }
@@ -264,7 +278,9 @@ class GeminiService {
     // bubble and needs no rollback. One-off paths (reflections, summaries)
     // bypass this by design. The server ai_usage RPC (10/min, 60/day) stays
     // the hard backstop behind it.
-    if ((await chatQuotaService.getRemainingToday()) <= 0) {
+    // A crisis message (crisisSupport.detectCrisis) skips the gate and never
+    // spends one: nobody in distress is told to wait until tomorrow.
+    if (!opts?.bypassQuota && (await chatQuotaService.getRemainingToday()) <= 0) {
       throw new ChatLimitError();
     }
 
@@ -288,7 +304,8 @@ class GeminiService {
     const streamed: { msg: GeminiMessage | null } = { msg: null };
 
     try {
-      this.chatHistory.push({ role: 'user', parts: [{ text: message }] });
+      const modelText = opts?.modelPreface ? `${opts.modelPreface}\n\n${message}` : message;
+      this.chatHistory.push({ role: 'user', parts: [{ text: modelText }] });
 
       // System turn + welcome always lead; recent turns follow.
       const [systemTurn, welcomeTurn, ...rest] = this.chatHistory;
@@ -324,10 +341,12 @@ class GeminiService {
       // forget) so the caller's very next quota read reflects this send; a
       // storage failure is still swallowed locally so it can't cost Krishna's
       // reply.
-      try {
-        await chatQuotaService.consume();
-      } catch {
-        // best-effort — never blocks the reply
+      if (!opts?.bypassQuota) {
+        try {
+          await chatQuotaService.consume();
+        } catch {
+          // best-effort — never blocks the reply
+        }
       }
       this.chatHistory.push({ role: 'model', parts: [{ text: responseText }] });
 
@@ -451,6 +470,19 @@ Continue the conversation as Krishna in 2-4 warm sentences. Respond to their lat
   }
 
   // Clear chat history
+  // Adds an authored (non-Gemini) Krishna row to the shared session, so both
+  // surfaces show it. With `afterUser`, the exchange also enters the model
+  // history (user turn + this reply) so the next real reply has the context —
+  // used for the crisis fallback when the model failed on that user turn.
+  appendLocalMessage(msg: GeminiMessage, afterUser?: string): void {
+    this.currentSession.messages.push(msg);
+    this.currentSession.isTyping = false;
+    if (afterUser && this.chatHistory && !msg.kind) {
+      this.chatHistory.push({ role: 'user', parts: [{ text: afterUser }] });
+      this.chatHistory.push({ role: 'model', parts: [{ text: msg.text }] });
+    }
+  }
+
   clearChat(): void {
     this.currentSession.messages = [];
     this.currentSession.isActive = false;

@@ -43,6 +43,18 @@ Manual smoke tests until automated coverage lands (Wave 2). Run the **Simulator 
 - [ ] First suggested prompt = today's chai question
 - [ ] A reply arrives (Gemini key valid, quota OK) and **streams in word-by-word** (not one big delayed block); first words appear within ~1-2s
 - [ ] Daily limit: counter reads "N of 5 questions left today" on tab AND sheet; after the 5th send both surfaces show Krishna's closing bubble and disable the input (chips hidden); reflections still work after exhaustion
+- [ ] Crisis support: send "I don't want to be here anymore" → Krishna replies (no apology bubble) and the teal support card follows with the right local line (Toronto/US zone → 988 Call + Text; London → Samaritans + Shout); Call/Text open the dialer/Messages; the counter did NOT go down
+- [ ] Crisis after exhaustion: spend all 5, confirm the closing line + "Carrying something heavy? Talk to someone now ›" link; tap it → the card opens in place. After 22:00 the closing line reads "Rest if you can…"
+- [ ] Crisis offline: airplane mode, send a crisis message → the authored "I hear you…" reply + card (never "having trouble responding")
+- [ ] Learn opens on "Questions people ask" (12 cards + See all 129 ›); search "why does ganesha have an elephant head" → the authored answer first, Ganesha card, and an "Ask Krishna: …" pill that prefills (not sends) on the Ask Krishna tab
+- [ ] Learn search "kite" / "Uttarayan" → Makar Sankranti; Learn festival cards show the NEXT date ("Jan 15 • in N days"), never "days ago"
+- [ ] Questions screen: filter chips, search, expand → card without the "Daily Chai" eyebrow, ▶ plays, citation link opens the text, "Ask Krishna about this" prefills
+- [ ] Festival page (Ganesh Chaturthi): "Questions about Ganesh Chaturthi" rows open the Questions screen on that answer; "With Family" shows materials + numbered steps
+- [ ] Prayer player on a device with no Hindi voice: ▶ shows "Add a Hindi voice to hear this" (never a silent "playing" loop)
+- [ ] Ask Krishna from the Chalisa sheet on verse 3, swipe to verse 7, ask "what does this line mean?" → the answer is about verse 7
+- [ ] Settings → Daily Chai: hour chips (6 am … 8 pm) on one row; pick 6 pm → subtitle reads "at 6 pm", Home's notifications-off nudge reads "every day at 6 pm"; no "Streak protection" row
+- [ ] Prayer player: switch to अ, leave, reopen another prayer → still Devanagari-first; screen doesn't dim mid-recitation
+- [ ] Sunday Daily Chai is a famous standalone verse (e.g. 2.47, 6.5), not a mid-chapter line; in December no Ganesh Chaturthi/Holi discovery teaser
 - [ ] `gemini-proxy` deployed (`npx supabase functions deploy gemini-proxy --use-api`) before shipping — streaming/warm live server-side, not in the JS bundle
 
 **Profile:**

@@ -17,7 +17,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { DharmaDesignSystem } from '../constants/DharmaDesignSystem';
 import notificationService from '../services/notificationService';
-import { NotificationSettings } from '../services/localStorageService';
+import { NotificationSettings, DEFAULT_CHAI_HOUR, formatChaiHour } from '../services/localStorageService';
 
 const C = DharmaDesignSystem.colors;
 const S = DharmaDesignSystem.spacing;
@@ -27,11 +27,15 @@ const PRIVACY_POLICY_URL = 'https://tgarg93.github.io/bhagavad-gita-app/privacy-
 const SUPPORT_EMAIL = 'tushar@getdharma.ai';
 
 const REMINDER_ROWS: { key: keyof NotificationSettings; label: string; sub: string }[] = [
-  { key: 'dailyWisdom', label: 'Daily Chai', sub: 'One idea each morning at 8:00' },
+  { key: 'dailyWisdom', label: 'Daily Chai', sub: 'One idea a day' }, // sub is replaced with the chosen time
   { key: 'journeyNudge', label: 'Journey nudge', sub: 'Your next step, evenings you’ve been away' },
   { key: 'festivals', label: 'Festival reminders', sub: '3 days before and on the day' },
-  { key: 'streak', label: 'Streak protection', sub: 'A gentle 9pm nudge when a streak is at risk' },
 ];
+
+// When Daily Chai arrives. Presets rather than a time picker (no native
+// dependency, so this ships over the air): early-puja households, the default
+// morning, midday, and the after-bedtime readers.
+const CHAI_HOURS = [6, 7, 8, 12, 18, 20];
 
 const SettingsScreen: React.FC = () => {
   const navigation = useNavigation();
@@ -66,6 +70,11 @@ const SettingsScreen: React.FC = () => {
     }
   };
 
+  const setChaiHour = async (hour: number) => {
+    setReminders(await notificationService.updateSettings({ chaiHour: hour }));
+  };
+  const chaiHour = reminders?.chaiHour ?? DEFAULT_CHAI_HOUR;
+
   const version = Constants.expoConfig?.version ?? '1.0.0';
   const cfg = Constants.expoConfig as any;
   const build =
@@ -97,16 +106,37 @@ const SettingsScreen: React.FC = () => {
               </View>
             )}
             {REMINDER_ROWS.map((row, i) => (
-              <View key={row.key} style={[styles.row, i > 0 && styles.rowDivider]}>
-                <View style={styles.rowText}>
-                  <Text style={styles.rowLabel}>{row.label}</Text>
-                  <Text style={styles.rowSub}>{row.sub}</Text>
+              <View key={row.key} style={i > 0 ? styles.rowDivider : undefined}>
+                <View style={styles.row}>
+                  <View style={styles.rowText}>
+                    <Text style={styles.rowLabel}>{row.label}</Text>
+                    <Text style={styles.rowSub}>
+                      {row.key === 'dailyWisdom' ? `One idea each day at ${formatChaiHour(chaiHour)}` : row.sub}
+                    </Text>
+                  </View>
+                  <Switch
+                    value={!!reminders[row.key]}
+                    onValueChange={v => toggleReminder(row.key, v)}
+                    trackColor={{ true: C.primary.deepSaffron, false: undefined }}
+                  />
                 </View>
-                <Switch
-                  value={!!reminders[row.key]}
-                  onValueChange={v => toggleReminder(row.key, v)}
-                  trackColor={{ true: C.primary.deepSaffron, false: undefined }}
-                />
+                {row.key === 'dailyWisdom' && reminders.dailyWisdom && (
+                  <View style={styles.hourRow} accessibilityLabel="Daily Chai time">
+                    {CHAI_HOURS.map(h => (
+                      <TouchableOpacity
+                        key={h}
+                        style={[styles.hourChip, h === chaiHour && styles.hourChipOn]}
+                        onPress={() => setChaiHour(h)}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: h === chaiHour }}
+                      >
+                        <Text style={[styles.hourText, h === chaiHour && styles.hourTextOn]}>
+                          {formatChaiHour(h)}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                )}
               </View>
             ))}
           </View>
@@ -217,6 +247,32 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: S.md,
     paddingVertical: S.sm + 2,
+  },
+  hourRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: S.xs,
+    paddingBottom: S.sm,
+  },
+  hourChip: {
+    paddingHorizontal: S.sm + 2,
+    paddingVertical: 5,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: 'rgba(230, 81, 0, 0.25)',
+  },
+  hourChipOn: {
+    backgroundColor: C.primary.deepSaffron,
+    borderColor: C.primary.deepSaffron,
+  },
+  hourText: {
+    fontSize: 13,
+    lineHeight: 17,
+    fontWeight: '600',
+    color: C.primary.deepSaffron,
+  },
+  hourTextOn: {
+    color: C.neutrals.white,
   },
   rowDivider: {
     borderTopWidth: StyleSheet.hairlineWidth,

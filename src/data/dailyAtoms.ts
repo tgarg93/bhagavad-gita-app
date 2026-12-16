@@ -6,9 +6,9 @@
 // Citation standard matches the rest of the app: every claim traces to a
 // named text (famous, publicly verifiable loci only); practices without a
 // scriptural source say so and cite the tradition honestly.
-import { getFestivalLensFor } from './festivals';
+import { getFestivalLensFor, festivalData, parseLocalDate } from './festivals';
 import { hasReaderContent } from './readerContent';
-import { getDailyVerse } from './dailyVerse';
+import { getSundayVerse } from './dailyVerse';
 
 export type AtomType =
   | 'why'
@@ -1382,10 +1382,10 @@ const WEEKDAY_TYPE: Exclude<AtomType, 'festival' | 'discovery'>[] = [
 const localDayNumber = (date: Date): number =>
   Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
 
-// The verse-day atom is synthesized from the daily verse rather than authored:
-// the verse rotation already covers all 701 verses deterministically.
+// The verse-day atom is synthesized from a curated pool of famous,
+// self-contained Gita verses (getSundayVerse) rather than authored per day.
 const verseAtomFor = (date: Date): DailyAtom => {
-  const v = getDailyVerse(date);
+  const v = getSundayVerse(date);
   return {
     id: `verse:${v.chapter}:${v.verse}`,
     type: 'verse',
@@ -1475,10 +1475,32 @@ const isDiscoveryDay = (date: Date): boolean => localDayNumber(date) % 2 === 0;
 // have dropped out of a freshly rebuilt pool.
 const discoveryOrdinal = (date: Date): number => Math.floor(localDayNumber(date) / 2);
 
+// A festival teaser is only worth a morning when the festival is near: from
+// two weeks after it back to two months before. (Without this, a December
+// reader was invited to Ganesh Chaturthi and Holi — "for ten days the god is
+// welcomed home" in the wrong season reads as noise.) Non-festival refs are
+// always in season.
+const SEASON_BEFORE_DAYS = 60;
+const SEASON_AFTER_DAYS = 14;
+const inSeason = (ref: string, date: Date): boolean => {
+  if (!ref.startsWith('festival:')) return true;
+  const festival = festivalData.find(f => `festival:${f.id}` === ref);
+  if (!festival) return true;
+  const day = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+  return festival.occurrences.some(start => {
+    const days = Math.round((parseLocalDate(start).getTime() - day) / 86400000);
+    return days <= SEASON_BEFORE_DAYS && days >= -SEASON_AFTER_DAYS;
+  });
+};
+
 const discoveryAtomFor = (date: Date, snapshot: DailyPickSnapshot): DailyAtom | null => {
   const pool = snapshot.discoveryPool;
   if (pool.length === 0) return null;
-  const cand = pool[discoveryOrdinal(date) % pool.length];
+  // Filter for the date, then index: still deterministic per date (Home and the
+  // pre-baked notifications agree), and no neighbour gets a skipped slot twice.
+  const eligible = pool.filter(c => inSeason(c.ref, date));
+  if (eligible.length === 0) return null;
+  const cand = eligible[discoveryOrdinal(date) % eligible.length];
   return {
     id: `discovery:${cand.ref}`,
     type: 'discovery',

@@ -25,7 +25,7 @@ import { getTodaysFestivals, getUpcomingFestivals, getNextOccurrence, getDaysUnt
 import journeyService from '../services/journeyService';
 import { foundationsService } from '../services/foundationsService';
 import { getProgression, Progression } from '../services/progressionService';
-import LocalStorageService from '../services/localStorageService';
+import LocalStorageService, { formatChaiHour } from '../services/localStorageService';
 import { capture } from '../services/telemetryService';
 import { AudioNarrationService } from '../services/audioNarrationService';
 import notificationService from '../services/notificationService';
@@ -73,12 +73,14 @@ const HomeScreen: React.FC = () => {
   // off (and they still want the chai), say so under the card with a one-tap
   // fix. Rechecked on focus and on return from the iOS Settings app.
   const [chaiNotifOff, setChaiNotifOff] = useState(false);
+  const [chaiHour, setChaiHour] = useState<number | undefined>(undefined);
   const checkChaiNotif = React.useCallback(async () => {
     const [state, settings] = await Promise.all([
       notificationService.permissionState(),
       notificationService.getSettings(),
     ]);
     setChaiNotifOff(state !== 'granted' && settings.dailyWisdom);
+    setChaiHour(settings.chaiHour);
   }, []);
   useFocusEffect(React.useCallback(() => { checkChaiNotif(); }, [checkChaiNotif]));
   useEffect(() => {
@@ -256,10 +258,10 @@ const HomeScreen: React.FC = () => {
               onPress={turnOnChai}
               activeOpacity={0.8}
               accessibilityRole="button"
-              accessibilityLabel="Turn on notifications to get Daily Chai every morning at 8"
+              accessibilityLabel={`Turn on notifications to get Daily Chai every day at ${formatChaiHour(chaiHour)}`}
             >
               <Ionicons name="notifications-outline" size={16} color={DharmaDesignSystem.colors.primary.deepSaffron} />
-              <Text style={styles.chaiNudgeText}>Get this every morning at 8</Text>
+              <Text style={styles.chaiNudgeText}>Get this every day at {formatChaiHour(chaiHour)}</Text>
               <Text style={styles.chaiNudgeLink}>Turn on</Text>
             </TouchableOpacity>
           )}

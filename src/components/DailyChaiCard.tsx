@@ -65,6 +65,9 @@ interface DailyChaiCardProps {
   // would crash it. Onboarding passes nothing, so its citation stays plain.
   onOpenSource?: () => void;
   compact?: boolean; // onboarding preview: clamped body, no actions expected
+  // Off the daily slot (the Questions screen) it isn't "today's chai" — show
+  // only the kind of answer it is.
+  standalone?: boolean;
 }
 
 const HIT_SLOP = { top: 10, bottom: 10, left: 10, right: 10 };
@@ -75,6 +78,7 @@ const DailyChaiCard: React.FC<DailyChaiCardProps> = ({
   onToggleAudio,
   onOpenSource,
   compact = false,
+  standalone = false,
 }) => {
   const accent = ACCENTS[atom.type] ?? ACCENTS.story;
   const bodyLines = compact ? 3 : undefined;
@@ -155,7 +159,7 @@ const DailyChaiCard: React.FC<DailyChaiCardProps> = ({
     <View style={[styles.card, compact && styles.cardCompact, { borderColor: accent.border }]}>
       <View style={styles.top}>
         <Text style={[styles.tag, { color: accent.text }]}>
-          ☕ DAILY CHAI · {(atom.tagOverride ?? ATOM_TAGS[atom.type]).toUpperCase()}
+          {standalone ? '' : '☕ DAILY CHAI · '}{(atom.tagOverride ?? ATOM_TAGS[atom.type]).toUpperCase()}
         </Text>
         <View style={styles.icons}>
           {onToggleAudio && isSpeakable(atom) && (

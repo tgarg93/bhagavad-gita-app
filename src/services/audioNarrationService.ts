@@ -1103,6 +1103,14 @@ export class AudioNarrationService {
   }
   private voiceCache: { [key: string]: string | undefined } = {};
 
+  // Whether a Hindi voice exists to recite Devanagari. Without one, every
+  // 'sanskrit' segment is skipped silently — callers that are nothing BUT
+  // Sanskrit (the prayer player) must check first, or a ∞ loop re-fires an
+  // instantly-finished utterance forever while showing "playing".
+  async hasSanskritVoice(): Promise<boolean> {
+    return !!(await this.getBestVoice('sanskrit'));
+  }
+
   // Voice preference: Indian voices first, higher quality first.
   // en-IN (Rishi/Isha on iOS) pronounces Indian names and Sanskrit-derived
   // terms far better than the default en-US compact voice.

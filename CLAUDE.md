@@ -38,7 +38,7 @@ Screens: paged readers are `GitaVersePlayerScreen` (Gita) and `ContentReaderScre
 - **TEMP-VERIFY discipline**: simulator verification hacks (initialRoute overrides, auto-press timers, forced state) are marked `// TEMP-VERIFY` and ALL removed before commit (`grep -rn "TEMP-VERIFY" src App.tsx` must be clean).
 - **Verified citations**: every content claim traces to a named public text; famous loci only; practices without scripture say so honestly. Per-section `citation` footnotes + item-level `sources`.
 - **Long-form content opens in the paged reader** (Gita-player pattern), never a plain scroll view.
-- **Status over streaks**: no streak counters or daily-pressure UI; progression surfaces as identity (Jigyasu→Guru levels). Streak logic exists only for the streak-protection notification.
+- **Status over streaks**: no streak counters or daily-pressure UI; progression surfaces as identity (Jigyasu→Guru levels). There is no streak notification either (cut Dec 2026); activity is recorded only for win-back dormancy.
 - **Nothing locked**: the journey suggests order, never enforces it.
 - Image styles inside `StyleSheet.create` hit union errors — define them as `const xStyle = {...} as const` outside.
 - **Runtime config must go through `app.config.js` `extra`** (read `Constants.expoConfig.extra.x` first, `process.env.EXPO_PUBLIC_x` as dev fallback). Plain `EXPO_PUBLIC_` babel inlining silently produces empty values in Xcode **release** bundles here (caught pre-upload on build 9 — the bundle shipped with Supabase/Sentry/PostHog config missing). The `extra` channel survives because `app.config.js` itself loads `dotenv/config` when EXConstants embeds the manifest. Always grep the archived `.app` for expected config before uploading.

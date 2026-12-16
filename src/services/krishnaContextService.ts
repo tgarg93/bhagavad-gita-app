@@ -93,11 +93,21 @@ class KrishnaContextService {
       );
     } else if (c.type === 'chapter' && c.chapter) {
       lines.push(`They are currently reading Bhagavad Gita Chapter ${c.chapter}${c.title ? ` (${c.title})` : ''}.`);
-    } else if ((c.type === 'festival' || c.type === 'deity' || c.type === 'concept') && c.title) {
+    } else if (c.type !== 'none' && c.type !== 'daily-chai' && c.title) {
+      // Every reader surface says what is on screen — prayers, stories,
+      // scriptures and Foundations used to set context that was silently
+      // dropped here, so "what does this line mean?" from the Chalisa reached
+      // Krishna with no line at all.
       const what =
         c.type === 'festival' ? `the festival ${c.title}` :
         c.type === 'deity' ? `${c.title}` :
-        `the concept of ${c.title}`;
+        c.type === 'concept' ? `the concept of ${c.title}` :
+        c.type === 'prayer' ? `the prayer ${c.title}` :
+        c.type === 'story' ? `the story "${c.title}"` :
+        c.type === 'scripture' ? `${c.title}` :
+        c.type === 'foundations' ? `the beginner's lesson "${c.title}"` :
+        c.type === 'capstone' ? `the review "${c.title}"` :
+        c.title;
       lines.push(
         `They are currently reading about ${what}` +
         (c.snippet ? `: "${c.snippet.slice(0, MAX_SNIPPET)}"` : '.')

@@ -26,11 +26,11 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { DharmaColors } from '../constants/colors';
 import { DharmaDesignSystem } from '../constants/DharmaDesignSystem';
-import { Bubble } from './ChapterReflection';
 import { GeminiMessage } from '../services/geminiService';
 import { RATE_LIMITS } from '../config/geminiConfig';
 import { getDailyAtom } from '../data/dailyAtoms';
 import { useKrishnaChat, buildSuggestedChips, DAILY_CHAT_LIMIT } from '../hooks/useKrishnaChat';
+import KrishnaChatMessage from './KrishnaChatMessage';
 import AiDisclaimer from './AiDisclaimer';
 
 const C = DharmaDesignSystem.colors;
@@ -65,7 +65,7 @@ const KrishnaChatSheet: React.FC<{
 
   const renderMessage = (message: GeminiMessage) => (
     <View key={message.id} style={styles.messageSpacing}>
-      <Bubble role={message.isUser ? 'user' : 'krishna'} text={message.text} rich />
+      <KrishnaChatMessage message={message} onShowSupport={chat.showSupport} />
     </View>
   );
 

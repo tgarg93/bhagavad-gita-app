@@ -27,6 +27,7 @@ import GitaVersePlayerScreen from '../screens/GitaVersePlayerScreen';
 import ContentReaderScreen from '../screens/ContentReaderScreen';
 import PrayerPlayerScreen from '../screens/PrayerPlayerScreen';
 import ScriptureContentsScreen from '../screens/ScriptureContentsScreen';
+import QuestionsScreen from '../screens/QuestionsScreen';
 import ProfileTabScreen from '../screens/ProfileTabScreen';
 import JourneyPathScreen from '../screens/JourneyPathScreen';
 import DataManagementScreen from '../screens/DataManagementScreen';
@@ -184,6 +185,7 @@ const AppNavigator = () => {
         <Stack.Screen name="ContentReader" component={ContentReaderScreen} />
         <Stack.Screen name="PrayerPlayer" component={PrayerPlayerScreen} />
         <Stack.Screen name="ScriptureContents" component={ScriptureContentsScreen} />
+        <Stack.Screen name="Questions" component={QuestionsScreen} />
         <Stack.Screen name="JourneyPath" component={JourneyPathScreen} />
         <Stack.Screen
           name="Settings"
