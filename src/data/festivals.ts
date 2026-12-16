@@ -2312,7 +2312,7 @@ export const festivalData: Festival[] = [
         id: 'guru-purnima-keeping',
         title: 'How to Keep It',
         subtitle: 'A Verse, a Visit, a Letter',
-        storyText: 'The day\'s observance is as simple as its idea.\n\nStudents visit their teachers, or write to them, bringing fruit, a gift, or just the report every teacher actually wants: here is what you taught me, and here is what it became. Ashrams hold **guru puja**, ceremonial honoring of the lineage. Homes recite the **Guru Brahma** verse, which dares to say that the teacher is Brahma, Vishnu, and Shiva at once, because creating, sustaining, and transforming a mind is the same work those gods do for a world.\n\nThe day is also shared beyond Hinduism. Buddhists honor this same full moon as the day the Buddha gave his first sermon at Sarnath, five weeks after his awakening, and Jains remember Mahavira accepting his first disciple. Across traditions, the same instinct: the moment teaching begins is worth a festival.',
+        storyText: 'The day\'s observance is as simple as its idea.\n\nStudents visit their teachers, or write to them, bringing fruit, a gift, or just the report every teacher actually wants: here is what you taught me, and here is what it became. Ashrams hold **guru puja**, ceremonial honoring of the lineage. Homes recite the **Guru Brahma** verse, which dares to say that the teacher is Brahma, Vishnu, and Shiva at once, because creating, sustaining, and transforming a mind is the same work those gods do for a world.\n\nThe day is also shared beyond Hinduism. Buddhists honor this same full moon as the day the Buddha gave his first sermon at Sarnath, five weeks after his awakening,. Across traditions, the same instinct: the moment teaching begins is worth a festival.',
         teachingText: 'Keep it in one act. Find the teacher who changed your direction and tell them, today, specifically, what they did.\n\nIf they are gone, tell their story to someone younger. That is the parampara doing what it has always done.',
         citation: 'Guru Brahma verse — Guru Gita, Skanda Purana tradition, attribution as traditional; Sarnath first sermon, Buddhist tradition.'
       }
@@ -4699,9 +4699,9 @@ export const festivalData: Festival[] = [
     description: 'The most celebrated Hindu festival, known as the Festival of Lights, marking the return of Lord Rama to Ayodhya after 14 years of exile',
     fullStory: 'Diwali, derived from "Deepavali" meaning "row of lights," is celebrated over five days, each with its own significance. The festival commemorates multiple legends: Lord Rama\'s return to Ayodhya after defeating Ravana, Lord Krishna\'s victory over the demon Narakasura, and Goddess Lakshmi\'s emergence from the ocean of milk. The lighting of diyas (oil lamps) symbolizes the inner light that protects us from spiritual darkness. This festival transcends religious boundaries and is celebrated with great enthusiasm across India and the world.',
     kicker:
-      "Hinduism's most loved festival. On the darkest night of the year, every home answers the dark with light.",
+      "Hinduism's most loved festival. On a moonless autumn night, every home answers the dark with light.",
     learnItems: [
-      'Diwali lands on the darkest night of the year, by design',
+      'Diwali lands on a moonless night, by design',
       'Its best-loved story is Rama coming home to Ayodhya',
       'Lakshmi is welcomed into a home made clean and bright, not commanded',
       'The festival is a five-day arc, not a single night',
@@ -4721,9 +4721,9 @@ export const festivalData: Festival[] = [
         title: 'Lamps on the Darkest Night',
         subtitle: 'A single diya multiplied into ten thousand',
         takeaway:
-          "Diwali falls on the darkest night of the year on purpose. The festival's whole gesture is to answer that dark with light.",
+          "Diwali falls on a moonless night on purpose. The festival's whole gesture is to answer that dark with light.",
         storyText:
-          "**Deepavali** means 'a row of lamps,' and the festival falls, by design, on **Amavasya**, the new-moon night of the month of **Kartika**. It is one of the darkest nights of one of the year's darkest months.\n\nThat timing is the whole idea. On the night the sky offers no moon at all, every threshold, window, and rooftop lights its own small flame. A single lamp is a modest thing. A whole city of them, lit on the same moonless night, is a shared answer to the dark.\n\nThe Upanishads had already given the night its prayer, **tamaso mā jyotir gamaya**, 'from darkness, lead me to light.' Diwali is that one line, performed by a billion pairs of hands.",
+          "**Deepavali** means 'a row of lamps,' and the festival falls, by design, on **Amavasya**, the new-moon night of the month of **Kartika**. It is the darkest night of the month.\n\nThat timing is the whole idea. On the night the sky offers no moon at all, every threshold, window, and rooftop lights its own small flame. A single lamp is a modest thing. A whole city of them, lit on the same moonless night, is a shared answer to the dark.\n\nThe Upanishads had already given the night its prayer, **tamaso mā jyotir gamaya**, 'from darkness, lead me to light.' Diwali is that one line, performed by a billion pairs of hands.",
         citation: 'Brihadaranyaka Upanishad 1.3.28 (tr. Max Müller).'
       },
       {

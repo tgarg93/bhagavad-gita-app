@@ -439,9 +439,9 @@ const WHY_ATOMS: DailyAtom[] = [
     type: 'why',
     hook: 'Is the Buddha an avatar of Vishnu?',
     body:
-      'The Bhagavata Purana lists him among the avatars — which means Hinduism looked at its most formidable internal critic, the teacher who rejected the Vedas outright, and made him family. Buddhists respectfully decline the adoption. Both positions are worth sitting with.',
-    citation: 'Bhagavata Purana 1.3.24',
-    krishnaPrompt: 'The Buddha rejected the Vedas — why did Hinduism embrace him as an avatar anyway?',
+      'Some Hindu texts say yes, and Buddhists say no. Between about 450 and 600 CE, some Puranas, the long story-books of Hindu tradition, began listing the Buddha among the avatars of **Vishnu**. In the best known of them, the Bhagavata Purana, he comes to mislead the enemies of the gods. In the 12th century the poet Jayadeva recast him as the gentle avatar who ended animal sacrifice, and that is the version most Hindus know today. Buddhists reject the idea. In 1956, when B. R. Ambedkar, the Dalit leader who drafted India’s constitution, led hundreds of thousands of people into Buddhism, one of their vows was never to accept the Buddha as an avatar of Vishnu.',
+    citation: 'Bhagavata Purana 1.3.24; Jayadeva, Gita Govinda, canto 1 (the hymn of the ten avatars); B. R. Ambedkar’s twenty-two vows, Nagpur 1956, vow 5',
+    krishnaPrompt: 'How can I talk about the Buddha with a Buddhist friend without claiming him as ours?',
   },
   {
     id: 'why:vegetarian',
@@ -514,8 +514,8 @@ const WHY_ATOMS: DailyAtom[] = [
     type: 'why',
     hook: 'Can you convert to Hinduism?',
     body:
-      'There is no baptism because there is no membership roll: dharma is understood as something lived, not joined. That is also why no missionary ever knocked on your door — a tradition holding “truth is one, the wise call it by many names” has nothing to convert you from. Those who adopt the path simply begin practicing it. The door was never locked; it was never even a door.',
-    citation: 'Rig Veda 1.164.46; the absence of a conversion rite is itself the tradition',
+      'Yes, and people do. For most of its history Hinduism had no single entry ceremony, because people were born into a community and its way of life. In 1875 a reform movement called the **Arya Samaj** began a ceremony for joining, called *shuddhi* (purification), and it is still widely used, often just before a wedding. Other people join through a teacher or a community, for example by taking initiation in ISKCON, the Hare Krishna movement.',
+    citation: 'Arya Samaj, founded by Dayananda Saraswati in 1875, and its shuddhi ceremony; ISKCON initiation. Modern practice',
     krishnaPrompt: 'If someone wants to live as a Hindu, where do they actually start?',
   },
   {
@@ -1175,8 +1175,8 @@ const COMPARE_ATOMS: DailyAtom[] = [
     type: 'compare',
     hook: 'Truth is one; the wise call it by many names.',
     body:
-      'The Rig Veda wrote Hinduism’s entire theology of other religions in one line, three thousand years before “interfaith” was a word. They call it Indra, Mitra, Varuna, Agni — the callings differ; the called does not. It is why Hindus historically felt no urge to convert anyone: other paths are not rivals, just other names.',
-    citation: 'Rig Veda 1.164.46 — “ekam sat vipra bahudha vadanti”',
+      'This line comes from the Rig Veda, the oldest Hindu scripture, and it was first about the Vedic gods: the one reality that poets call Indra, Mitra, Varuna or Agni. In modern times teachers such as **Swami Vivekananda**, the monk who brought Hindu philosophy to the West in the 1890s, read it more widely, as a way to see every religion. Many Hindus now approach other faiths that way, as different names for one truth. Not every Hindu teacher agrees, but it remains one of the tradition’s most quoted lines about difference.',
+    citation: 'Rig Veda 1.164.46, “ekam sat vipra bahudha vadanti”; its modern universal reading: Swami Vivekananda’s lectures, 1890s',
     krishnaPrompt: 'If all religions point at one truth, does it matter which path I follow?',
     sanskrit: { devanagari: 'एकं सत् विप्रा बहुधा वदन्ति', transliteration: 'ekaṁ sat viprā bahudhā vadanti' },
   },
@@ -1283,18 +1283,18 @@ const COMPARE_ATOMS: DailyAtom[] = [
     type: 'compare',
     hook: 'Was the Buddha a Hindu?',
     body:
-      'He was born into the dharma world, kept its deep grammar — karma, rebirth, liberation — and rejected its authorities: the Vedas, the rituals, even the soul itself. Hinduism answered a few centuries later by declaring him an avatar of Vishnu; Buddhism politely declined the embrace. History’s most interesting family argument, and both sides grew up arguing it.',
-    citation: 'The Buddha in the avatar list: Bhagavata Purana 1.3.24',
-    krishnaPrompt: 'What exactly did the Buddha accept and reject from the Vedic tradition?',
+      'The question is younger than he is. The Buddha taught in north India around the fifth century BCE, among Vedic priests and wandering seekers called **shramanas**, and “Hindu” became the name of a religion more than a thousand years later. He kept the big questions his world was asking, about karma, rebirth and release from suffering. His answers were his own: karma is intention, there is no unchanging self, and the Vedas are not the final authority. Buddhists honour him as the awakened teacher of a separate path.',
+    citation: 'First sermon: Samyutta Nikaya 56.11; “intention is karma”: Anguttara Nikaya 6.63; no unchanging self: Samyutta Nikaya 22.59; on the Vedic priests: Digha Nikaya 13',
+    krishnaPrompt: 'What did the Buddha keep from the world he was born into, and what did he change?',
   },
   {
     id: 'compare:dharmic-family',
     type: 'compare',
-    hook: 'Jains, Sikhs, Buddhists, Hindus — one family?',
+    hook: 'Jains, Sikhs, Buddhists, Hindus: one family?',
     body:
-      'Four traditions born on one subcontinent, sharing a vocabulary — karma, dharma, moksha, guru — the way siblings share a nose. Jainism radicalized ahimsa; Buddhism dropped the self; Sikhism fused fierce monotheism with the guru lineage. They are not branches of Hinduism, and they are not strangers: they are the dharmic family, arguing at the same table for 2,500 years.',
-    citation: 'Historical overview at introduction level, offered as such',
-    krishnaPrompt: 'Give me the family tree: how do the dharmic religions relate, and where do they part ways?',
+      'All four were born in India and share words like karma, dharma and guru, but each gives those words its own meaning and follows its own teachers and scriptures. Jains follow 24 great teachers called tirthankaras, the last of them Mahavira. Buddhists follow the teaching of the Buddha. Sikhs follow ten Gurus and their scripture, the Guru Granth Sahib. Most followers of each see their religion as separate from Hinduism, and the closeness is felt unevenly: **in a 2021 Pew survey, 66% of Indian Jains said they have a lot in common with Hindus, but only 19% of Hindus said so about Jains.**',
+    citation: 'Pew Research Center, “Religion in India: Tolerance and Segregation”, 2021',
+    krishnaPrompt: 'How can I talk with a Sikh or Jain friend about what we share and where we differ?',
   },
   {
     id: 'compare:guru-prophet',

@@ -573,7 +573,7 @@ export const philosophyData: PhilosophicalConcept[] = [
       'Your own family sits somewhere on this map, usually a blend',
     ],
     handoff:
-      'The four streams are one tradition seen through four different loves. That is the deep habit of Hindu thought: one reality, and many true names for it.',
+      'The four streams are one tradition seen through four different loves. Smartas, and many modern Hindus, see them as one reality with many true names, while many Vaishnava and Shaiva teachers hold their own God supreme.',
     sections: [
       {
         id: 'branches-intro',
@@ -589,9 +589,9 @@ export const philosophyData: PhilosophicalConcept[] = [
         takeaway:
           'Hinduism has no central authority. It runs on sampradayas, living chains of teacher and student, each handing down a whole way to approach the divine.',
         storyText:
-          "Every tradition faces the same problem. How do you keep a teaching alive across generations without freezing it or losing it?\n\nMost religions solved it with a center: a church, a council, a chair somewhere with the final word. Hinduism solved it with lineages. **Sampradayas** are living chains of teacher and student, each one handing over (the word's literal meaning) a complete way of approaching the divine. No lineage could silence another. Each rose or fell on the depth of its saints and the loyalty of its households.\n\nThe result, after three thousand years, is less a single church than an ecosystem: great streams flowing side by side toward the same ocean.",
+          "Every tradition faces the same problem. How do you keep a teaching alive across generations without freezing it or losing it?\n\nMost religions solved it with a center: a church, a council, a chair somewhere with the final word. Hinduism solved it with lineages. **Sampradayas** are living chains of teacher and student, each one handing over (the word's literal meaning) a complete way of approaching the divine. No lineage could silence another. Each rose or fell on the depth of its saints and the loyalty of its households.\n\nThe result, after three thousand years, is less a single church than an ecosystem: great streams flowing side by side.",
         teachingText:
-          "Hold this frame and the tradition's bewildering variety becomes readable. When you meet a Hindu practice that looks nothing like your family's, you are seeing another stream, older than most countries, carried by unbroken handover, and headed the same direction as yours.",
+          "Hold this frame and the tradition's bewildering variety becomes readable. When you meet a Hindu practice that looks nothing like your family's, you are seeing another stream, older than most countries, carried by unbroken handover. Many Hindus, though not all, believe it leads to the same place as yours.",
         citationLink: 'gita:4',
         citation: 'Sampradaya ("handing over"): standard Sanskrit etymology; the Gita\'s pluralism: Bhagavad Gita 4.11',
         checks: [
@@ -637,7 +637,7 @@ export const philosophyData: PhilosophicalConcept[] = [
         takeaway:
           'Vaishnavism approaches the divine as Vishnu, who descends into the world as avatars like Rama and Krishna. Its method is loving devotion.',
         storyText:
-          "The largest stream approaches the ultimate as **Vishnu**, the sustainer who refuses to stay remote.\n\nVaishnavism is built on the **avatar** idea: when the world tilts, the divine comes down into it, as Rama, as Krishna, walking, suffering, delighting, near. Its great text is the **Bhagavata Purana**, its method is **bhakti**, love turned into a spiritual practice, and its mood runs from the majesty of Rama's court to the butter-thief mischief of the child Krishna.\n\nIf your family's year peaks at Janmashtami or Ram Navami, if the harmonium and the kirtan feel like home, you have drunk from this stream.",
+          "The first stream approaches the ultimate as **Vishnu**, the sustainer who refuses to stay remote.\n\nVaishnavism is built on the **avatar** idea: when the world tilts, the divine comes down into it, as Rama, as Krishna, walking, suffering, delighting, near. Its great text is the **Bhagavata Purana**, its method is **bhakti**, love turned into a spiritual practice, and its mood runs from the majesty of Rama's court to the butter-thief mischief of the child Krishna.\n\nIf your family's year peaks at Janmashtami or Ram Navami, if the harmonium and the kirtan feel like home, you have drunk from this stream.",
         teachingText:
           "Vaishnavism's wager is that love dissolves the ego better than anything else, better than austerity, better than analysis. Where other paths climb toward the divine, the Vaishnava lets the divine come close enough to adore. Its gift to the whole tradition is warmth: the insistence that the absolute has a face that smiles back.",
         citationLink: 'gita:4',
@@ -694,11 +694,11 @@ export const philosophyData: PhilosophicalConcept[] = [
             practice: true,
             prompt: 'What mainly separates a Vaishnava, a Shaiva, and a Shakta?',
             options: [
-              { text: 'Which face of the one divine they center their devotion on, Vishnu, Shiva, or the Goddess', correct: true },
+              { text: 'Which form of the divine they center their devotion on, Vishnu, Shiva, or the Goddess', correct: true },
               { text: 'They worship completely different, unrelated religions' },
               { text: 'One believes in God and the others do not' },
             ],
-            why: 'Each stream centers on a different face of the same reality: Vaishnavas on Vishnu, Shaivas on Shiva, Shaktas on the Goddess. Smartas honor all of them together. Same reality, different doorway.',
+            why: 'Each stream centers its devotion on a different form of the divine: Vaishnavas on Vishnu, Shaivas on Shiva, Shaktas on the Goddess. Smartas honor all of them as faces of one reality, though many Vaishnava and Shaiva teachers hold their own God supreme.',
           },
         ],
       },
