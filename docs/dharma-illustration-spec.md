@@ -391,11 +391,11 @@ All four new deities need their canonical descriptions from Part 1's character s
 | Item | Status | Notes |
 |---|---|---|
 | Karma | ✅ `karma-cover.png` | |
-| Dharma | ⚠️ Regenerate | `dharma-cover.png` is 408×617 — below the floor |
+| Dharma | ✅ `dharma-cover.jpg` | regenerated Dec 2026 (1254²) |
 | Moksha | ⚠️ Regenerate | 408×617 |
 | Three Gunas | ⚠️ Regenerate | 408×617 |
 | Ahimsa | ⚠️ Regenerate | 408×617 |
-| Samsara | ⚠️ Regenerate | 408×617 |
+| Samsara | ✅ `samsara-cover.jpg` | regenerated Dec 2026 (1241², cropped square) |
 | Bhakti Paths | ⚠️ Regenerate | 408×617 |
 | What is Hinduism? | 🆕 | generic fallback — and it is the **first content item a new user opens** |
 | The Four Great Streams | 🆕 | generic fallback |
@@ -468,9 +468,9 @@ All four new deities need their canonical descriptions from Part 1's character s
 | Janmashtami | 🆕 — **fix required** | borrows `krishna-cover.jpg` (the deity's own cover) |
 | Ram Navami | 🆕 — **fix required** | borrows `ramayana-cover.png` (the scripture's own cover) |
 | Ganesh Chaturthi | ✅ `ganesh-chaturthi-cover.png` | |
-| Makar Sankranti | 🆕 | generic fallback |
-| Basant Panchami | 🆕 | generic fallback |
-| Maha Shivratri | 🆕 | generic fallback |
+| Makar Sankranti | ✅ `makar-sankranti-cover.jpg` | delivered Dec 2026 |
+| Basant Panchami | ✅ `basant-panchami-cover.jpg` | delivered Dec 2026 |
+| Maha Shivratri | ✅ `maha-shivratri-cover.jpg` | delivered Dec 2026 |
 | Holi | 🆕 | generic fallback |
 | Ugadi & Gudi Padwa | 🆕 | generic fallback — prompt authored below (July 2026) |
 | Hanuman Jayanti | 🆕 | generic fallback — prompt authored below (July 2026) |

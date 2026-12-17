@@ -31,9 +31,9 @@ export interface Story {
 const GENERIC_COVER = require('../../assets/images/covers/generic-cover.jpg');
 const RAMAYANA_COVER = require('../../assets/images/covers/ramayana-cover.png');
 const KRISHNA_COVER = require('../../assets/images/covers/krishna-cover.jpg');
-const DHARMA_COVER = require('../../assets/images/covers/dharma-cover.png');
+const DHARMA_COVER = require('../../assets/images/covers/dharma-cover.jpg');
 const MOKSHA_COVER = require('../../assets/images/covers/moksha-cover.png');
-const SAMSARA_COVER = require('../../assets/images/covers/samsara-cover.png');
+const SAMSARA_COVER = require('../../assets/images/covers/samsara-cover.jpg');
 
 // ---------------------------------------------------------------------------
 // Stories of the Upanishads — the dialogues where the big ideas were born

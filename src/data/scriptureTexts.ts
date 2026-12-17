@@ -45,7 +45,7 @@ export interface ScriptureCollection {
 const GENERIC_COVER = require('../../assets/images/covers/generic-cover.jpg');
 const RAMAYANA_COVER = require('../../assets/images/covers/ramayana-cover.png');
 const MOKSHA_COVER = require('../../assets/images/covers/moksha-cover.png');
-const SAMSARA_COVER = require('../../assets/images/covers/samsara-cover.png');
+const SAMSARA_COVER = require('../../assets/images/covers/samsara-cover.jpg');
 const UPANISHADS_COVER = require('../../assets/images/covers/upanishads-cover.png');
 // Ramayana kanda covers — Modern Editorial Miniature (docs/dharma-illustration-spec.md).
 const BALA_KANDA_COVER = require('../../assets/images/covers/bala-kanda-cover.jpg');

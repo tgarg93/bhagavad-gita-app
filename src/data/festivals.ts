@@ -630,7 +630,7 @@ export const festivalData: Festival[] = [
         'Keep away from electrical lines while flying kites'
       ]
     },
-    heroImageUrl: require('../../assets/images/covers/generic-cover.jpg'),
+    heroImageUrl: require('../../assets/images/covers/makar-sankranti-cover.jpg'),
     galleryImages: [
       '/images/festivals/kite-flying.jpg',
       '/images/festivals/til-ladoo.jpg',
@@ -879,7 +879,7 @@ export const festivalData: Festival[] = [
     familyActivities: [],
     culturalImpact: 'Promotes education, arts, and cultural learning among all age groups.',
     relatedFestivals: ['makar-sankranti-2025'],
-    heroImageUrl: require('../../assets/images/covers/generic-cover.jpg'),
+    heroImageUrl: require('../../assets/images/covers/basant-panchami-cover.jpg'),
   },
   {
     id: 'maha-shivratri-2025',
@@ -1083,7 +1083,7 @@ export const festivalData: Festival[] = [
     familyActivities: [],
     culturalImpact: 'Promotes spiritual awakening, self-discipline, and devotion to the divine.',
     relatedFestivals: ['holi-2025'],
-    heroImageUrl: require('../../assets/images/covers/generic-cover.jpg'),
+    heroImageUrl: require('../../assets/images/covers/maha-shivratri-cover.jpg'),
   },
   {
     id: 'holi-2025',

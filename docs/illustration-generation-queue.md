@@ -161,7 +161,7 @@ Chapters 1–3 are already done. Generate **preface, 11, and 18 first** (the arc
 
 Same prompts as before; the only defect is output size. Current files are **408×617** — non-square and a sixth of target. Overwrite each existing file, but note the extension change to `.jpg` (the old `.png` files should be deleted during wiring).
 
-- [ ] **`assets/images/covers/dharma-cover.jpg` — Dharma**
+- [x] **`assets/images/covers/dharma-cover.jpg` — Dharma**
 
 > Modern Editorial Miniature: contemporary editorial illustration inspired by Rajput and Pahari miniature painting. Fine hand-painted outlines, gouache texture on parchment, slender gold-and-floral border. 1:1 square, focal subject in the upper two-thirds. No text or watermarks.
 > Scene: several thin paths of different colors wind up one mountainside from its base, converging at a single point of gold light at the summit. Seen wide.
@@ -193,7 +193,7 @@ Same prompts as before; the only defect is output size. Current files are **408�
 > Palette: Warm Ivory `#FFF8E7`, Banyan Green `#388E3C` accent line.
 > Exclude: any face, any weapon, any second hand.
 
-- [ ] **`assets/images/covers/samsara-cover.jpg` — Samsara**
+- [x] **`assets/images/covers/samsara-cover.jpg` — Samsara**
 
 > Modern Editorial Miniature: contemporary editorial illustration inspired by Rajput and Pahari miniature painting. Fine hand-painted outlines, gouache texture on parchment, slender gold-and-floral border. 1:1 square, focal subject in the upper two-thirds. No text or watermarks.
 > Scene: a wheel formed from four seasonal motifs — a spring shoot, a summer flame, an autumn leaf, a winter star — turns around one still, unlit point at its center. Daylight.
@@ -323,7 +323,7 @@ Calendar order, not doc order. Janmashtami and Ram Navami are *wrong*, not merel
 > Palette: warm terracotta, Gold `#D4AF37`, Turmeric `#FFC107` marigold.
 > Exclude: a broken tusk or an open book (those are the Ganesha deity cover); crowds; processions; a finished painted idol.
 
-- [ ] **`assets/images/covers/makar-sankranti-cover.jpg` — Makar Sankranti**
+- [x] **`assets/images/covers/makar-sankranti-cover.jpg` — Makar Sankranti**
 
 > Modern Editorial Miniature: contemporary editorial illustration inspired by Rajput and Pahari miniature painting. Fine hand-painted outlines, gouache texture on parchment, slender gold-and-floral border. 1:1 square, focal subject in the upper two-thirds. No text or watermarks.
 > Scene: a single kite lifts off the bottom edge of the frame into a sky that brightens from indigo dawn to gold as it rises.
@@ -331,7 +331,7 @@ Calendar order, not doc order. Janmashtami and Ram Navami are *wrong*, not merel
 > Palette: Indigo `#303F9F` into Turmeric `#FFC107`.
 > Exclude: children, rooftops, crowds, other kites, a visible string-holder.
 
-- [ ] **`assets/images/covers/basant-panchami-cover.jpg` — Basant Panchami**
+- [x] **`assets/images/covers/basant-panchami-cover.jpg` — Basant Panchami**
 
 > Modern Editorial Miniature: contemporary editorial illustration inspired by Rajput and Pahari miniature painting. Fine hand-painted outlines, gouache texture on parchment, slender gold-and-floral border. 1:1 square, focal subject in the upper two-thirds. No text or watermarks.
 > Scene: one yellow mustard-flower bloom rests beside a single open, unmarked book, with a few loose petals scattered near the spine. A plain surface, nothing else.
@@ -339,7 +339,7 @@ Calendar order, not doc order. Janmashtami and Ram Navami are *wrong*, not merel
 > Palette: Turmeric `#FFC107`, Warm Ivory `#FFF8E7`.
 > Exclude: Saraswati herself, a veena, a swan — those belong to her deity cover, which deliberately carries no yellow. This festival owns the yellow.
 
-- [ ] **`assets/images/covers/maha-shivratri-cover.jpg` — Maha Shivratri**
+- [x] **`assets/images/covers/maha-shivratri-cover.jpg` — Maha Shivratri**
 
 > Modern Editorial Miniature: contemporary editorial illustration inspired by Rajput and Pahari miniature painting. Fine hand-painted outlines, gouache texture on parchment, total darkness, slender gold-and-floral border. 1:1 square, extreme close-up. No text or watermarks.
 > Scene: a single small oil lamp burns before a plain, unmarked stone in complete darkness, its light barely reaching the stone's surface.

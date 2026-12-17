@@ -628,7 +628,7 @@ export const philosophyData: PhilosophicalConcept[] = [
         title: '1 of 6 banked',
         learnIndex: 1,
         storyText:
-          'One tradition, no center. Now the four great streams it flows in, starting with the largest.',
+          'One tradition, no center. Now the four great streams it flows in, starting with Vishnu\'s.',
       },
       {
         id: 'branches-vaishnava',
@@ -687,6 +687,7 @@ export const philosophyData: PhilosophicalConcept[] = [
         teachingText:
           "Smartism is the tradition auditing itself. If truth is one and the wise call it by many names, then the names must be interchangeable at the altar. And the schools are the tradition thinking. Hinduism never split devotion from philosophy: its greatest philosophers wrote hymns, and its greatest hymns argue metaphysics.",
         citation: 'Smarta panchayatana worship: tradition attributed to Adi Shankara; the six darshanas: classical doxography',
+        deeper: { ref: 'concept:vedanta-schools', label: "Am I one with God, or forever God's?" },
         checks: [
           {
             id: 'chk:concept:branches-of-hinduism:streams',
@@ -1092,8 +1093,9 @@ export const philosophyData: PhilosophicalConcept[] = [
         title: 'The Claim at the Center',
         subtitle: 'One wall holds up the whole house',
         takeaway:
-          "Hinduism's center is one claim: Brahman, the one reality, and atman, the Self you call 'I,' are the same.",
-        storyText: 'Every tradition has a center of gravity. Buddhism centres on the idea that everything arises from causes and then passes away; the Abrahamic faiths (Judaism, Christianity, and Islam) centre on a covenant, a sacred promise between God and humanity. Hinduism\'s center is an identity claim.\n\n**Brahman** — the one reality that the Rig Veda (the oldest sacred hymns of Hinduism) said the wise call by many names — and **Atman** — the Self you refer to every time you say "I" — are **the same**. Not similar. Not connected. The same, the way the space in a jar and the space in the room were never actually two spaces.\n\nTake this wall out and the house falls: karma becomes bookkeeping, moksha becomes a destination, the gods become a committee. Put it in and everything else in the tradition becomes either a consequence of the claim or a method for verifying it.',
+          "At the center of the Upanishads is one claim: Brahman, the one reality, and atman, the Self you call 'I,' are the same.",
+        storyText: 'Every tradition has a center of gravity. Buddhism centres on the idea that everything arises from causes and then passes away; the Abrahamic faiths (Judaism, Christianity, and Islam) centre on a covenant, a sacred promise between God and humanity. The Upanishads\' center is an identity claim.\n\n**Brahman** — the one reality that the Rig Veda (the oldest sacred hymns of Hinduism) said the wise call by many names — and **Atman** — the Self you refer to every time you say "I" — are **the same**. Not similar. Not connected. The same, the way the space in a jar and the space in the room were never actually two spaces.\n\nTake this wall out and the house falls: karma becomes bookkeeping, moksha becomes a destination, the gods become a committee. Put it in and everything else in the tradition becomes either a consequence of the claim or a method for verifying it.\n\nThis is how the school called **Advaita** reads it, and it is the reading most people meet first. Other great teachers, Ramanuja and Madhva among them, read the same sentences as a soul that stays itself while belonging wholly to God.',
+        deeper: { ref: 'concept:vedanta-schools', label: "Am I one with God, or forever God's?" },
         teachingText: 'Notice what kind of claim it is: a statement about what you are, rather than ethical advice or a story — **checkable, the Upanishads insist, from the inside**.\n\nThe rest of this course is the tradition\'s three great verification methods: an experiment, a negation, and four sentences.',
         citation: 'Brahman/Atman identity: the central thesis of the principal Upanishads (Chandogya 6, Brihadaranyaka 1.4, Mandukya)',
       },
@@ -1249,6 +1251,284 @@ export const philosophyData: PhilosophicalConcept[] = [
       'When did you last feel part of something much bigger than yourself?',
       'Try neti neti now: name three things you can observe about yourself right now. Who is doing the observing?',
       'Think of one difficult person. What changes if they are the same Self, looking out of different eyes?',
+    ],
+  },
+  {
+    id: 'vedanta-schools',
+    name: "Am I One with God, or Forever God's?",
+    sanskritName: 'वेदान्त',
+    category: 'core_concepts',
+    description: 'One sentence from the Upanishads, read three ways: Shankara, Ramanuja and Madhva on you and God',
+    detailedExplanation: 'The Chandogya Upanishad\'s "tat tvam asi," "you are That," has been read in three great ways. Shankara\'s Advaita says your deepest self is Brahman, with nothing left over. Ramanuja\'s Vishishtadvaita says souls are real and are the body of God, who lives within them. Madhva\'s Dvaita says God and souls are different forever, and souls depend on God completely. Between them run the Bhedabheda schools of Nimbarka, Vallabha and Chaitanya, which hold oneness and difference together. Hindu tradition never settled which is right, and each school is alive today.',
+    etymology: 'Vedanta: "the end of the Veda," the school that explains the Upanishads. Advaita: "not two." Vishishtadvaita: "one reality, with real distinctions inside it." Dvaita: "two."',
+    keyAspects: [
+      'Shankara (Advaita): you are That, with nothing left over',
+      'Ramanuja (Vishishtadvaita): souls are real, and are the body of God',
+      'Madhva (Dvaita): God and souls are different forever',
+      'Bhedabheda: one and different at once, like clay and pots',
+      'Hindu tradition never settled which reading is right',
+    ],
+    practicalApplications: [
+      {
+        situation: 'A teacher tells you "you are divine," and it clashes with the devotional songs you grew up with',
+        application: 'Recognize two living schools of Vedanta. "You are That" is Advaita; singing to God as someone you long for is closer to Ramanuja and Madhva. Both are old, serious Hindu answers',
+        benefits: ['Less confusion between what you hear and what you grew up with', 'Respect for families who read it differently', 'Freedom to notice which answer rings true for you'],
+        tips: ['Ask which school a teacher speaks from', 'Notice which Gita verses a teacher leans on', 'Your answer may change over a lifetime'],
+      },
+    ],
+    relatedConcepts: ['brahman-atman', 'maya', 'branches-of-hinduism', 'moksha'],
+    scriptureReferences: [
+      {
+        id: 'vedanta-chandogya',
+        text: 'Chandogya Upanishad',
+        reference: '6.8.7',
+        quote: 'That which is that subtile essence, in it all that exists has its self. It is the True. It is the Self, and thou, O Svetaketu, art it.',
+        context: 'The sentence all three schools read differently',
+      },
+    ],
+    modernRelevance: 'Much modern and Western teaching presents Advaita as the Hindu philosophy. Many families, especially Sri Vaishnava, Madhva, Pushtimarg and ISKCON ones, live by other readings. Knowing the schools lets a learner hear "you are divine" and a grandmother\'s longing for Krishna as two old Hindu answers to the same question.',
+    commonMisunderstandings: [
+      'Advaita is one Vedanta school among several, though it is the one most people meet first',
+      'Dvaita does not belittle the soul: being yourself forever in God\'s presence is its idea of joy',
+      'The schools agree on far more than they disagree on, including the authority of the Upanishads and the Gita',
+    ],
+    examples: [
+      {
+        id: 'vedanta-example-1',
+        title: 'Two voices in one home',
+        scenario: 'A yoga teacher says "you are already divine"; at home, a grandmother sings to Krishna as someone she longs to see',
+        explanation: 'The teacher speaks in Advaita\'s voice; the grandmother\'s devotion is closer to Ramanuja and Madhva',
+        lesson: 'Both are old, living Hindu answers to the same question',
+      },
+    ],
+    meditation: {
+      technique: 'Three Ways of Standing',
+      duration: '10 minutes',
+      instructions: [
+        'Sit quietly and bring God, in whatever form you love, to mind',
+        'For a few breaths, hold the thought: "I am That"',
+        'Then: "I belong wholly to That, who lives within me"',
+        'Then: "I stand before That, forever myself"',
+        'Notice, without judging, which one your heart settles into',
+      ],
+      benefits: ['A felt sense of each school', 'Clarity about your own leaning', 'Respect for other answers'],
+      audioUrl: '/audio/meditations/vedanta-schools.mp3',
+    },
+    audioGuide: {
+      narrator: 'Dharma Teacher',
+      duration: '12 minutes',
+      audioUrl: '/audio/guides/vedanta-schools-guide.mp3',
+      topics: ['Tat tvam asi', 'Shankara', 'Ramanuja', 'Madhva', 'The schools in between'],
+    },
+    podcastEpisodes: [],
+    images: {
+      heroImage: require('../../assets/images/covers/generic-cover.jpg'),
+      iconImage: '/images/philosophy/vedanta-schools-icon.jpg',
+    },
+    difficulty: 'beginner',
+    kicker:
+      'One sentence from the Upanishads, read three ways by three great teachers. Each answer is still alive today.',
+    learnItems: [
+      'Vedanta teachers all argue from the same three books',
+      'Shankara (Advaita): you are That, with nothing left over',
+      'Ramanuja (Vishishtadvaita): souls are real, and are the body of God',
+      'Madhva (Dvaita): God and souls are different forever',
+      'Other schools hold oneness and difference together',
+      'You have already heard all three, and the tradition never picked one',
+    ],
+    handoff:
+      'Every school agrees the self is more than the body and that freedom is possible. Where they differ is the last step, and the next parts follow each road further.',
+    sections: [
+      {
+        id: 'vedanta-intro',
+        kind: 'intro',
+        title: "What's ahead",
+        storyText:
+          'In the Brahman & Atman part you met three words: tat tvam asi, "you are That." Hindu teachers have argued about them for more than a thousand years. This part follows three of them, and the answers they gave.',
+      },
+      {
+        id: 'vedanta-sentence',
+        title: 'One Sentence, a Thousand Years of Argument',
+        subtitle: 'When I pray, who is praying to whom?',
+        takeaway:
+          'Three great Hindu teachers read "tat tvam asi," "you are That," in three different ways, and the argument is still alive.',
+        storyText:
+          'In the **Chandogya Upanishad**, one of the oldest Hindu philosophical texts, a father named Uddalaka dissolves salt in water to show his son Svetaketu that one hidden essence runs through everything. Then he tells him: tat tvam asi, "you are That."\n\nThree short words. Hindu teachers have argued about them for more than a thousand years, and the argument is still alive in temples and homes today.',
+        teachingText:
+          'Underneath is a question almost everyone who prays eventually asks. When I pray, who is praying to whom? If my deepest self is God, who is doing the worshipping? If I am separate from God, how close can I ever get?\n\nOver the next pages you will meet three great teachers who gave three different answers, and see where each answer lives today.',
+        citation: 'Chandogya Upanishad 6.8.7, tr. Max Müller, Sacred Books of the East vol. 1 (public domain)',
+        citationLink: 'concept:brahman-atman',
+      },
+      {
+        id: 'vedanta-books',
+        title: 'Three Teachers, the Same Three Books',
+        subtitle: 'How Vedanta disagrees',
+        takeaway:
+          'Every Vedanta teacher argues from the same three texts: the Upanishads, the Bhagavad Gita and the Brahma Sutras.',
+        storyText:
+          'All three teachers belonged to **Vedanta**, which means "the end of the Veda." It is the school of Hindu philosophy that sets out to explain the Upanishads, the last and most philosophical part of the Vedas.\n\nEvery Vedanta teacher argues from the same three texts, called the prasthana traya, "the three starting points":',
+        bullets: [
+          'The **Upanishads**, the conversations about Brahman and the self.',
+          'The **Bhagavad Gita**, Krishna\'s teaching to Arjuna.',
+          'The **Brahma Sutras**, a short and very dense summary of the Upanishads\' teaching, traditionally credited to a sage named Badarayana. Its lines are so compressed that nobody can read them without a commentary.',
+        ],
+        teachingText:
+          'So each teacher wrote commentaries on the same books and found his own answer in them. Disagreement in Vedanta works like this: two teachers read the same line and argue, patiently and in detail, over what it means.',
+        citation: 'The three starting points (prasthana traya): standard Vedanta tradition; Brahma Sutras attributed to Badarayana',
+      },
+      {
+        id: 'vedanta-shankara',
+        title: 'Shankara: "You Are That"',
+        subtitle: 'Advaita, "not two"',
+        takeaway:
+          'Shankara\'s Advaita says your deepest self is Brahman, the one reality, and the world of separate things is that reality misread.',
+        storyText:
+          '**Shankara** was a monk from Kerala, in the far south of India. Scholars place him around the 8th century CE, though nobody is certain. Tradition says he walked the length of India debating other teachers and founded monasteries in its four corners.\n\nHis school is called **Advaita**, "not two." He read tat tvam asi exactly as it sounds. Your deepest self, the atman, is Brahman, the one reality, with nothing left over.\n\nThen why do I feel like a separate person in a world of separate things? Shankara\'s tradition answers with a famous image. At dusk a traveler sees a snake on the path and jumps back in fear. Someone brings a lamp, and it turns out to be a coiled rope. The rope never turned into a snake. The traveler misread it. In the same way, Advaita says, the world of many separate things is the one reality, misread.',
+        teachingText:
+          'So for Advaita, liberation is waking up to what you already are, the way the traveler finally sees the rope. Knowledge is what frees you. Prayer and worship matter along the way, because they steady the mind for that knowledge.\n\nToday Advaita is carried by the Smarta tradition and its great monasteries, such as Sringeri in Karnataka, and by modern teachers like Swami Vivekananda. It is the reading most people in the West meet first, which is why many assume it is the only one.',
+        citation: 'Shankara\'s dates: scholarly estimates run from about 700 to 820 CE; rope and snake: the classic Advaita image; Brahma Sutra commentary, tr. Thibaut, SBE 34 and 38 (public domain)',
+        citationLink: 'concept:maya',
+      },
+      {
+        id: 'vedanta-ramanuja',
+        title: 'Ramanuja: "That Lives in You, and You Are Its Own"',
+        subtitle: 'Vishishtadvaita, one reality with real distinctions',
+        takeaway:
+          'Ramanuja taught that souls and the world are real, and relate to God the way a body relates to the soul that lives in it.',
+        storyText:
+          '**Ramanuja** was a teacher and temple leader in Tamil Nadu, in south India, at the great Vishnu temple of Srirangam. Tradition says he lived from 1017 to 1137, a full 120 years; historians suggest somewhat later dates. He is the central teacher of the Sri Vaishnava tradition, which worships Vishnu together with Lakshmi, who is also called Sri.\n\nHis school is called **Vishishtadvaita**, "one reality, with real distinctions inside it." For Ramanuja there is one reality, God, whom he calls Narayana or Vishnu. Souls and the world are real too. They relate to God the way a body relates to the soul that lives in it. You are really you, and you belong wholly to God, who lives within you.\n\nHe found this in the Upanishads themselves. One passage describes God as the antaryamin, the "inner controller," who lives inside the earth, the waters, the sky and every self, and whose body they all are, though they do not know him.',
+        teachingText:
+          'So he read tat tvam asi as two names for the one God. "That" is God as the cause of everything. "You" is the same God as the one dwelling inside you. The sentence tells you whose you are.\n\nHe also argued with Advaita directly. If the world is a mistake, he asked, who is making the mistake? A mistake needs someone real to make it.\n\nFor Ramanuja, liberation comes through loving devotion and surrender to God, by God\'s grace. The freed soul does not dissolve. It lives forever in God\'s presence, serving God with joy.',
+        citation: 'Brihadaranyaka Upanishad 3.7 (the inner controller); Ramanuja\'s Sri Bhashya, tr. Thibaut, SBE 48 (public domain); dates: tradition 1017–1137, later scholarly estimates c. 1077–1157',
+      },
+      {
+        id: 'vedanta-madhva',
+        title: 'Madhva: "You Are Not That"',
+        subtitle: 'Dvaita, "two"',
+        takeaway:
+          'Madhva\'s Dvaita teaches that God and souls are different forever, and that souls depend on God completely.',
+        storyText:
+          '**Madhva** came from Udupi, on the coast of Karnataka, and lived from about 1238 to 1317. Tradition credits him with installing the image of Krishna at Udupi\'s famous temple, where his followers still lead the worship today.\n\nHis school is called **Dvaita**, "two." He taught that God and souls are different, and always will be. He named five differences that never go away: God and souls, God and matter, souls and matter, one soul and another, and one piece of matter and another.\n\nOnly God, Vishnu, exists on his own. Everything else depends on him completely, at every moment. For Madhva this takes nothing away from the soul. Being yourself, forever, in God\'s presence is the whole joy of it.',
+        teachingText:
+          'What about tat tvam asi? Sanskrit runs its words together, so the same sounds can sometimes be split in two ways. In the Upanishad the sentence comes right after the word atma, and Madhva\'s tradition splits the sounds as atma atat tvam asi: "you are not That." Read this way, the father is teaching his son humility, and his dependence on God.\n\nIn Dvaita, liberation comes through devotion and God\'s grace. Freed souls enjoy God forever, each one still itself.',
+        citation: 'Madhva (1238–1317); the five differences and the "atat tvam asi" reading: Internet Encyclopedia of Philosophy, "Madhva"; Chandogya Upanishad 6.8.7',
+        checks: [
+          {
+            id: 'chk:concept:vedanta-schools:atat',
+            kind: 'mcq',
+            practice: true,
+            prompt: 'Which teacher read tat tvam asi as "you are not That"?',
+            options: [
+              { text: 'Shankara' },
+              { text: 'Ramanuja' },
+              { text: 'Madhva', correct: true },
+            ],
+            why: 'Madhva\'s tradition splits the Sanskrit sounds as "atat tvam asi." In Dvaita, God and souls stay different forever.',
+          },
+        ],
+      },
+      {
+        id: 'vedanta-between',
+        title: 'In Between: One and Different at Once',
+        subtitle: 'Clay and pots',
+        takeaway:
+          'The Bhedabheda schools hold that the soul is both one with God and different from God, the way a pot is both clay and a real pot.',
+        storyText:
+          'Not every teacher chose one of these three. A whole family of schools, called **Bhedabheda**, "difference and non-difference," says the soul is both one with God and different from God, at the same time.\n\nTheir favorite image is clay and pots. A pot is made of clay and is nothing apart from the clay, and yet it is really a pot, with its own shape and its own use.',
+        bullets: [
+          '**Nimbarka**, whose followers worship Radha and Krishna together, held that the soul is naturally both one with God and distinct from God.',
+          '**Vallabha** (1479–1531) founded the Pushtimarg tradition, beloved by many Gujarati families. He called his view Shuddhadvaita, "pure non-duality," and taught devotion to the child Krishna.',
+          '**Chaitanya** (1486–1534), the Bengali saint of ecstatic chanting, taught achintya bhedabheda, "oneness and difference beyond understanding." His tradition, Gaudiya Vaishnavism, is the one ISKCON, the Hare Krishna movement, belongs to.',
+        ],
+        teachingText:
+          'The same argument runs through the Shaiva traditions, with Shiva at the center. Shaiva Siddhanta, strong in Tamil Nadu, keeps souls distinct from Shiva. Kashmir Shaivism holds that everything is Shiva\'s own consciousness.\n\nIf your family chants the Hare Krishna mantra or keeps Pushtimarg festivals, this middle family of schools is part of your inheritance.',
+        citation: 'The Bhedabheda schools; Vallabha (1479–1531); Chaitanya (1486–1534); Shaiva Siddhanta and Kashmir Shaivism: standard accounts',
+      },
+      {
+        id: 'vedanta-side',
+        title: 'Three Readings, Side by Side',
+        subtitle: 'The sentence, you and God, the world, freedom',
+        storyText: 'Here are the three great readings together.',
+        bullets: [
+          '**Advaita (Shankara):** "You are That." You and God are one, with nothing left over. The world is the one reality, misread, like the rope seen as a snake. Freedom is knowing what you already are. Today: Smarta monasteries and Vivekananda\'s Vedanta.',
+          '**Vishishtadvaita (Ramanuja):** "That lives in you, and you are its own." You are really you, and wholly God\'s. The world is real, the body of God. Freedom is devotion and surrender, then serving God forever. Today: Sri Vaishnava temples such as Srirangam.',
+          '**Dvaita (Madhva):** "You are not That." You and God are different, forever. The world is real, and wholly dependent on God. Freedom is devotion and God\'s grace, then God\'s presence forever. Today: Udupi and Madhva communities.',
+        ],
+        citation: 'Summary of the three preceding pages',
+      },
+      {
+        id: 'vedanta-heard',
+        title: 'You Have Already Heard All Three',
+        subtitle: 'In your family, and in the Gita',
+        takeaway:
+          'The Bhagavad Gita is read all three ways, and many families live with more than one reading at once.',
+        storyText:
+          'You may never have heard these names, but you have almost certainly heard their answers. When a teacher says "God is within you, you are divine," that is the voice of Advaita. When your grandmother sings to Krishna as someone she longs for, she is closer to Ramanuja, Madhva and the schools in between. Many families live with both at once without ever noticing.\n\nEven the Bhagavad Gita is read all three ways, and each school has verses it leans on.',
+        bullets: [
+          'Advaita readers point to 13.3, where Krishna is the knower inside every body: "Do thou also know Me as the knower of the field in all fields, O Arjuna."',
+          'Readers who keep the soul distinct from God point to 15.7: "An eternal portion of Myself having become a living soul in the world of life…"',
+          'Sri Vaishnavas call 18.66 the "final verse," the heart of surrender: "Abandon all duties and take refuge in Me alone; I will liberate you from all sins; do not grieve."',
+        ],
+        citation: 'Bhagavad Gita 13.3, 15.7, 18.66, tr. Sivananda (verse numbers as in this app; some editions number 13.3 as 13.2); the "final verse" (charama shloka): Sri Vaishnava tradition',
+        citationLink: 'gita:18',
+        checks: [
+          {
+            id: 'chk:concept:vedanta-schools:body',
+            kind: 'mcq',
+            practice: true,
+            prompt: 'In Ramanuja\'s picture, how are souls related to God?',
+            options: [
+              { text: 'Like a body to the soul that lives in it', correct: true },
+              { text: 'Like a rope mistaken for a snake' },
+              { text: 'They have nothing to do with each other' },
+            ],
+            why: 'For Ramanuja, souls and the world are God\'s body. They are real, and they belong wholly to God, who lives within them.',
+          },
+        ],
+      },
+      {
+        id: 'vedanta-right',
+        title: 'So Which One Is Right?',
+        subtitle: 'Where a guide stops',
+        takeaway:
+          'Hindu tradition never settled which reading is right, and the schools agree on far more than they disagree on.',
+        storyText:
+          'This is where a guide like this one stops. Hindu tradition never settled the question, and it has no single authority that could settle it. Each answer has been defended for centuries by brilliant and deeply devoted people, and each is alive today in temples, monasteries and homes.\n\nThe schools also agree on a great deal. All of them trust the Upanishads and the Gita, hold that the self is more than the body, value devotion and discipline, and teach that freedom from the cycle of rebirth is possible. They part at the last step: what the relationship between you and God finally is.',
+        teachingText:
+          'Your own answer may change over a lifetime. Many people come to God first as someone to love, and only later wonder whether there is any distance at all. Others travel the other way.',
+      },
+    ],
+    sources: [
+      {
+        text: 'Chandogya Upanishad',
+        locator: '6.8.7 (tat tvam asi)',
+        translation: 'Max Müller, Sacred Books of the East vol. 1 (public domain)',
+      },
+      {
+        text: 'Brihadaranyaka Upanishad',
+        locator: '3.7 (the inner controller, antaryamin)',
+        translation: 'Max Müller, Sacred Books of the East vol. 15 (public domain)',
+      },
+      {
+        text: 'Bhagavad Gita',
+        appLink: 'gita:18',
+        locator: '13.3, 15.7, 18.66',
+        translation: 'Swami Sivananda (public domain)',
+      },
+      {
+        text: 'The Vedanta Sutras with the commentaries of Shankara and Ramanuja',
+        locator: 'Sacred Books of the East vols. 34, 38, 48',
+        translation: 'George Thibaut (public domain)',
+      },
+      {
+        text: 'Stanford Encyclopedia of Philosophy; Internet Encyclopedia of Philosophy',
+        locator: '"Shankara"; "Ramanuja"; "Madhva" (dates and readings)',
+      },
+    ],
+    reflectionQuestions: [
+      'When you pray, or sit quietly, which feels truest to you right now: that you are That, that you belong to That, or that you stand before That?',
+      'Which of these readings did your family live by, even if nobody named it? Where do you see it in how they pray?',
+      'Has your own sense of God moved closer or further over the years? What moved it?',
     ],
   },
   {
@@ -1821,7 +2101,7 @@ export const philosophyData: PhilosophicalConcept[] = [
       }
     ],
     images: {
-      heroImage: require('../../assets/images/covers/dharma-cover.png'),
+      heroImage: require('../../assets/images/covers/dharma-cover.jpg'),
       iconImage: '/images/philosophy/dharma-icon.jpg',
       infographics: ['/images/philosophy/dharma-types.jpg', '/images/philosophy/dharma-decision-tree.jpg']
     },
@@ -2838,8 +3118,7 @@ export const philosophyData: PhilosophicalConcept[] = [
     },
     podcastEpisodes: [],
     images: {
-      // TODO cover shopping list: samsara-cover.png
-      heroImage: require('../../assets/images/covers/samsara-cover.png'),
+      heroImage: require('../../assets/images/covers/samsara-cover.jpg'),
       iconImage: '/images/philosophy/samsara-icon.jpg'
     },
     difficulty: 'intermediate',

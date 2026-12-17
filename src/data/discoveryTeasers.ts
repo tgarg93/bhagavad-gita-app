@@ -135,7 +135,7 @@ export const DISCOVERY_TEASERS: Record<string, DiscoveryTeaser> = {
   'concept:brahman-atman': {
     eyebrow: 'The idea of Atman',
     headline: 'The oldest texts make one claim that still stops people cold: the self in you is the same as everything.',
-    body: 'This is the boldest idea in the Upanishads. There is a word, Brahman, for the one reality behind everything. And there is a word, atman, for the deepest self inside you. The teaching is that these two are not merely close. They are the same. Whatever you truly are is not separate from the whole. Sit with that, and it changes how alone you think you are.',
+    body: 'This is the boldest idea in the Upanishads. There is a word, Brahman, for the one reality behind everything. And there is a word, atman, for the deepest self inside you. In the best-known reading, these two are not merely close. They are the same. Whatever you truly are is not separate from the whole. Sit with that, and it changes how alone you think you are.',
     citation: 'The Upanishads; tat tvam asi, Chandogya Upanishad',
     krishnaPrompt: 'What does it mean that atman and Brahman are the same?',
   },
